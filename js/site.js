@@ -235,3 +235,34 @@ async function refreshTBillsLive(data){
   el.className='small muted';
   return data;
 }
+
+(function addProductLinks(){
+  function go(){
+    var nav = document.querySelector('header nav.links');
+    if(nav && !nav.querySelector('[data-nav="planner"]')){
+      var disc = Array.from(nav.querySelectorAll('a')).find(function(a){
+        return /disclosures\.html/i.test(a.getAttribute('href')||'');
+      });
+      function make(href, label, key){
+        var a = document.createElement('a');
+        a.href = href;
+        a.textContent = label;
+        a.setAttribute('data-nav', key);
+        return a;
+      }
+      var a1 = make('cash-planner.html', 'Planner', 'planner');
+      var a2 = make('pro-alerts.html', 'Pro alerts', 'pro-alerts');
+      if(disc){ nav.insertBefore(a1, disc); nav.insertBefore(a2, disc); }
+      else { nav.appendChild(a1); nav.appendChild(a2); }
+    }
+    var footer = document.querySelector('footer');
+    if(footer && !footer.querySelector('[data-footer="products"]')){
+      var p = document.createElement('p');
+      p.setAttribute('data-footer', 'products');
+      p.innerHTML = '<a href="cash-planner.html">Cash planner spreadsheet</a> · <a href="pro-alerts.html">Pro rate alerts</a>';
+      footer.appendChild(p);
+    }
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go);
+  else go();
+})();
