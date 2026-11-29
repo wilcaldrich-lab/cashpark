@@ -68,7 +68,7 @@
 </section>
 
 <div class="note" role="note">
-  <strong>Checkout is a placeholder.</strong> The $3 per month price is a placeholder. The subscribe button on this page does not charge a card and does not open Stripe. A new cashscoreboard.com payment account is planned before anything here can go live. The existing free <a href="newsletter.html">cashscoreboard.com Weekly</a> newsletter is unchanged, and the MailerLite setup has not been changed.
+  <strong>This is a private preview, not the live storefront.</strong> The subscribe button opens a Stripe checkout for cashscoreboard.com (statement descriptor CASHSCOREBOARD) at $3 per month. Sales tax may be added at checkout. The public cashscoreboard.com site does not sell this tier until this work is merged. <strong>Alert emails are not connected yet</strong> — the MailerLite group and Stripe webhook still need to be set up, so a paid subscription will not start sending alerts today. The free <a href="newsletter.html">cashscoreboard.com Weekly</a> newsletter is unchanged.
 </div>
 
 <div class="tier-grid">
@@ -86,14 +86,14 @@
   <section class="card">
     <h2>Pro alerts</h2>
     <p class="muted small">Monthly email alerts</p>
-    <div class="price">$3 <span>per month placeholder</span></div>
+    <div class="price">$3 <span>per month</span></div>
     <ul class="clean">
       <li><strong>Rate-drop alerts</strong> — an email when a tracked, already-verified product on the scoreboard prints a lower official rate or yield than the last published figure, with the new number, the as-of date, and a link to the official source.</li>
       <li><strong>Weekly best-place-for-cash pick</strong> — a short email naming the highest illustrative row from the current verified file, with the measurement type (APY, 7-day yield, or coupon-equivalent), as-of date, and the usual caveats. It is not a recommendation to open that account.</li>
       <li>Picks and alerts use only rows already in the public rates file. Missing products stay missing.</li>
     </ul>
-    <p><a class="buy-placeholder" href="#subscribe" id="subscribe" aria-disabled="true" onclick="return false;">Subscribe — $3/mo (placeholder)</a></p>
-    <p class="small muted">This button is inert. It does not start a subscription and does not collect a card. Rate-drop alerts and the weekly pick have not started yet. The free newsletter is unchanged.</p>
+    <p><a class="buy-btn" href="https://buy.stripe.com/28EeVd6gigj91n54Wy6Ri01" id="subscribe" rel="noopener">Subscribe — $3/mo</a></p>
+    <p class="small muted">Checkout can start a live $3/month subscription, but rate-drop alerts and the weekly pick have not started yet because the mailing list is not wired. The free newsletter is unchanged.</p>
   </section>
 </div>
 
@@ -105,7 +105,7 @@
     <li>It does not add unpublished or promotional “up to” yields that did not make the scoreboard.</li>
     <li>It is not a substitute for checking the official source, and it is not investment, tax, or legal advice.</li>
   </ul>
-  <p>This preview does not take payment. The public cashscoreboard.com site does not sell this tier until the live disclosures page says checkout is live. Picks and alerts would use only rows already in the public rates file.</p>
+  <p>The public cashscoreboard.com site does not sell this tier until the live disclosures page is updated after a merge. Picks and alerts would use only rows already in the public rates file.</p>
   <p><a href="cash-planner.html">Cash planner spreadsheet</a> · <a href="best-place-for-idle-cash.html">Where to park idle cash</a> · <a href="newsletter.html">Free weekly newsletter</a> · <a href="disclosures.html">Disclosures</a>.</p>
 </section>
 
@@ -113,7 +113,7 @@
 <footer class="wrap">
   <p><strong>Not investment, tax, or legal advice.</strong> Rates change. Confirm on the linked source before acting. cashscoreboard.com v1 — verified rates only; gaps listed on the scoreboard.</p>
   <p data-footer="products"><a href="cash-planner.html">Cash planner spreadsheet</a> · <a href="tbill-ladder-guide.html">T-bill ladder guide</a> · <a href="budget-templates.html">Budget templates</a> · <a href="pro-alerts.html">Pro rate alerts</a></p>
-  <p data-footer="tip"><a href="support.html">Tip jar / Buy me a coffee</a> — placeholder, not a live payment.</p>
+  <p data-footer="tip"><a href="support.html">Tip jar / Buy me a coffee</a>.</p>
 </footer>
 <script src="js/site.js"></script>
 </body>
