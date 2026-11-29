@@ -272,7 +272,7 @@ async function refreshTBillsLive(data){
       if(!footer.querySelector('[data-footer="tip"]')){
         var tip = document.createElement('p');
         tip.setAttribute('data-footer', 'tip');
-        tip.innerHTML = '<a href="support.html">Tip jar / Buy me a coffee</a> — placeholder, not a live payment.';
+        tip.innerHTML = '<a href="support.html">Tip jar / Buy me a coffee</a>.';
         footer.appendChild(tip);
       }
     }
