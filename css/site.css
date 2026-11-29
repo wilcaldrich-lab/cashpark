@@ -93,6 +93,8 @@ details.more summary{cursor:pointer;color:var(--accent2)}
 .price span{font-size:.9rem;color:var(--muted);font-weight:500}
 .buy-placeholder{display:inline-block;background:transparent;border:1px dashed rgba(255,176,32,.55);color:var(--warn);font-weight:650;border-radius:10px;padding:.65rem 1rem;text-decoration:none}
 .buy-placeholder:hover{text-decoration:none;background:rgba(255,176,32,.08)}
+.buy-btn{display:inline-block;background:var(--accent,#0b6e4f);color:#fff;font-weight:700;border-radius:10px;padding:.7rem 1.1rem;text-decoration:none}
+.buy-btn:hover{text-decoration:none;filter:brightness(1.08)}
 .product-preview{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:12px;margin:.5rem 0 .4rem;background:#fff}
 figure{margin:1rem 0 1.4rem}
 figcaption{color:var(--muted);font-size:.82rem}
