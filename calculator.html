@@ -82,15 +82,18 @@
 <script>
 let options=[];
 function recalc(){
-  const amt=Number(document.getElementById('amount').value);
-  const cur=Number(document.getElementById('current').value);
+  const amt=finiteNumber(document.getElementById('amount').value);
+  const cur=finiteNumber(document.getElementById('current').value);
   const opt=options[Number(document.getElementById('compare').value)];
-  const a=annualSimpleInterest(amt, cur);
-  const b=opt ? annualSimpleInterest(amt, opt.rate) : null;
+  // Blank or negative inputs show dashes instead of $0.00 or negative interest.
+  const valid=amt!=null && amt>=0 && cur!=null && cur>=0;
+  const a=valid ? annualSimpleInterest(amt, cur) : null;
+  const b=(valid && opt) ? annualSimpleInterest(amt, opt.rate) : null;
   if(a==null || b==null){
     document.getElementById('curEarn').textContent='—';
     document.getElementById('cmpEarn').textContent='—';
     document.getElementById('diff').textContent='—';
+    document.getElementById('cmpSrc').textContent=opt ? '—' : 'Rates could not be loaded.';
     return;
   }
   document.getElementById('curEarn').textContent=money2(a);
@@ -112,6 +115,6 @@ loadRates().then(data=>{
   if(idx>=0) sel.value=String(idx);
   ['amount','current','compare'].forEach(id=>document.getElementById(id).addEventListener('input',recalc));
   recalc();
-});
+}).catch(()=>{ recalc(); });
 </script>
 </body></html>

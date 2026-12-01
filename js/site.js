@@ -135,6 +135,16 @@ function fillTable(id, rows){
   const span=(table && table.querySelectorAll('thead th').length) || (rows[0] ? rows[0].length : 5) || 5;
   el.innerHTML = rows.length ? rows.map(rowHTML).join('') : '<tr><td colspan="'+span+'" class="empty">No verified rows in the rates file.</td></tr>';
 }
+// Shown when data/rates.json cannot be loaded, so tables do not sit blank.
+function ratesLoadFailed(ids){
+  (ids||[]).forEach(function(id){
+    const el=document.getElementById(id);
+    if(!el) return;
+    const table=el.closest ? el.closest('table') : null;
+    const span=(table && table.querySelectorAll('thead th').length) || 5;
+    el.innerHTML='<tr><td colspan="'+span+'" class="empty">Rates could not be loaded. Refresh the page, or check the linked official sources.</td></tr>';
+  });
+}
 function setActiveNav(){
   const path = location.pathname.split('/').pop() || 'index.html';
   document.querySelectorAll('.links a').forEach(a=>{
@@ -150,7 +160,7 @@ function mailerLiteSubscribeUrl(action, email){
 }
 function mailerLiteResult(res){
   if(res && res.success){
-    return {ok:true, text:'Thanks — check your inbox if confirmation is required. You’re on cashscoreboard.com Weekly.'};
+    return {ok:true, text:'Thanks! If a confirmation email arrives, click its link to finish joining cashscoreboard.com Weekly.'};
   }
   const err=(res && res.errors && res.errors.fields && res.errors.fields.email && res.errors.fields.email[0])
     || (res && res.message)
