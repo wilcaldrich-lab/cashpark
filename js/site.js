@@ -135,6 +135,16 @@ function fillTable(id, rows){
   const span=(table && table.querySelectorAll('thead th').length) || (rows[0] ? rows[0].length : 5) || 5;
   el.innerHTML = rows.length ? rows.map(rowHTML).join('') : '<tr><td colspan="'+span+'" class="empty">No verified rows in the rates file.</td></tr>';
 }
+// Shown when data/rates.json cannot be loaded, so tables do not sit blank.
+function ratesLoadFailed(ids){
+  (ids||[]).forEach(function(id){
+    const el=document.getElementById(id);
+    if(!el) return;
+    const table=el.closest ? el.closest('table') : null;
+    const span=(table && table.querySelectorAll('thead th').length) || 5;
+    el.innerHTML='<tr><td colspan="'+span+'" class="empty">Rates could not be loaded. Refresh the page, or check the linked official sources.</td></tr>';
+  });
+}
 function setActiveNav(){
   const path = location.pathname.split('/').pop() || 'index.html';
   document.querySelectorAll('.links a').forEach(a=>{
@@ -142,6 +152,22 @@ function setActiveNav(){
     if(href===path) a.classList.add('active');
   });
   document.querySelectorAll('th:not([scope])').forEach(th=>th.setAttribute('scope','col'));
+  // Let keyboard users scroll wide tables: make each scroll wrapper a focusable, labelled region.
+  document.querySelectorAll('div[style*="overflow"]').forEach(function(div){
+    if(!div.querySelector('table') || div.hasAttribute('tabindex')) return;
+    div.setAttribute('tabindex','0');
+    div.setAttribute('role','region');
+    let label='';
+    const cap=div.querySelector('caption');
+    if(cap) label=cap.textContent;
+    else {
+      let el=div.previousElementSibling;
+      while(el && !/^H[1-4]$/.test(el.tagName)) el=el.previousElementSibling;
+      const h=el || (div.closest('section,article') && div.closest('section,article').querySelector('h1,h2,h3'));
+      if(h) label=h.textContent;
+    }
+    div.setAttribute('aria-label', (label||'Data table').trim().slice(0,80));
+  });
 }
 function mailerLiteSubscribeUrl(action, email){
   return action
@@ -150,7 +176,7 @@ function mailerLiteSubscribeUrl(action, email){
 }
 function mailerLiteResult(res){
   if(res && res.success){
-    return {ok:true, text:'Thanks — check your inbox if confirmation is required. You’re on cashscoreboard.com Weekly.'};
+    return {ok:true, text:'Thanks — you’re subscribed to cashscoreboard.com Weekly.'};
   }
   const err=(res && res.errors && res.errors.fields && res.errors.fields.email && res.errors.fields.email[0])
     || (res && res.message)

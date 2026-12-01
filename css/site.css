@@ -3,7 +3,8 @@
 a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
 .wrap{max-width:1080px;margin:0 auto;padding:0 1.1rem 3rem}
 header{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);background:rgba(11,18,32,.85);border-bottom:1px solid var(--border)}
-.nav{display:flex;gap:1rem;align-items:center;justify-content:space-between;padding:.85rem 0;flex-wrap:wrap}
+.nav{display:flex;gap:1rem;align-items:center;justify-content:space-between;padding:.85rem 1.1rem;flex-wrap:wrap}
+@media (max-width:640px){header{position:static}.nav{gap:.5rem 1rem}}
 .brand{font-weight:750;letter-spacing:.02em;color:var(--text);font-size:1.15rem}
 .brand span{color:var(--accent)}
 .links{display:flex;gap:.85rem;flex-wrap:wrap;font-size:.92rem}
