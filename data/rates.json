@@ -349,11 +349,11 @@
     },
     {
       "term": "6-Week",
-      "investment_rate_pct": 4.161,
-      "high_discount_rate_pct": 4.085,
-      "auction_date": "2026-11-24",
-      "maturity": "2027-01-07",
-      "cusip": "912797VS3",
+      "investment_rate_pct": 4.218,
+      "high_discount_rate_pct": 4.14,
+      "auction_date": "2026-12-01",
+      "maturity": "2027-01-14",
+      "cusip": "912797VT1",
       "source_name": "TreasuryDirect auctioned securities API",
       "source_url": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json&type=Bill"
     },
