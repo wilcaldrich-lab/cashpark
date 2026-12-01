@@ -87,3 +87,16 @@ details.more summary{cursor:pointer;color:var(--accent2)}
 .affiliate-cta.placeholder:hover{text-decoration:none;background:rgba(255,176,32,.16)}
 .affiliate-none{color:var(--muted);font-size:.78rem}
 .affiliate-note{font-size:.86rem;color:var(--muted);margin:.7rem 0 0}
+
+/* Product pages: planner and pro alerts */
+.price{font-family:var(--mono);font-size:1.8rem;font-weight:750;color:var(--accent);margin:.15rem 0 .6rem}
+.price span{font-size:.9rem;color:var(--muted);font-weight:500}
+.buy-placeholder{display:inline-block;background:transparent;border:1px dashed rgba(255,176,32,.55);color:var(--warn);font-weight:650;border-radius:10px;padding:.65rem 1rem;text-decoration:none}
+.buy-placeholder:hover{text-decoration:none;background:rgba(255,176,32,.08)}
+.buy-placeholder[aria-disabled="true"]{cursor:not-allowed}
+.buy-btn{display:inline-block;background:var(--accent,#0b6e4f);color:#fff;font-weight:700;border-radius:10px;padding:.7rem 1.1rem;text-decoration:none}
+.buy-btn:hover{text-decoration:none;filter:brightness(1.08)}
+.product-preview{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:12px;margin:.5rem 0 .4rem;background:#fff}
+figure{margin:1rem 0 1.4rem}
+figcaption{color:var(--muted);font-size:.82rem}
+.tier-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:1rem 0}

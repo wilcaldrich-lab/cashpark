@@ -1,0 +1,76 @@
+{
+  "account": "acct_1UhFaAHO4e3BMmWj",
+  "products": {
+    "planner": {
+      "sku": "planner",
+      "name": "Cash Planner spreadsheet",
+      "product_id": "prod_ViiKIbrpTaw6Mp",
+      "price_id": "price_1UhGtbHO4e3BMmWjx7wMVLyx"
+    },
+    "alerts": {
+      "sku": "alerts",
+      "name": "Pro rate alerts",
+      "product_id": "prod_ViiK81D1dniBip",
+      "price_id": "price_1UhGteHO4e3BMmWjDDeB1qix"
+    },
+    "guide": {
+      "sku": "guide",
+      "name": "T-bill ladder guide",
+      "product_id": "prod_ViiKFEeSBlpmGz",
+      "price_id": "price_1UhGthHO4e3BMmWj9Sz7Msof"
+    },
+    "templates": {
+      "sku": "templates",
+      "name": "Budget template pack",
+      "product_id": "prod_ViiKc5NIc0p2Bw",
+      "price_id": "price_1UhGtkHO4e3BMmWjBi616Q9i"
+    },
+    "bundle": {
+      "sku": "bundle",
+      "name": "Cash Scoreboard bundle",
+      "product_id": "prod_ViiKjlrlDKbsdH",
+      "price_id": "price_1UhGtnHO4e3BMmWjDasO5CBa"
+    },
+    "tip": {
+      "sku": "tip",
+      "name": "Tip / buy me a coffee",
+      "product_id": "prod_ViiKSBsYPXhxoe",
+      "price_id": "price_1UhGtqHO4e3BMmWjd8I70D1U"
+    }
+  },
+  "delivery": {
+    "planner": {
+      "title": "Cash Planner spreadsheet",
+      "filename": "cashscoreboard-cash-planner-pack.zip",
+      "content_type": "application/zip",
+      "summary": "Your payment includes the Excel workbook and a Google Sheets copy."
+    },
+    "guide": {
+      "title": "T-bill ladder guide",
+      "filename": "cashscoreboard-tbill-ladder-guide.pdf",
+      "content_type": "application/pdf",
+      "summary": "Your payment includes the T-bill ladder guide PDF."
+    },
+    "templates": {
+      "title": "Budget template pack",
+      "filename": "cashscoreboard-budget-templates.zip",
+      "content_type": "application/zip",
+      "summary": "Your payment includes the five budget workbooks."
+    },
+    "bundle": {
+      "title": "Cash Scoreboard bundle",
+      "filename": "cashscoreboard-bundle.zip",
+      "content_type": "application/zip",
+      "summary": "Your payment includes the cash planner spreadsheet (Excel and a Google Sheets copy), the T-bill ladder guide PDF, and the budget template pack (five workbooks)."
+    },
+    "alerts": {
+      "title": "Pro rate alerts",
+      "summary": "Your subscription is set up. Rate alerts have not started yet.",
+      "success_path": "/pro-alerts-success.html"
+    },
+    "tip": {
+      "title": "Tip / buy me a coffee",
+      "summary": "Thank you. A tip does not include a file download."
+    }
+  }
+}

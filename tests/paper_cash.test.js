@@ -7,7 +7,9 @@ const vm = require('vm');
 const root = path.join(__dirname, '..');
 const sandbox = {
   document: {
+    readyState: 'loading',
     addEventListener() {},
+    querySelector() { return null; },
     getElementById() { return null; },
     createElement() { return {}; },
     head: { appendChild() {} },

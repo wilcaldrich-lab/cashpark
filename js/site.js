@@ -235,3 +235,48 @@ async function refreshTBillsLive(data){
   el.className='small muted';
   return data;
 }
+
+(function addProductLinks(){
+  function go(){
+    var nav = document.querySelector('header nav.links');
+    if(nav){
+      var disc = Array.from(nav.querySelectorAll('a')).find(function(a){
+        return /disclosures\.html/i.test(a.getAttribute('href')||'');
+      });
+      function make(href, label, key){
+        var a = document.createElement('a');
+        a.href = href;
+        a.textContent = label;
+        a.setAttribute('data-nav', key);
+        return a;
+      }
+      function ensure(href, label, key){
+        if(nav.querySelector('[data-nav="'+key+'"]')) return;
+        var a = make(href, label, key);
+        if(disc) nav.insertBefore(a, disc);
+        else nav.appendChild(a);
+      }
+      ensure('cash-planner.html', 'Planner', 'planner');
+      ensure('tbill-ladder-guide.html', 'T-bill guide', 'tbill-guide');
+      ensure('budget-templates.html', 'Templates', 'budget-templates');
+      ensure('pro-alerts.html', 'Pro alerts', 'pro-alerts');
+    }
+    var footer = document.querySelector('footer');
+    if(footer){
+      if(!footer.querySelector('[data-footer="products"]')){
+        var p = document.createElement('p');
+        p.setAttribute('data-footer', 'products');
+        p.innerHTML = '<a href="cash-planner.html">Cash planner spreadsheet</a> · <a href="tbill-ladder-guide.html">T-bill ladder guide</a> · <a href="budget-templates.html">Budget templates</a> · <a href="pro-alerts.html">Pro rate alerts</a>';
+        footer.appendChild(p);
+      }
+      if(!footer.querySelector('[data-footer="tip"]')){
+        var tip = document.createElement('p');
+        tip.setAttribute('data-footer', 'tip');
+        tip.innerHTML = '<a href="support.html">Tip jar / Buy me a coffee</a>.';
+        footer.appendChild(tip);
+      }
+    }
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go);
+  else go();
+})();
