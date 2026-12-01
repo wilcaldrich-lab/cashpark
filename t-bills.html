@@ -77,6 +77,6 @@ loadRates().then(refreshTBillsLive).then(d=>{
   document.getElementById('auction').innerHTML=(d.tbills_auctions||[]).map(r=>rowHTML([
     esc(r.term), rateCell(r.investment_rate_pct), rateCell(r.high_discount_rate_pct), esc(r.auction_date||'—'), esc(r.maturity||'—'), link(r.source_url,r.source_name)
   ])).join('');
-});
+}).catch(()=>ratesLoadFailed(['daily','auction']));
 </script>
 </body></html>
