@@ -26,15 +26,56 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebPage",
-  "name": "Budget template pack \u00b7 cashscoreboard.com",
-  "description": "A $9 pack of five Excel budgeting workbooks — monthly budget, 50/30/20 planner, sinking funds, debt payoff (snowball and avalanche), and a net worth tracker — with formulas that recalculate. The Cash Scoreboard bundle is $15 and includes the cash planner spreadsheet (Excel and a Google Sheets copy), the T-bill ladder guide PDF, and the budget template pack (five workbooks). Not financial, tax, or legal advice.",
-  "url": "https://cashscoreboard.com/budget-templates.html",
-  "isPartOf": {
-    "@type": "WebSite",
-    "name": "cashscoreboard.com",
-    "url": "https://cashscoreboard.com/"
-  }
+  "@graph": [
+    {
+      "@type": "Product",
+      "name": "Budget template pack",
+      "description": "A $9 pack of five Excel budgeting workbooks — monthly budget, 50/30/20 planner, sinking funds, debt payoff (snowball and avalanche), and a net worth tracker — with formulas that recalculate. Not financial, tax, or legal advice.",
+      "url": "https://cashscoreboard.com/budget-templates.html",
+      "brand": {
+        "@type": "Brand",
+        "name": "cashscoreboard.com"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "9.00",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://cashscoreboard.com/budget-templates.html",
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "US",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 7,
+          "returnFees": "https://schema.org/FreeReturn"
+        }
+      }
+    },
+    {
+      "@type": "Product",
+      "name": "Cash Scoreboard bundle",
+      "description": "The Cash Scoreboard bundle is $15 and includes the cash planner spreadsheet (Excel and a Google Sheets copy), the T-bill ladder guide PDF, and the budget template pack (five workbooks). Not financial, tax, or legal advice.",
+      "url": "https://cashscoreboard.com/budget-templates.html#bundle",
+      "brand": {
+        "@type": "Brand",
+        "name": "cashscoreboard.com"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "15.00",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://cashscoreboard.com/budget-templates.html#bundle",
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "US",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 7,
+          "returnFees": "https://schema.org/FreeReturn"
+        }
+      }
+    }
+  ]
 }
 </script>
 </head>
@@ -78,11 +119,13 @@
       <div class="price">$9 <span>template pack alone</span></div>
       <p>All five workbooks, also in a single zip. One-time price.</p>
       <p><a class="buy-btn" href="https://buy.stripe.com/14AeVd6gi7MDghZ9cO6Ri03" id="buy-pack" rel="noopener">Buy the template pack — $9</a></p>
+      <p class="small muted">Digital downloads can be refunded within 7 days of purchase. Just email support@cashscoreboard.com with your order email.</p>
     </div>
     <div>
-      <div class="price">$15 <span>Cash Scoreboard bundle</span></div>
+      <div class="price" id="bundle">$15 <span>Cash Scoreboard bundle</span></div>
       <p>The Cash Scoreboard bundle is $15 and includes the cash planner spreadsheet (Excel and a Google Sheets copy), the T-bill ladder guide PDF, and the budget template pack (five workbooks).</p>
       <p><a class="buy-btn" href="https://buy.stripe.com/dRm00jgUW3wn6HpagS6Ri04" id="buy-bundle" rel="noopener">Buy the Cash Scoreboard bundle — $15</a></p>
+      <p class="small muted">Digital downloads can be refunded within 7 days of purchase. Just email support@cashscoreboard.com with your order email.</p>
     </div>
   </div>
   <p class="small muted">After payment, Stripe sends you to a download page that checks the paid session and delivers the pack zip, or the Cash Scoreboard bundle zip. The Cash Scoreboard bundle is $15 and includes the cash planner spreadsheet (Excel and a Google Sheets copy), the T-bill ladder guide PDF, and the budget template pack (five workbooks). The download link works for 72 hours after the checkout session is created. The workbooks are not in the public repository and are not a free download.</p>
