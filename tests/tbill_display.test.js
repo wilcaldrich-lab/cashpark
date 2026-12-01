@@ -8,7 +8,9 @@ const root = path.join(__dirname, '..');
 const code = fs.readFileSync(path.join(root, 'js/site.js'), 'utf8');
 const sandbox = {
   document: {
+    readyState: 'loading',
     addEventListener() {},
+    querySelector() { return null; },
     getElementById() { return null; },
     createElement() { return {}; },
     head: { appendChild() {} },
@@ -196,7 +198,9 @@ test('gtag snippet is injected once', () => {
   const scripts = [];
   const local = {
     document: {
+      readyState: 'loading',
       addEventListener() {},
+      querySelector() { return null; },
       getElementById() { return null; },
       createElement() { return {}; },
       head: { appendChild(node){ scripts.push(node); } },
