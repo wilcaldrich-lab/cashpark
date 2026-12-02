@@ -372,11 +372,11 @@
     },
     {
       "term": "17-Week",
-      "investment_rate_pct": 4.37,
-      "high_discount_rate_pct": 4.25,
-      "auction_date": "2026-11-25",
-      "maturity": "2027-03-30",
-      "cusip": "912797XK8",
+      "investment_rate_pct": 4.438,
+      "high_discount_rate_pct": 4.315,
+      "auction_date": "2026-12-02",
+      "maturity": "2027-04-06",
+      "cusip": "912797XQ5",
       "source_name": "TreasuryDirect auctioned securities API",
       "source_url": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json&type=Bill"
     },
@@ -411,5 +411,5 @@
     "Bask Bank savings \u2014 the homepage only showed promotional bundle APYs, not a standard savings APY.",
     "Default sweeps for Fidelity/E*TRADE/Vanguard/etc. beyond Schwab \u2014 need each firm's disclosure page verified."
   ],
-  "tbills_refreshed_at_et": "2026-12-02 10:21 EST"
+  "tbills_refreshed_at_et": "2026-12-02 13:32 EST"
 }
