@@ -207,5 +207,54 @@ class FeedFailureTests(unittest.TestCase):
         self.assertEqual(calls["n"], 3)
 
 
+
+class DailyJsonFallbackTests(unittest.TestCase):
+    PAYLOAD = {
+        "complete": True,
+        "effective_date": "2026-12-01",
+        "current": {
+            "Date": "12/01/2026",
+            "4 WEEKS BANK DISCOUNT": "4.13", "4 WEEKS COUPON EQUIVALENT": "4.20",
+            "6 WEEKS BANK DISCOUNT": "4.14", "6 WEEKS COUPON EQUIVALENT": "4.22",
+            "8 WEEKS BANK DISCOUNT": "4.12", "8 WEEKS COUPON EQUIVALENT": "4.20",
+            "13 WEEKS BANK DISCOUNT": "4.22", "13 WEEKS COUPON EQUIVALENT": "4.32",
+            "17 WEEKS BANK DISCOUNT": "4.29", "17 WEEKS COUPON EQUIVALENT": "4.41",
+            "26 WEEKS BANK DISCOUNT": "4.37", "26 WEEKS COUPON EQUIVALENT": "4.53",
+            "52 WEEKS BANK DISCOUNT": "4.47", "52 WEEKS COUPON EQUIVALENT": "4.69",
+        },
+    }
+
+    def test_parse_daily_json_rows(self):
+        from scripts.refresh_tbills import parse_daily_json
+        as_of, rows = parse_daily_json(self.PAYLOAD)
+        self.assertEqual(as_of, "2026-12-01")
+        self.assertEqual([r["term"] for r in rows][:2], ["4-Week", "6-Week"])
+        self.assertEqual(rows[0]["rate_pct"], 4.20)
+        self.assertEqual(rows[0]["discount_pct"], 4.13)
+        self.assertEqual(rows[-1]["rate_pct"], 4.69)
+
+    def test_incomplete_payload_rejected(self):
+        from scripts.refresh_tbills import parse_daily_json
+        with self.assertRaises(SystemExit):
+            parse_daily_json({"complete": False, "current": {}})
+
+    def test_refresh_all_uses_json_when_xml_404s(self):
+        from scripts.refresh_tbills import refresh_all, parse_daily_json
+        def bad_xml(_year):
+            raise urllib.error.HTTPError("u", 404, "Not Found", {}, None)
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "rates.json"
+            path.write_text(json.dumps({"tbills_daily": [], "tbills_auctions": [{"keep": 1}]}))
+            now = datetime(2026, 12, 2, 10, 0, tzinfo=ZoneInfo("America/New_York"))
+            def no_auctions():
+                raise SystemExit("auction feed down")
+            daily, auctions, errors = refresh_all(
+                path, bad_xml, no_auctions, now, lambda: parse_daily_json(self.PAYLOAD))
+            data = json.loads(path.read_text())
+            self.assertEqual(daily[0], "2026-12-01")
+            self.assertEqual(data["tbills_daily"][0]["as_of"], "2026-12-01")
+            self.assertEqual(data["tbills_auctions"], [{"keep": 1}])
+
+
 if __name__ == "__main__":
     unittest.main()

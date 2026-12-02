@@ -17,6 +17,9 @@ XML_TMPL = (
     "pages/xml?data=daily_treasury_bill_rates&field_tdr_date_value={year}"
 )
 AUCTION_URL = "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json&type=Bill"
+# Treasury retired the pages/xml daily bill feed (HTTP 404 since 2026-12-01) and
+# now publishes the same rounded quotes as JSON under /api/rates.
+DAILY_JSON_URL = "https://home.treasury.gov/api/rates/daily_treasury_bill_rates/current.json"
 OUT = Path("data/rates.json")
 SOURCE_NAME = "U.S. Treasury Daily Treasury Bill Rates"
 SOURCE_URL = (
@@ -215,6 +218,71 @@ def refresh_file(path: Path, fetch_text, now: datetime):
     write_json(path, data)
     return as_of, rows
 
+def fetch_daily_json(urlopen=urllib.request.urlopen, attempts: int = 3, sleep=None):
+    """Latest daily bill quote from Treasury's JSON API: (as_of, rows)."""
+    if sleep is None:
+        sleep = time.sleep
+    raw = _read_url(DAILY_JSON_URL, urlopen, attempts, sleep)
+    try:
+        payload = json.loads(raw.decode("utf-8", errors="replace"))
+    except json.JSONDecodeError as exc:
+        raise SystemExit(f"Treasury daily JSON was not JSON. {exc}") from exc
+    return parse_daily_json(payload)
+
+def parse_daily_json(payload):
+    if not isinstance(payload, dict) or payload.get("complete") is not True:
+        raise SystemExit("Treasury daily JSON is missing or incomplete")
+    current = payload.get("current")
+    effective = str(payload.get("effective_date") or "")[:10]
+    if not isinstance(current, dict) or not effective:
+        raise SystemExit("Treasury daily JSON has no current quote")
+    try:
+        parse_as_of(effective)
+    except ValueError:
+        raise SystemExit(f"Treasury daily JSON has a bad date {effective}")
+    rows = []
+    for label, _code in TERMS:
+        weeks = label.split("-")[0]
+        coupon = _parse_num(current.get(f"{weeks} WEEKS COUPON EQUIVALENT"))
+        discount = _parse_num(current.get(f"{weeks} WEEKS BANK DISCOUNT"))
+        if coupon is None and discount is None:
+            continue
+        if coupon is not None and discount is not None:
+            metric = "Coupon equivalent yield and bank discount"
+        elif coupon is not None:
+            metric = "Coupon equivalent yield"
+        else:
+            metric = "Bank discount rate"
+        row = {
+            "term": label,
+            "as_of": effective,
+            "source_name": SOURCE_NAME,
+            "source_url": DAILY_JSON_URL,
+            "metric": metric,
+        }
+        if coupon is not None:
+            row["coupon_equivalent_yield_pct"] = coupon
+            row["rate_pct"] = coupon
+        if discount is not None:
+            row["discount_pct"] = discount
+        rows.append(row)
+    if not rows:
+        raise SystemExit("Treasury daily JSON had no T-bill fields")
+    return effective, rows
+
+def check_daily_age(today: date, as_of: str, max_age_days: int = MAX_AGE_DAYS):
+    age = (today - parse_as_of(as_of)).days
+    if age < 0 or age > max_age_days:
+        raise SystemExit(f"Treasury daily JSON as_of {as_of} is {age} days from {today.isoformat()}")
+
+def write_daily(path: Path, as_of_rows, now: datetime):
+    as_of, rows = as_of_rows
+    data = json.loads(path.read_text())
+    data["tbills_daily"] = rows
+    data["tbills_refreshed_at_et"] = now.strftime("%Y-%m-%d %H:%M %Z")
+    write_json(path, data)
+    return as_of, rows
+
 def _lookup(record: dict, key: str):
     if key in record:
         return record[key]
@@ -382,7 +450,7 @@ def refresh_auctions(path: Path, fetch_records, now: datetime, max_age_days=None
     write_json(path, data)
     return rows
 
-def refresh_all(path: Path, fetch_text, fetch_records, now: datetime):
+def refresh_all(path: Path, fetch_text, fetch_records, now: datetime, fetch_daily_fallback=None):
     """Update daily quotes and auction rows. Each feed can fail on its own.
 
     Daily XML selection is unchanged. Auction validation runs only after a
@@ -395,6 +463,14 @@ def refresh_all(path: Path, fetch_text, fetch_records, now: datetime):
         daily = refresh_file(path, fetch_text, now)
     except SystemExit as exc:
         errors.append(str(exc))
+        if fetch_daily_fallback is not None:
+            try:
+                as_of_rows = fetch_daily_fallback()
+                check_daily_age(now.date(), as_of_rows[0])
+                daily = write_daily(path, as_of_rows, now)
+                errors.append("Used the Treasury JSON API for daily bill quotes.")
+            except (SystemExit, OSError, TimeoutError) as exc2:
+                errors.append(f"JSON fallback failed: {exc2}")
     try:
         auctions = refresh_auctions(path, fetch_records, now)
     except SystemExit as exc:
@@ -406,7 +482,7 @@ def refresh_all(path: Path, fetch_text, fetch_records, now: datetime):
 def main():
     et = ZoneInfo("America/New_York")
     now = datetime.now(et)
-    daily, auctions, errors = refresh_all(OUT, fetch, fetch_auctions, now)
+    daily, auctions, errors = refresh_all(OUT, fetch, fetch_auctions, now, fetch_daily_json)
     if daily:
         as_of, rows = daily
         print(f"ok as_of={as_of} rows={len(rows)}")
@@ -418,6 +494,7 @@ def main():
         print(f"ok auctions={summary}")
     for err in errors:
         print(err, file=sys.stderr)
+        print(f"::warning::{err}")
 
 if __name__ == "__main__":
     main()
