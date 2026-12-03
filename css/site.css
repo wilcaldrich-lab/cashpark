@@ -85,7 +85,7 @@ tbody tr{transition:background .15s}
 tbody tr:hover{background:rgba(0,240,255,.06)}
 tbody tr:hover td:first-child{box-shadow:inset 2px 0 0 var(--c)}
 .rate{font-family:var(--mono);font-weight:700;color:var(--c);white-space:nowrap;text-shadow:0 0 6px rgba(0,240,255,.75),0 0 18px rgba(0,240,255,.35)}
-tbody tr:first-child .rate{color:var(--y);text-shadow:0 0 6px rgba(252,238,10,.8),0 0 18px rgba(252,238,10,.35)}
+#scoreboard tr:first-child .rate{color:var(--y);text-shadow:0 0 6px rgba(252,238,10,.8),0 0 18px rgba(252,238,10,.35)}
 .badge{font-family:var(--mono);font-size:.66rem;border:1px solid var(--border);padding:.05rem .4rem;color:var(--muted);margin-left:.35rem;text-transform:uppercase;letter-spacing:.04em}
 .num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);white-space:nowrap}
 
@@ -271,3 +271,4 @@ div[role="region"][tabindex]{scrollbar-color:var(--m) transparent}
 }
 .splash-actions{filter:drop-shadow(0 0 12px rgba(252,238,10,.3))}
 #scoreboard{scroll-margin-top:6rem}
+@media (max-width:640px){div[style*="overflow"]>table{min-width:600px}th,td{padding:.5rem .45rem}}
