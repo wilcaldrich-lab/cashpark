@@ -332,11 +332,11 @@
   "tbills_auctions": [
     {
       "term": "4-Week",
-      "investment_rate_pct": 4.186,
-      "high_discount_rate_pct": 4.115,
-      "auction_date": "2026-11-25",
-      "maturity": "2026-12-29",
-      "cusip": "912797WH6",
+      "investment_rate_pct": 4.17,
+      "high_discount_rate_pct": 4.1,
+      "auction_date": "2026-12-03",
+      "maturity": "2027-01-05",
+      "cusip": "912797WN3",
       "source_name": "TreasuryDirect auctioned securities API",
       "source_url": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json&type=Bill"
     },
@@ -352,11 +352,11 @@
     },
     {
       "term": "8-Week",
-      "investment_rate_pct": 4.204,
-      "high_discount_rate_pct": 4.12,
-      "auction_date": "2026-11-25",
-      "maturity": "2027-01-26",
-      "cusip": "912797WR4",
+      "investment_rate_pct": 4.245,
+      "high_discount_rate_pct": 4.16,
+      "auction_date": "2026-12-03",
+      "maturity": "2027-02-02",
+      "cusip": "912797WS2",
       "source_name": "TreasuryDirect auctioned securities API",
       "source_url": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json&type=Bill"
     },
@@ -411,5 +411,5 @@
     "Bask Bank savings \u2014 the homepage only showed promotional bundle APYs, not a standard savings APY.",
     "Default sweeps for Fidelity/E*TRADE/Vanguard/etc. beyond Schwab \u2014 need each firm's disclosure page verified."
   ],
-  "tbills_refreshed_at_et": "2026-12-02 21:03 EST"
+  "tbills_refreshed_at_et": "2026-12-03 14:05 EST"
 }
