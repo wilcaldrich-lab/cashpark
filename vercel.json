@@ -1,43 +1,14 @@
 {
   "functions": {
-    "api/download.js": {
-      "includeFiles": "api/_files/**"
-    },
-    "api/download-planner.js": {
-      "includeFiles": "api/_files/**"
-    },
-    "api/session.js": {
-      "includeFiles": "api/_files/**"
-    },
-    "api/stripe-webhook.js": {
-      "includeFiles": "api/catalog.json"
-    }
+    "api/download.js": { "includeFiles": "api/_files/**" },
+    "api/download-planner.js": { "includeFiles": "api/_files/**" },
+    "api/session.js": { "includeFiles": "api/_files/**" }
   },
   "routes": [
-    {
-      "src": "/api/_files(?:/.*)?",
-      "status": 404,
-      "continue": false
-    },
-    {
-      "src": "/api/catalog\\.json",
-      "status": 404,
-      "continue": false
-    },
-    {
-      "src": "/api/lib(?:\\.js)?",
-      "status": 404,
-      "continue": false
-    },
-    {
-      "src": "/api/_lib(?:\\.js)?",
-      "status": 404,
-      "continue": false
-    },
-    {
-      "src": "/private(?:/.*)?",
-      "status": 404,
-      "continue": false
-    }
+    { "src": "/api/_files(?:/.*)?", "status": 404, "continue": false },
+    { "src": "/api/catalog\\.json", "status": 404, "continue": false },
+    { "src": "/api/lib(?:\\.js)?", "status": 404, "continue": false },
+    { "src": "/api/_lib(?:\\.js)?", "status": 404, "continue": false },
+    { "src": "/private(?:/.*)?", "status": 404, "continue": false }
   ]
 }

@@ -36,25 +36,6 @@
       "name": "Tip / buy me a coffee",
       "product_id": "prod_ViiKSBsYPXhxoe",
       "price_id": "price_1UhGtqHO4e3BMmWjd8I70D1U"
-    },
-    "cyberdeck": {
-      "sku": "cyberdeck",
-      "name": "Cash Cyberdeck planner",
-      "product_id": "prod_Vk8GytiuboAGIY",
-      "price_id": "price_1Uie0VHO4e3BMmWjmJXw4XrJ"
-    },
-    "neon-alerts": {
-      "sku": "neon-alerts",
-      "name": "Neon rate alerts",
-      "product_id": "prod_Vk8Gs09EHGB6g2",
-      "price_id": "price_1Uie0VHO4e3BMmWjx7cYHdBc",
-      "price_id_yearly": "price_1Uie0WHO4e3BMmWjgEmUFHnA"
-    },
-    "neon-district": {
-      "sku": "neon-district",
-      "name": "Neon District budget sheets",
-      "product_id": "prod_Vk8G8CXjmJH3kn",
-      "price_id": "price_1Uie0XHO4e3BMmWjI4h8E3S6"
     }
   },
   "delivery": {
@@ -90,37 +71,6 @@
     "tip": {
       "title": "Tip / buy me a coffee",
       "summary": "Thank you. A tip does not include a file download."
-    },
-    "cyberdeck": {
-      "title": "Cash Cyberdeck planner",
-      "filename": "cashscoreboard-cash-cyberdeck.zip",
-      "content_type": "application/zip",
-      "summary": "Your payment includes the Cash Cyberdeck Excel workbook (also opens in Google Sheets) and the offline HTML app."
-    },
-    "neon-district": {
-      "title": "Neon District budget sheets",
-      "filename": "cashscoreboard-neon-district-budget-sheets.zip",
-      "content_type": "application/zip",
-      "summary": "Your payment includes the 7-page printable PDF in two editions: neon and printer-friendly."
-    },
-    "neon-alerts": {
-      "title": "Neon rate alerts",
-      "filename": null,
-      "content_type": null,
-      "summary": "This is an email subscription, not a file download.",
-      "success_path": "/neon-alerts-success.html"
     }
-  },
-  "alerts_audience": {
-    "mailerlite_group_id": "202991475695290045",
-    "mailerlite_group_name": "cashscoreboard.com Weekly",
-    "field": "neon_alerts",
-    "tiers": [
-      "sensitive",
-      "standard",
-      "big-moves"
-    ],
-    "default_tier": "standard",
-    "checkout_custom_field_key": "alertsensitivity"
   }
 }
