@@ -65,6 +65,7 @@ test('checkout for alerts upserts into the Weekly group with the chosen tier; ot
   const f2 = async (url) => res(200, { payment_status: 'paid', customer_details: { email: 'x@example.com' }, line_items: { data: [{ price: { id: catalog.products.cyberdeck.price_id, product: catalog.products.cyberdeck.product_id } }] } });
   assert.equal((await hook.handleEvent({ type: 'checkout.session.completed', data: { object: { id: 'cs_test_2' } } }, {}, f2)).action, 'ignored');
   assert.equal(hook.tierFrom({ custom_fields: [{ key: 'alertsensitivity', dropdown: { value: 'nonsense' } }] }), 'standard');
+  assert.equal(hook.tierFrom({ custom_fields: [{ key: 'alertsensitivity', dropdown: { value: 'bigmoves' } }] }), 'big-moves');
 });
 
 test('cancellation clears the alerts field but leaves the Weekly group alone', async () => {
@@ -76,10 +77,19 @@ test('cancellation clears the alerts field but leaves the Weekly group alone', a
   assert.deepEqual(body, { email: 'buyer@example.com', fields: { neon_alerts: '' } });
 });
 
-test('product pages are previews: no live buy links, disclosures and refund note present, no private email', () => {
-  for (const page of ['cash-cyberdeck.html', 'neon-rate-alerts.html', 'neon-district-budget-sheets.html']) {
+const LIVE_LINKS = {
+  'cash-cyberdeck.html': ['5kQ4gzawy5EvfdV1Km6Ri06'],
+  'neon-rate-alerts.html': ['dRm00j8oqeb16Hp2Oq6Ri08', '7sY9AT0VY1of5DlagS6Ri09'],
+  'neon-district-budget-sheets.html': ['8x29ATgUWaYPfdV3Su6Ri07'],
+};
+
+test('product pages are live: real buy links, indexable, disclosures and refund note present, no private email', () => {
+  for (const page of Object.keys(LIVE_LINKS)) {
     const html = fs.readFileSync(path.join(root, page), 'utf8');
-    assert.doesNotMatch(html, /buy\.stripe\.com/, page + ' must not link to a checkout yet');
+    const links = [...html.matchAll(/buy\.stripe\.com\/([A-Za-z0-9]+)/g)].map((m) => m[1]);
+    assert.deepEqual(links.sort(), LIVE_LINKS[page].slice().sort(), page);
+    assert.doesNotMatch(html, /noindex/i, page);
+    assert.doesNotMatch(html, /not on sale|not for sale|buy-placeholder/i, page);
     assert.match(html, /Not investment, tax, or legal advice/);
     assert.match(html, /refund/i);
     assert.match(html, /support@cashscoreboard\.com/);

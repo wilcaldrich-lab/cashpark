@@ -27,7 +27,9 @@ function verifySignature(raw, header, secret, nowS) {
 
 function tierFrom(session) {
   const f = (session.custom_fields || []).find((x) => x && x.key === (AUD.checkout_custom_field_key || 'alertsensitivity'));
-  const v = f && f.dropdown && f.dropdown.value;
+  let v = f && f.dropdown && f.dropdown.value;
+  // Stripe dropdown values must be alphanumeric, so the Payment Link sends "bigmoves".
+  if (v === 'bigmoves') v = 'big-moves';
   return TIERS.includes(v) ? v : (AUD.default_tier || 'standard');
 }
 
