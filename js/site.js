@@ -216,9 +216,19 @@ function bindWeeklySignup(form){
       .then(function(){ if(btn) btn.disabled=false; });
   });
 }
+function loadCyberTheme(){
+  // Neon theme extras (homepage ticker and top-rate readout). Only runs in the browser.
+  if(!document.getElementById('rate-ticker') && !document.getElementById('splash-top')) return;
+  if(document.querySelector('script[data-cyber]')) return;
+  const s=document.createElement('script');
+  s.src='js/cyber.js';
+  s.setAttribute('data-cyber','1');
+  document.body.appendChild(s);
+}
 function boot(){
   setActiveNav();
   bindWeeklySignup();
+  loadCyberTheme();
 }
 document.addEventListener('DOMContentLoaded', boot);
 
