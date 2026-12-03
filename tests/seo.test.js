@@ -1,0 +1,64 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('fs');
+const path = require('path');
+
+const root = path.join(__dirname, '..');
+const pages = fs.readdirSync(root).filter(f => f.endsWith('.html')).sort();
+const read = f => fs.readFileSync(path.join(root, f), 'utf8');
+const noindex = h => /<meta[^>]+name="robots"[^>]+noindex/i.test(h);
+const indexable = pages.filter(f => f !== '404.html' && !noindex(read(f)));
+const expectedUrl = f => 'https://cashscoreboard.com/' + (f === 'index.html' ? '' : f);
+
+test('every indexable page has a self canonical, title and description in range', () => {
+  for (const f of indexable) {
+    const h = read(f);
+    const canon = (h.match(/<link rel="canonical" href="([^"]+)"/) || [])[1];
+    assert.equal(canon, expectedUrl(f), f + ' canonical');
+    const title = (h.match(/<title>([\s\S]*?)<\/title>/) || [])[1].trim();
+    assert.ok(title.length >= 20 && title.length <= 70, `${f} title length ${title.length}`);
+    const long = title.replace(' · cashscoreboard.com', '');
+    assert.ok(long.length <= 50, `${f} topic part of title too long (${long.length})`);
+    const desc = (h.match(/<meta name="description" content="([^"]*)"/) || [])[1];
+    assert.ok(desc && desc.length >= 70 && desc.length <= 160, `${f} description length ${desc && desc.length}`);
+  }
+});
+
+test('titles and descriptions are unique', () => {
+  const titles = new Set(), descs = new Set();
+  for (const f of indexable) {
+    const h = read(f);
+    const t = h.match(/<title>([\s\S]*?)<\/title>/)[1].trim();
+    const d = h.match(/<meta name="description" content="([^"]*)"/)[1];
+    assert.ok(!titles.has(t), 'duplicate title ' + t); titles.add(t);
+    assert.ok(!descs.has(d), 'duplicate description ' + d); descs.add(d);
+  }
+});
+
+test('sitemap lists exactly the indexable pages, bare-domain https URLs, valid dates', () => {
+  const xml = read('sitemap.xml');
+  const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]).sort();
+  assert.deepEqual(locs, indexable.map(expectedUrl).sort());
+  const today = new Date(Date.now() + 24 * 3600 * 1000).toISOString().slice(0, 10);
+  for (const m of xml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)) {
+    assert.match(m[1], /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(m[1] <= today, 'lastmod in the future: ' + m[1]);
+  }
+  assert.equal([...xml.matchAll(/<lastmod>/g)].length, locs.length);
+});
+
+test('robots.txt allows crawling and points at the sitemap', () => {
+  const r = read('robots.txt');
+  assert.match(r, /User-agent: \*\s+Allow: \//);
+  assert.match(r, /Sitemap: https:\/\/cashscoreboard\.com\/sitemap\.xml/);
+  assert.ok(!/Disallow:\s*\/\s*$/m.test(r));
+});
+
+test('rate pages ship pre-rendered table rows, not an empty shell', () => {
+  for (const f of ['hysa.html', 'money-market-funds.html', 'no-penalty-cds.html', 't-bills.html', 'brokerage-sweeps.html']) {
+    const h = read(f);
+    const body = h.match(/<tbody id="[^"]+">([\s\S]*?)<\/tbody>/);
+    assert.ok(body && /<tr>/.test(body[1]), f + ' has an empty tbody in the static HTML');
+    assert.ok(!/Loading verified rows/.test(h), f + ' still shows the loading text');
+  }
+});
