@@ -269,14 +269,13 @@ async function refreshTBillsLive(data){
       ensure('cash-planner.html', 'Planner', 'planner');
       ensure('tbill-ladder-guide.html', 'T-bill guide', 'tbill-guide');
       ensure('budget-templates.html', 'Templates', 'budget-templates');
-      ensure('pro-alerts.html', 'Pro alerts', 'pro-alerts');
     }
     var footer = document.querySelector('footer');
     if(footer){
       if(!footer.querySelector('[data-footer="products"]')){
         var p = document.createElement('p');
         p.setAttribute('data-footer', 'products');
-        p.innerHTML = '<a href="cash-planner.html">Cash planner spreadsheet</a> · <a href="tbill-ladder-guide.html">T-bill ladder guide</a> · <a href="budget-templates.html">Budget templates</a> · <a href="pro-alerts.html">Pro rate alerts</a>';
+        p.innerHTML = '<a href="cash-planner.html">Cash planner spreadsheet</a> · <a href="tbill-ladder-guide.html">T-bill ladder guide</a> · <a href="budget-templates.html">Budget templates</a>';
         footer.appendChild(p);
       }
       if(!footer.querySelector('[data-footer="tip"]')){
