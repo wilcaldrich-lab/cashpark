@@ -1,6 +1,6 @@
 {
-  "generated_at_et": "2026-12-03 11:53 EST",
-  "note": "Only rates verified on official issuer or government pages on 2026-12-03. Promotional 'up to' offers and pages that did not print a number were omitted. No affiliate links. T-bill rows are refreshed automatically from Treasury feeds; see each row's as-of or auction date. Where an official page still carried an older as-of date or no date, the existing rate and as-of date were kept: SoFi rate sheet October 20 (still current on the issuer page), FDIC national average November 16 (the FDIC page still shows the November 16 table), Popular Direct effective November 23, Ally rates November 30, Happen Bank December 2. Synchrony's public High Yield Savings page printed no APY or date in its HTML on 2026-12-03, so the 3.75% APY with its 2026-11-25 as-of date was kept. Bread Savings prints a script-filled 'accurate as of' date, so its as-of is the date the page was read.",
+  "generated_at_et": "2026-12-04 07:20 EST",
+  "note": "Rates file updated 2026-12-04 after a re-check of SoFi, Synchrony, and Popular Direct on official issuer pages (and Synchrony's official retail products API). Other cash rates were last verified on official issuer or government pages on 2026-12-03. Promotional 'up to' offers and pages that did not print a number were omitted. No affiliate links. T-bill rows are refreshed automatically from Treasury feeds; see each row's as-of or auction date. SoFi Bank rate sheet is still 'Rates Effective as of: October 20, 2026' and still lists 3.30% APY with eligible direct deposit or $5,000 qualifying deposits, and 0.80% APY without (Tables 4 and 5). Popular Direct Plus Savings is still 4.25% APY and 4.162% interest rate, with the official disclosure effective as of Monday, November 23, 2026. Synchrony's public High Yield Savings page, still titled November 2026 Rates, printed no APY or date in its HTML on 2026-12-04 (the 'accurate as of' span was empty), but Synchrony's official retail products API, which that page loads, still listed 3.75% APY on every High Yield Savings balance tier (productId 100), so the 3.75% APY with its 2026-11-25 as-of date was kept. Where other official pages still carried an older as-of date on 2026-12-03, those dates were kept: FDIC national average November 16, Ally rates November 30, Happen Bank December 2. Bread Savings prints a script-filled 'accurate as of' date, so its as-of is the date that page was read.",
   "brokerage_sweeps": [
     {
       "name": "Charles Schwab \u2014 Bank Sweep / Schwab One Interest (everyday uninvested cash)",
@@ -114,7 +114,7 @@
       "rate_pct": 3.3,
       "metric": "APY",
       "as_of": "2026-10-20",
-      "notes": "Table 4 of the SoFi Bank rate sheet. Without eligible direct deposit, $5,000 qualifying deposits every 31 days, or SoFi Plus, the savings APY is 0.80%. SoFi Plus tier (up to 4.70% on the first $20,000) is a paid membership and is not this row.",
+      "notes": "Table 4 of the SoFi Bank rate sheet. Without eligible direct deposit, $5,000 qualifying deposits every 31 days, or SoFi Plus, the savings APY is 0.80%. SoFi Plus tier (up to 4.70% on the first $20,000) is a paid membership and is not this row. Official PDF still titled 'Rates Effective as of: October 20, 2026' and 'Last Updated: October 20, 2026' when re-checked on 2026-12-04.",
       "source_name": "SoFi Bank rate sheet",
       "source_url": "https://www.sofi.com/legal/banking-rate-sheet",
       "fdic": true
@@ -134,7 +134,7 @@
       "rate_pct": 3.75,
       "metric": "APY",
       "as_of": "2026-11-25",
-      "notes": "ProductId 100, 3.75% APY on every balance tier in Synchrony's retail products API, which the public rate page loads. The public High Yield Savings page, titled November 2026 Rates, prints 3.75% APY and states that all APYs are accurate as of 11/21/2026.",
+      "notes": "ProductId 100, 3.75% APY on every balance tier in Synchrony's official retail products API, which the public rate page loads. Re-checked 2026-12-04: the API still shows 3.75% APY (3.68% interest rate) on every tier. The public High Yield Savings page, titled November 2026 Rates, still prints no APY or date in its HTML (the 'accurate as of' span was empty), so the 2026-11-25 as-of date was kept.",
       "source_name": "Synchrony Bank High Yield Savings",
       "source_url": "https://www.synchrony.com/banking/products/high-yield-savings",
       "fdic": true
@@ -154,7 +154,7 @@
       "rate_pct": 4.25,
       "metric": "APY",
       "as_of": "2026-11-23",
-      "notes": "Popular Bank product that replaced Select Savings. $5,000 minimum opening deposit in new money. Issuer page lists 4.25% APY and 4.162% interest rate, effective Thursday, November 19, 2026. Rate may change at any time.",
+      "notes": "Popular Bank product that replaced Select Savings. $5,000 minimum opening deposit in new money. Issuer page lists 4.25% APY and 4.162% interest rate, effective as of Monday, November 23, 2026. Rate may change at any time. Re-checked on the official savings page on 2026-12-04.",
       "source_name": "Popular Direct Plus Savings",
       "source_url": "https://www.populardirect.com/products/savings/",
       "fdic": true
@@ -251,7 +251,7 @@
       "metric": "APY",
       "term": "11 months",
       "as_of": "2026-11-25",
-      "notes": "API description '11 MONTH NO PENALTY CD' (productId 611) is 0.25% APY on every balance tier, including $100,000+. The public High Yield Savings page states that all APYs are accurate as of 11/21/2026.",
+      "notes": "API description '11 MONTH NO PENALTY CD' (productId 611) is 0.25% APY on every balance tier, including $100,000+. Re-checked 2026-12-04 on Synchrony's official retail products API; the rate is unchanged. The public High Yield Savings page still prints no 'accurate as of' date in its HTML, so the 2026-11-25 as-of date was kept.",
       "source_name": "Synchrony Bank retail products API",
       "source_url": "https://api.syf.com/v1/retailBank/products?serviceLevel=0000000",
       "fdic": true
