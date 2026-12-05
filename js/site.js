@@ -232,6 +232,15 @@ function boot(){
 }
 document.addEventListener('DOMContentLoaded', boot);
 
+function dailyBillSourcePhrase(data){
+  const rows=(data && data.tbills_daily) || [];
+  const urls=rows.map(function(r){ return String((r && r.source_url) || ''); }).join('\n');
+  const json=urls.indexOf('current.json') !== -1;
+  const xml=urls.indexOf('pages/xml') !== -1;
+  if(json && !xml) return 'the Treasury JSON API';
+  if(xml && !json) return 'the Treasury XML feed';
+  return 'U.S. Treasury daily bill rates';
+}
 async function refreshTBillsLive(data){
   // TreasuryDirect does not send Access-Control-Allow-Origin, and its records
   // use competitiveAuctionCloseDate rather than auctionDate. A browser fetch
@@ -240,7 +249,7 @@ async function refreshTBillsLive(data){
   if(!el) return data;
   const daily=data && data.tbills_refreshed_at_et;
   el.textContent = daily
-    ? 'Daily yields were refreshed from the Treasury XML feed at '+daily+'. Auction dates are the competitive close dates stored with those rows. This page does not re-fetch TreasuryDirect in the browser.'
+    ? 'Daily yields were refreshed from '+dailyBillSourcePhrase(data)+' at '+daily+'. Auction dates are the competitive close dates stored with those rows. This page does not re-fetch TreasuryDirect in the browser.'
     : 'Daily yields and auction rows are the Treasury snapshots stored in the rates file.';
   el.className='small muted';
   return data;

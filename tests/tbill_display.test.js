@@ -194,6 +194,36 @@ test('MailerLite signup reads JSON and does not use JSONP', async () => {
   assert.equal(messages.length, 0);
 });
 
+test('T-bill status line names the JSON API when daily rows come from current.json', () => {
+  const el = { textContent: '', className: '' };
+  const local = {
+    document: {
+      readyState: 'loading',
+      addEventListener() {},
+      querySelector() { return null; },
+      getElementById(id) { return id === 'tbill-live-status' ? el : null; },
+      createElement() { return {}; },
+      head: { appendChild() {} },
+    },
+    fetch: async () => { throw new Error('network not used'); },
+    Number, String, Date,
+  };
+  local.window = local;
+  vm.createContext(local);
+  vm.runInContext(code, local);
+  local.refreshTBillsLive({
+    tbills_refreshed_at_et: '2026-12-05 11:18 EST',
+    tbills_daily: [{ source_url: 'https://home.treasury.gov/api/rates/daily_treasury_bill_rates/current.json' }],
+  });
+  assert.match(el.textContent, /Treasury JSON API at 2026-12-05 11:18 EST/);
+  assert.doesNotMatch(el.textContent, /Treasury XML feed/);
+  local.refreshTBillsLive({
+    tbills_refreshed_at_et: '2026-12-05 11:18 EST',
+    tbills_daily: [{ source_url: 'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates' }],
+  });
+  assert.match(el.textContent, /Treasury XML feed at 2026-12-05 11:18 EST/);
+});
+
 test('gtag snippet is injected once', () => {
   const scripts = [];
   const local = {

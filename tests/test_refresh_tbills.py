@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 import tempfile
 import unittest
 import urllib.error
@@ -364,6 +365,56 @@ class DailyJsonFallbackTests(unittest.TestCase):
             self.assertEqual(daily[0], "2026-12-03")
             self.assertFalse(any("JSON fallback failed" in e for e in errors))
 
+
+def _pct(n: float) -> str:
+    """Match js/site.js pct(): three decimals, drop one trailing zero."""
+    rounded = round((n + 1e-15) * 1000) / 1000
+    text = f"{rounded:.3f}"
+    if text.endswith("0"):
+        text = text[:-1]
+    return text + "%"
+
+
+class PrerenderedDailyBillTests(unittest.TestCase):
+    """Static HTML must show the same daily T-bill rows as data/rates.json."""
+
+    def test_tbill_pages_match_rates_file(self):
+        data = json.loads(RATES.read_text())
+        rows = data["tbills_daily"]
+        self.assertGreaterEqual(len(rows), 1)
+        pages = {
+            "t-bills.html": (ROOT / "t-bills.html").read_text(),
+            "index.html": (ROOT / "index.html").read_text(),
+            "t-bill-vs-hysa.html": (ROOT / "t-bill-vs-hysa.html").read_text(),
+            "best-place-for-idle-cash.html": (ROOT / "best-place-for-idle-cash.html").read_text(),
+        }
+        short_only = (ROOT / "where-to-park-cash-short-term.html").read_text()
+        urls = " ".join(row.get("source_url") or "" for row in rows)
+        status = re.search(
+            r'id="tbill-live-status"[^>]*>(.*?)</p>',
+            pages["t-bills.html"],
+        )
+        self.assertIsNotNone(status)
+        if "current.json" in urls and "pages/xml" not in urls:
+            self.assertIn("Treasury JSON API", status.group(1))
+            self.assertNotIn("Treasury XML feed", status.group(1))
+        elif "pages/xml" in urls and "current.json" not in urls:
+            self.assertIn("Treasury XML feed", status.group(1))
+        short = {"4-Week", "6-Week", "8-Week", "13-Week", "17-Week", "26-Week"}
+        for row in rows:
+            coupon = row.get("coupon_equivalent_yield_pct")
+            if not isinstance(coupon, (int, float)):
+                continue
+            shown = _pct(coupon)
+            as_of = row["as_of"]
+            term = row["term"]
+            for name, html in pages.items():
+                self.assertIn(as_of, html, name)
+                self.assertIn(shown, html, f"{name} {term}")
+                self.assertIn(term, html, name)
+            if term in short:
+                self.assertIn(shown, short_only, term)
+                self.assertIn(as_of, short_only, term)
 
 
 if __name__ == "__main__":

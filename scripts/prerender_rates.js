@@ -76,7 +76,9 @@ async function render(file, html) {
     const after = dom.window.document;
     const patches = [];
     for (const el of base.querySelectorAll('[id]')) {
-      if (el.children.length) continue;          // only empty or text-only placeholders
+      // Also rewrite tables that already contain rows. A later rates refresh
+      // used to update only text-only stamps (the "refreshed at" line) and
+      // leave yesterday's T-bill cells in the static HTML.
       if (['SCRIPT', 'STYLE'].includes(el.tagName)) continue;
       const now = after.getElementById(el.id);
       if (!now || now.innerHTML === el.innerHTML) continue;
