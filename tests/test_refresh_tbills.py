@@ -395,6 +395,22 @@ class PrerenderedDailyBillTests(unittest.TestCase):
             pages["t-bills.html"],
         )
         self.assertIsNotNone(status)
+        intro = re.search(
+            r'<section class="hero">.*?<p>(.*?)</p>',
+            pages["t-bills.html"],
+            re.S,
+        )
+        self.assertIsNotNone(intro)
+        self.assertNotIn("XML rounded", intro.group(1))
+        self.assertIn("whichever is newer", intro.group(1))
+        meta = re.search(
+            r'<meta name="description" content="([^"]*)"',
+            pages["t-bills.html"],
+        )
+        self.assertIsNotNone(meta)
+        self.assertLessEqual(len(meta.group(1)), 160)
+        self.assertNotIn("daily XML feed", meta.group(1))
+        self.assertIn("whichever is newer", meta.group(1))
         if "current.json" in urls and "pages/xml" not in urls:
             self.assertIn("Treasury JSON API", status.group(1))
             self.assertNotIn("Treasury XML feed", status.group(1))
