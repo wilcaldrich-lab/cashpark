@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Update T-bill rows in data/rates.json from Treasury feeds.
 
-Daily quotes still come from the daily Treasury bill XML. Auction rows come
-from the TreasuryDirect auctioned-securities API: the latest completed
-auction for each tracked bill term. A failed auction fetch does not replace
-those rows, and it does not roll back a daily quote update.
+Daily quotes are taken from the yearly Treasury bill XML and from Treasury's
+JSON current quote. When both succeed, the newer as-of date wins; the XML
+feed can lag after the JSON API has already published the latest day.
+Auction rows come from the TreasuryDirect auctioned-securities API: the
+latest completed auction for each tracked bill term. A failed auction fetch
+does not replace those rows, and it does not roll back a daily quote update.
 """
 from __future__ import annotations
 import json, sys, time, urllib.error, urllib.request, xml.etree.ElementTree as ET
@@ -450,27 +452,80 @@ def refresh_auctions(path: Path, fetch_records, now: datetime, max_age_days=None
     write_json(path, data)
     return rows
 
+def copy_maturities(from_rows, into_rows):
+    """Keep XML (or previously stored) maturities when a JSON quote has none."""
+    by_term = {row.get("term"): row for row in from_rows or []}
+    out = []
+    for row in into_rows:
+        new = dict(row)
+        prior = by_term.get(row.get("term")) or {}
+        if not new.get("maturity") and prior.get("maturity"):
+            new["maturity"] = prior["maturity"]
+        out.append(new)
+    return out
+
+
+def _try_daily_json(fetch_daily_fallback, today: date):
+    if fetch_daily_fallback is None:
+        return None
+    as_of_rows = fetch_daily_fallback()
+    check_daily_age(today, as_of_rows[0])
+    return as_of_rows
+
+
 def refresh_all(path: Path, fetch_text, fetch_records, now: datetime, fetch_daily_fallback=None):
     """Update daily quotes and auction rows. Each feed can fail on its own.
 
-    Daily XML selection is unchanged. Auction validation runs only after a
-    successful read, and a failure leaves the auction array already on disk.
+    The yearly XML feed and the JSON current quote are both considered.
+    If both succeed, the newer as-of date is published; XML is kept when the
+    dates match, because it includes maturity dates. Auction validation runs
+    only after a successful read, and a failure leaves the auction array
+    already on disk.
     """
     daily = None
     auctions = None
     errors = []
+    xml_daily = None
     try:
-        daily = refresh_file(path, fetch_text, now)
+        xml_daily = choose_daily_rows(now.date(), fetch_text)
     except SystemExit as exc:
         errors.append(str(exc))
-        if fetch_daily_fallback is not None:
+
+    json_daily = None
+    try:
+        json_daily = _try_daily_json(fetch_daily_fallback, now.date())
+    except (SystemExit, OSError, TimeoutError) as exc2:
+        if xml_daily is None:
+            errors.append(f"JSON fallback failed: {exc2}")
+
+    if xml_daily is not None and json_daily is not None:
+        if parse_as_of(json_daily[0]) > parse_as_of(xml_daily[0]):
+            # JSON published a later day than the lagging yearly XML feed.
+            stored = []
             try:
-                as_of_rows = fetch_daily_fallback()
-                check_daily_age(now.date(), as_of_rows[0])
-                daily = write_daily(path, as_of_rows, now)
-                errors.append("Used the Treasury JSON API for daily bill quotes.")
-            except (SystemExit, OSError, TimeoutError) as exc2:
-                errors.append(f"JSON fallback failed: {exc2}")
+                stored = json.loads(path.read_text()).get("tbills_daily") or []
+            except (OSError, json.JSONDecodeError):
+                stored = []
+            rows = copy_maturities(stored, copy_maturities(xml_daily[1], json_daily[1]))
+            daily = write_daily(path, (json_daily[0], rows), now)
+            errors.append(
+                "Used the Treasury JSON API because it had a newer daily quote "
+                f"than the XML feed ({xml_daily[0]})."
+            )
+        else:
+            daily = write_daily(path, xml_daily, now)
+    elif json_daily is not None:
+        stored = []
+        try:
+            stored = json.loads(path.read_text()).get("tbills_daily") or []
+        except (OSError, json.JSONDecodeError):
+            stored = []
+        rows = copy_maturities(stored, json_daily[1])
+        daily = write_daily(path, (json_daily[0], rows), now)
+        errors.append("Used the Treasury JSON API for daily bill quotes.")
+    elif xml_daily is not None:
+        daily = write_daily(path, xml_daily, now)
+
     try:
         auctions = refresh_auctions(path, fetch_records, now)
     except SystemExit as exc:

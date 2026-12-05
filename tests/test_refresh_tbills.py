@@ -254,6 +254,116 @@ class DailyJsonFallbackTests(unittest.TestCase):
             self.assertEqual(daily[0], "2026-12-01")
             self.assertEqual(data["tbills_daily"][0]["as_of"], "2026-12-01")
             self.assertEqual(data["tbills_auctions"], [{"keep": 1}])
+            self.assertTrue(any("Treasury JSON API for daily bill quotes" in e for e in errors))
+
+    XML_DEC3 = """<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"
+      xmlns:d="http://schemas.microsoft.com/ado/2007/08/dataservices"
+      xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata">
+  <entry>
+    <content type="application/xml">
+      <m:properties>
+        <d:INDEX_DATE>2026-12-03T00:00:00</d:INDEX_DATE>
+        <d:ROUND_B1_CLOSE_4WK_2>4.11</d:ROUND_B1_CLOSE_4WK_2>
+        <d:ROUND_B1_YIELD_4WK_2>4.18</d:ROUND_B1_YIELD_4WK_2>
+        <d:MATURITY_DATE_4WK>2027-01-05T00:00:00</d:MATURITY_DATE_4WK>
+        <d:ROUND_B1_CLOSE_13WK_2>4.22</d:ROUND_B1_CLOSE_13WK_2>
+        <d:ROUND_B1_YIELD_13WK_2>4.32</d:ROUND_B1_YIELD_13WK_2>
+      </m:properties>
+    </content>
+  </entry>
+</feed>
+"""
+
+    def test_refresh_all_uses_newer_json_when_xml_lags(self):
+        """Yearly XML can succeed with yesterday's quote after JSON has published today."""
+        from scripts.refresh_tbills import refresh_all, parse_daily_json
+
+        newer = dict(self.PAYLOAD)
+        newer["effective_date"] = "2026-12-04"
+        newer["current"] = dict(self.PAYLOAD["current"])
+        newer["current"]["Date"] = "12/04/2026"
+        newer["current"]["4 WEEKS COUPON EQUIVALENT"] = "4.17"
+        newer["current"]["4 WEEKS BANK DISCOUNT"] = "4.10"
+
+        def xml_ok(_year):
+            return self.XML_DEC3
+
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "rates.json"
+            path.write_text(json.dumps({"tbills_daily": [], "tbills_auctions": [{"keep": 1}]}))
+            now = datetime(2026, 12, 5, 10, 49, tzinfo=ZoneInfo("America/New_York"))
+
+            def no_auctions():
+                raise SystemExit("auction feed down")
+
+            daily, auctions, errors = refresh_all(
+                path, xml_ok, no_auctions, now, lambda: parse_daily_json(newer)
+            )
+            data = json.loads(path.read_text())
+            self.assertEqual(daily[0], "2026-12-04")
+            four = {row["term"]: row for row in data["tbills_daily"]}["4-Week"]
+            self.assertEqual(four["as_of"], "2026-12-04")
+            self.assertEqual(four["rate_pct"], 4.17)
+            self.assertEqual(four["discount_pct"], 4.10)
+            self.assertEqual(four["maturity"], "2027-01-05")
+            self.assertIn("current.json", four["source_url"])
+            self.assertEqual(data["tbills_auctions"], [{"keep": 1}])
+            self.assertTrue(any("newer daily quote" in e for e in errors))
+
+    def test_refresh_all_keeps_xml_when_json_is_not_newer(self):
+        from scripts.refresh_tbills import refresh_all, parse_daily_json
+
+        # JSON still on Dec 3, same as XML.
+        same = dict(self.PAYLOAD)
+        same["effective_date"] = "2026-12-03"
+
+        def xml_ok(_year):
+            return self.XML_DEC3
+
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "rates.json"
+            path.write_text(json.dumps({"tbills_daily": [], "tbills_auctions": []}))
+            now = datetime(2026, 12, 5, 10, 49, tzinfo=ZoneInfo("America/New_York"))
+
+            def no_auctions():
+                raise SystemExit("auction feed down")
+
+            daily, _auctions, errors = refresh_all(
+                path, xml_ok, no_auctions, now, lambda: parse_daily_json(same)
+            )
+            data = json.loads(path.read_text())
+            four = {row["term"]: row for row in data["tbills_daily"]}["4-Week"]
+            self.assertEqual(daily[0], "2026-12-03")
+            self.assertEqual(four["rate_pct"], 4.18)
+            self.assertEqual(four["maturity"], "2027-01-05")
+            self.assertIn("pages/xml", four["source_url"])
+            self.assertFalse(any("newer daily quote" in e for e in errors))
+            self.assertFalse(any("Treasury JSON API for daily bill quotes" in e for e in errors))
+
+    def test_refresh_all_keeps_xml_when_json_fails(self):
+        from scripts.refresh_tbills import refresh_all
+
+        def xml_ok(_year):
+            return self.XML_DEC3
+
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "rates.json"
+            path.write_text(json.dumps({"tbills_daily": [], "tbills_auctions": []}))
+            now = datetime(2026, 12, 5, 10, 49, tzinfo=ZoneInfo("America/New_York"))
+
+            def no_auctions():
+                raise SystemExit("auction feed down")
+
+            def bad_json():
+                raise SystemExit("json down")
+
+            daily, _auctions, errors = refresh_all(
+                path, xml_ok, no_auctions, now, bad_json
+            )
+            self.assertEqual(daily[0], "2026-12-03")
+            self.assertFalse(any("JSON fallback failed" in e for e in errors))
+
 
 
 if __name__ == "__main__":
