@@ -24,7 +24,7 @@ sandbox.window = sandbox;
 vm.createContext(sandbox);
 vm.runInContext(code, sandbox);
 
-const { pct, rateCell, tbillNumber, tbillScoreboardRow, tbillCalculatorOption, tbillDailyCells, rowHTML } = sandbox;
+const { pct, rateCell, tbillNumber, tbillScoreboardRow, tbillCalculatorOption, tbillDailyCells, rowHTML, affiliateCell } = sandbox;
 
 const live = JSON.parse(fs.readFileSync(path.join(root, 'data/rates.json'), 'utf8'));
 
@@ -222,6 +222,25 @@ test('T-bill status line names the JSON API when daily rows come from current.js
     tbills_daily: [{ source_url: 'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates' }],
   });
   assert.match(el.textContent, /Treasury XML feed at 2026-12-05 11:18 EST/);
+});
+
+test('open-account buttons are direct issuer links, not affiliate placeholders', () => {
+  const savings = affiliateCell({ name: 'Ally Bank Online Savings' });
+  const cd = affiliateCell({ name: 'Ally Bank No Penalty CD — 11 month' });
+  assert.match(savings, /data-affiliate-slot="ally"/);
+  assert.match(savings, /data-affiliate-status="direct"/);
+  assert.match(savings, /href="https:\/\/www\.ally\.com\/bank\/online-savings-account\/"/);
+  assert.match(savings, /rel="nofollow noopener"/);
+  assert.match(savings, />Visit Ally</);
+  assert.match(cd, /href="https:\/\/www\.ally\.com\/bank\/no-penalty-cd\/"/);
+  assert.match(cd, /data-affiliate-slot="ally"/);
+  assert.equal(affiliateCell({ name: 'FDIC national average — Savings' }), '<span class="affiliate-none">Official source only</span>');
+  assert.doesNotMatch(savings, /placeholder|Partner link pending|disclosures\.html/);
+  for (const file of ['index.html', 'hysa.html', 'no-penalty-cds.html', 'best-place-for-idle-cash.html']) {
+    const html = fs.readFileSync(path.join(root, file), 'utf8');
+    assert.equal(html.includes('data-affiliate-status="placeholder"'), false, file);
+    assert.equal(html.includes('>Partner link pending<'), false, file);
+  }
 });
 
 test('gtag snippet is injected once', () => {

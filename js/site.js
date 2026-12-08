@@ -61,9 +61,9 @@ function link(url,label){
   if(!url) return '—';
   return `<a href="${esc(url)}" rel="noopener noreferrer" target="_blank">${esc(label)||'source'}</a>`;
 }
-// Affiliate-ready CTA slots. Until a real, approved tracking URL is supplied,
-// every slot is a clearly marked placeholder that points at the disclosures
-// page. Do not invent or paste an affiliate URL here.
+// Open-account buttons. data-affiliate-slot stays so an approved program can
+// replace the URL later. Until then each button is a direct link to the
+// issuer's own product page, and the site earns nothing from it.
 function affiliateSlotId(row){
   const name=((row&&(row.name||row.affiliateName||row.label))||'').toLowerCase();
   if(!name) return null;
@@ -79,10 +79,36 @@ function affiliateSlotId(row){
   if(/\bhappen\b/.test(name)) return 'happen';
   return null;
 }
-function affiliateCell(row){
+function affiliateDirect(row){
   const id=affiliateSlotId(row);
-  if(!id) return '<span class="affiliate-none">Official source only</span>';
-  return '<a class="affiliate-cta placeholder" href="disclosures.html#affiliates" data-affiliate-slot="'+esc(id)+'" data-affiliate-status="placeholder" title="Placeholder only. No affiliate program is connected, and this is not a bank application link.">Partner link pending</a>';
+  if(!id) return null;
+  const name=((row&&(row.name||row.affiliateName||row.label))||'').toLowerCase();
+  const cd=/no[- ]?penalty|\bcd\b/.test(name);
+  const pages={
+    ally: cd
+      ? ['Ally','https://www.ally.com/bank/no-penalty-cd/']
+      : ['Ally','https://www.ally.com/bank/online-savings-account/'],
+    sofi: ['SoFi','https://www.sofi.com/banking/high-yield-savings-account/'],
+    marcus: cd
+      ? ['Marcus','https://www.marcus.com/us/en/savings/no-penalty-cds']
+      : ['Marcus','https://www.marcus.com/us/en/savings/high-yield-savings'],
+    synchrony: cd
+      ? ['Synchrony','https://www.synchrony.com/banking/products/cds/no-penalty']
+      : ['Synchrony','https://www.synchrony.com/banking/products/high-yield-savings'],
+    bread: ['Bread','https://www.breadfinancial.com/en/bread-savings.html'],
+    'sallie-mae': ['Sallie Mae','https://www.salliemae.com/savings/high-yield-savings-account/'],
+    'popular-direct': ['Popular Direct','https://www.populardirect.com/products/savings/'],
+    forbright: ['Forbright','https://www.forbrightbank.com/personal-banking/growth-savings/'],
+    happen: ['Happen','https://www.happen.com/personal-banking/savings/high-yield-savings']
+  };
+  const spec=pages[id];
+  if(!spec) return null;
+  return {id:id, bank:spec[0], url:spec[1]};
+}
+function affiliateCell(row){
+  const dest=affiliateDirect(row);
+  if(!dest) return '<span class="affiliate-none">Official source only</span>';
+  return '<a class="affiliate-cta direct" href="'+esc(dest.url)+'" data-affiliate-slot="'+esc(dest.id)+'" data-affiliate-status="direct" rel="nofollow noopener" target="_blank" title="Direct link to the bank\'s own page. cashscoreboard.com earns nothing from this link.">Visit '+esc(dest.bank)+'</a>';
 }
 function rowHTML(cells){
   return `<tr>${cells.map(c=>{
