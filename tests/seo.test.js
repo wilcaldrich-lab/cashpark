@@ -16,11 +16,14 @@ test('every indexable page has a self canonical, title and description in range'
     const canon = (h.match(/<link rel="canonical" href="([^"]+)"/) || [])[1];
     assert.equal(canon, expectedUrl(f), f + ' canonical');
     const title = (h.match(/<title>([\s\S]*?)<\/title>/) || [])[1].trim();
-    assert.ok(title.length >= 20 && title.length <= 70, `${f} title length ${title.length}`);
+    assert.ok(title.length >= 20 && title.length < 60, `${f} title length ${title.length}`);
     const long = title.replace(' · cashscoreboard.com', '');
     assert.ok(long.length <= 50, `${f} topic part of title too long (${long.length})`);
     const desc = (h.match(/<meta name="description" content="([^"]*)"/) || [])[1];
-    assert.ok(desc && desc.length >= 70 && desc.length <= 160, `${f} description length ${desc && desc.length}`);
+    assert.ok(desc && desc.length >= 70 && desc.length < 155, `${f} description length ${desc && desc.length}`);
+    const canonRe = canon.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    assert.match(h, new RegExp('<link rel="alternate" hreflang="en" href="' + canonRe + '"/>'), f + ' hreflang en');
+    assert.match(h, new RegExp('<link rel="alternate" hreflang="x-default" href="' + canon.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '"/>'), f + ' hreflang x-default');
   }
 });
 
@@ -45,6 +48,13 @@ test('sitemap lists exactly the indexable pages, bare-domain https URLs, valid d
     assert.ok(m[1] <= today, 'lastmod in the future: ' + m[1]);
   }
   assert.equal([...xml.matchAll(/<lastmod>/g)].length, locs.length);
+});
+
+test('IndexNow key file matches its name and the site has no search box', () => {
+  const keys = fs.readdirSync(root).filter(name => /^[0-9a-f]{32}\.txt$/.test(name));
+  assert.equal(keys.length, 1);
+  assert.equal(fs.readFileSync(path.join(root, keys[0]), 'utf8').trim(), keys[0].slice(0, -4));
+  assert.equal(read('index.html').includes('SearchAction'), false);
 });
 
 test('robots.txt allows crawling and points at the sitemap', () => {
