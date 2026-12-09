@@ -36,7 +36,8 @@ test('each explainer has the site SEO tags, one H1, and a FAQ', () => {
     assert.match(html, /"@type": "Dataset"/);
     assert.match(html, /loadRates\(/);
     assert.match(html, /Not investment, tax, or legal advice/);
-    assert.equal(html.includes('wilcaldrich@gmail.com'), false);
+    const privateEmail = ['wilcaldrich', 'gmail.com'].join('@');
+    assert.equal(html.includes(privateEmail), false);
     assert.match(html, /href="index\.html"/);
   }
 });
