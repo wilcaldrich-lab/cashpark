@@ -9,6 +9,8 @@
 <title>Cash at home vs. a safe deposit box · cashscoreboard.com</title>
 <meta name="description" content="Home safe, safe deposit box, or bank account: what the FDIC says is and is not insured, plus a calculator for the interest a cash stash gives up."/>
 <link rel="canonical" href="https://cashscoreboard.com/cash-at-home-and-safe-deposit-boxes.html"/>
+<link rel="alternate" hreflang="en" href="https://cashscoreboard.com/cash-at-home-and-safe-deposit-boxes.html"/>
+<link rel="alternate" hreflang="x-default" href="https://cashscoreboard.com/cash-at-home-and-safe-deposit-boxes.html"/>
 <meta property="og:title" content="Cash at home vs. a safe deposit box · cashscoreboard.com"/>
 <meta property="og:description" content="Home safe, safe deposit box, or bank account: what the FDIC says is and is not insured, plus a calculator for the interest a cash stash gives up."/>
 <meta property="og:type" content="website"/>
@@ -16,10 +18,14 @@
 <meta property="og:image" content="https://cashscoreboard.com/og-image.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="cashscoreboard.com: idle cash rates on a neon scoreboard"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Cash at home vs. a safe deposit box · cashscoreboard.com"/>
 <meta name="twitter:description" content="Home safe, safe deposit box, or bank account: what the FDIC says is and is not insured, plus a calculator for the interest a cash stash gives up."/>
 <meta name="twitter:image" content="https://cashscoreboard.com/og-image.png"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preload" href="https://fonts.gstatic.com/s/orbitron/v35/yMJRMIlzdpvBhQQL_Qq7dy0.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="preload" href="https://fonts.gstatic.com/s/rajdhani/v17/LDI2apCSOBg7S-QT7pa8FvOreec.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="stylesheet" href="css/site.css"/>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"/>
 <link rel="icon" href="favicon.ico" sizes="any"/>
@@ -34,9 +40,30 @@
   "image": "https://cashscoreboard.com/og-image.png",
   "publisher": {
     "@type": "Organization",
+    "@id": "https://cashscoreboard.com/#org",
     "name": "cashscoreboard.com",
     "url": "https://cashscoreboard.com/"
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Idle cash scoreboard", "item": "https://cashscoreboard.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Cash at home vs. a safe deposit box", "item": "https://cashscoreboard.com/cash-at-home-and-safe-deposit-boxes.html"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://cashscoreboard.com/#website",
+  "name": "cashscoreboard.com",
+  "url": "https://cashscoreboard.com/",
+  "publisher": {"@id": "https://cashscoreboard.com/#org"}
 }
 </script>
 </head>
@@ -130,7 +157,7 @@
   <p><strong>Not investment, tax, insurance, or legal advice.</strong> Rates change. Confirm on the linked source before acting. cashscoreboard.com publishes only items with a linked official or primary source, and labels collector conventions as such. No affiliate links on this page.</p>
 </footer>
 <script src="js/site.js"></script>
-<script src="js/paper-cash.js"></script>
-<script>pcInitStash();</script>
+<script src="js/paper-cash.js" defer></script>
+<script>document.addEventListener("DOMContentLoaded", function(){ pcInitStash(); });</script>
 </body>
 </html>

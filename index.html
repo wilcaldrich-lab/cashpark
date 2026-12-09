@@ -7,19 +7,25 @@
 <base href="/"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Idle cash scoreboard · cashscoreboard.com</title>
-<meta name="description" content="Scoreboard of verified brokerage sweeps, money market funds, Treasury bills, savings APYs, and no-penalty CDs, each with an as-of date and an official source."/>
+<meta name="description" content="Verified idle-cash rates: brokerage sweeps, money market funds, Treasury bills, savings APYs, and no-penalty CDs, each with an as-of date."/>
 <link rel="canonical" href="https://cashscoreboard.com/"/>
+<link rel="alternate" hreflang="en" href="https://cashscoreboard.com/"/>
+<link rel="alternate" hreflang="x-default" href="https://cashscoreboard.com/"/>
 <meta property="og:title" content="Idle cash scoreboard · cashscoreboard.com"/>
-<meta property="og:description" content="Scoreboard of verified brokerage sweeps, money market funds, Treasury bills, savings APYs, and no-penalty CDs, each with an as-of date and an official source."/>
+<meta property="og:description" content="Verified idle-cash rates: brokerage sweeps, money market funds, Treasury bills, savings APYs, and no-penalty CDs, each with an as-of date."/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://cashscoreboard.com/"/>
 <meta property="og:image" content="https://cashscoreboard.com/og-image.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="cashscoreboard.com: idle cash rates on a neon scoreboard"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Idle cash scoreboard · cashscoreboard.com"/>
-<meta name="twitter:description" content="Scoreboard of verified brokerage sweeps, money market funds, Treasury bills, savings APYs, and no-penalty CDs, each with an as-of date and an official source."/>
+<meta name="twitter:description" content="Verified idle-cash rates: brokerage sweeps, money market funds, Treasury bills, savings APYs, and no-penalty CDs, each with an as-of date."/>
 <meta name="twitter:image" content="https://cashscoreboard.com/og-image.png"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preload" href="https://fonts.gstatic.com/s/orbitron/v35/yMJRMIlzdpvBhQQL_Qq7dy0.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="preload" href="https://fonts.gstatic.com/s/rajdhani/v17/LDI2apCSOBg7S-QT7pa8FvOreec.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="stylesheet" href="css/site.css"/>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"/>
 <link rel="icon" href="favicon.ico" sizes="any"/>
@@ -39,12 +45,25 @@
       "@id": "https://cashscoreboard.com/#website",
       "name": "cashscoreboard.com",
       "url": "https://cashscoreboard.com/",
-      "description": "Scoreboard of verified brokerage sweeps, money market funds, Treasury bills, savings APYs, and no-penalty CDs, each with an as-of date and an official source.",
+      "description": "Verified idle-cash rates: brokerage sweeps, money market funds, Treasury bills, savings APYs, and no-penalty CDs, each with an as-of date.",
       "publisher": {
         "@id": "https://cashscoreboard.com/#org"
       }
     }
   ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Verified idle-cash scoreboard",
+  "description": "Verified idle-cash rates: brokerage sweeps, money market funds, Treasury bills, savings APYs, and no-penalty CDs, each with an as-of date.",
+  "url": "https://cashscoreboard.com/",
+  "dateModified": "2026-12-08",
+  "creator": {"@id": "https://cashscoreboard.com/#org"},
+  "isAccessibleForFree": true,
+  "license": "https://cashscoreboard.com/methodology.html"
 }
 </script>
 </head>
@@ -134,7 +153,6 @@ Scoreboard">Cash<span class="l2">Scoreboard</span></p>
   <p class="msg" id="cashpark-ml-msg" hidden></p>
 </div>
 </section>
-<div class="note" id="missing"><strong>Missing in v1:</strong> <div>• Capital One 360 Performance Savings — the issuer page rendered the APY as a non-numeric placeholder, so no number was published in the HTML.</div><div>• American Express High Yield Savings — the issuer page left the APY as an unfilled template.</div><div>• Barclays Online Savings and Tiered Savings — the issuer pages did not publish a numeric APY.</div><div>• CIT Bank Platinum Savings and No-Penalty CD — the issuer pages were an empty application shell.</div><div>• Discover Online Savings — the Discover savings URL redirected to Capital One and did not show a Discover APY.</div><div>• UFB Portfolio Savings — the issuer page only stated an 'up to 4.01% for up to 6 months' offer; the ongoing APY was not separated from the boost.</div><div>• Bask Bank savings — the homepage only showed promotional bundle APYs, not a standard savings APY.</div><div>• Default sweeps for Fidelity/E*TRADE/Vanguard/etc. beyond Schwab — need each firm's disclosure page verified.</div></div>
 <section class="card" style="margin-bottom:1rem">
   <h2>Top verified yields right now</h2>
   <p class="small muted" id="generated">Rates file generated 2026-12-08 03:03 EST. T-bill daily yields refreshed 2026-12-09 02:58 EST. Rates file updated 2026-12-08 after a re-check of savings, money market fund, sweep, and no-penalty CD rates on official issuer or government pages. Promotional 'up to' offers and pages that did not print a number were omitted. No affiliate links. T-bill rows are refreshed automatically from Treasury feeds; see each row's as-of or auction date. Where an official page still carried an older as-of date, that date was kept: SoFi rate sheet October 20, FDIC national average November 16 (the December update had not been posted), Popular Direct effective November 23, Ally rates November 30, Schwab Intelligent Portfolios sweep effective December 1, Vanguard VMFXX December 4, Fidelity SPAXX December 6. Synchrony's public High Yield Savings page still printed no APY or date in its HTML, but Synchrony's official retail products API still listed 3.75% APY on every High Yield Savings balance tier (productId 100) and 0.25% APY on the 11-month no-penalty CD (productId 611), so those rates and their 2026-11-25 as-of date were kept. Bread Savings prints a script-filled 'accurate as of' date, so its as-of is the date that page was read (2026-12-03).</p>
@@ -184,7 +202,6 @@ loadRates().then(data=>{
   const built = 'Rates file generated ' + (data.generated_at_et || '—') + '.';
   const bills = data.tbills_refreshed_at_et ? ' T-bill daily yields refreshed ' + data.tbills_refreshed_at_et + '.' : '';
   document.getElementById('generated').textContent = built + bills + ' ' + (data.note || '');
-  document.getElementById('missing').innerHTML = '<strong>Missing in v1:</strong> ' + (data.missing||[]).map(m=>'<div>• '+esc(m)+'</div>').join('');
   const rows=[];
   for(const r of data.brokerage_sweeps){rows.push({cat:'Brokerage sweep', name:r.name, rate:r.rate_pct, metric:r.metric, as_of:r.as_of, url:r.source_url, src:r.source_name});}
   for(const r of data.money_market_funds){rows.push({cat:'Money market fund', name:r.ticker+' — '+r.name, rate:r.rate_pct, metric:r.metric, as_of:r.as_of, url:r.source_url, src:r.source_name});}
@@ -198,6 +215,6 @@ loadRates().then(data=>{
   document.getElementById('scoreboard').innerHTML = ranked.map(r=>rowHTML([
     esc(r.cat), esc(r.name), rateCell(r.rate, r.metric), esc(r.as_of), link(r.url, r.src), affiliateCell(r)
   ])).join('');
-}).catch(e=>{document.getElementById('missing').textContent=String(e)});
+}).catch(e=>{document.getElementById('generated').textContent=String(e)});
 </script>
 </body></html>
