@@ -2,6 +2,7 @@
 """Tell IndexNow which cashscoreboard.com URLs just changed.
 
 The key file lives at the site root: <key>.txt, and its body is the key.
+Root HTML pages, including the explainer pages, are pinged when a commit changes them.
 After a rates refresh commit, the workflow runs:
 
     python3 scripts/indexnow.py --since HEAD~1
