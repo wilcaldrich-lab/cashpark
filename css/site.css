@@ -34,6 +34,14 @@ a:hover{text-decoration:underline;text-shadow:0 0 8px rgba(0,240,255,.6)}
 strong{color:#fff}
 .wrap{max-width:1120px;margin:0 auto;padding:0 1.1rem 3rem}
 
+/* slim bitcoin tip bar, above the sticky header */
+.btc-tip{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .55rem;padding:.4rem 1.1rem;background:rgba(6,6,11,.96);border-bottom:1px solid rgba(0,240,255,.45);font-size:.85rem;max-width:100%}
+.btc-tip-label{font-family:var(--display);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--y);font-size:.68rem;text-shadow:-1px 0 var(--m),1px 0 var(--c)}
+.btc-tip-addr{flex:1 1 12rem;min-width:0}
+.btc-tip-addr code{font-family:var(--mono);color:var(--c);font-size:.78rem;overflow-wrap:anywhere;word-break:break-all}
+.btc-tip-copy{font-family:var(--sans);font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.68rem;color:var(--m);background:transparent;border:1px solid var(--m);padding:.15rem .5rem;cursor:pointer;flex:0 0 auto}
+.btc-tip-copy:hover{color:#fff;border-color:var(--y);text-shadow:none}
+
 /* header */
 header{position:sticky;top:0;z-index:20;background:rgba(6,6,11,.88);backdrop-filter:blur(10px);border-bottom:2px solid var(--y);box-shadow:0 2px 22px rgba(252,238,10,.18)}
 .nav{display:flex;gap:1rem;align-items:center;justify-content:space-between;padding:.7rem 1.1rem;flex-wrap:wrap}

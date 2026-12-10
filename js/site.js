@@ -251,7 +251,50 @@ function loadCyberTheme(){
   s.setAttribute('data-cyber','1');
   document.body.appendChild(s);
 }
+var BTC_TIP = 'bc1qt558ajmrg2nuh6cc5q79fwuwazl3ltqq63n0x9';
+function ensureBtcTip(){
+  // Pages ship the bar in HTML. This adds it for any later page that loads site.js and forgets the markup.
+  if(document.querySelector('.btc-tip')) return;
+  var bar=document.createElement('div');
+  bar.className='btc-tip';
+  bar.setAttribute('role','note');
+  bar.innerHTML='<span class="btc-tip-label">Tip in Bitcoin:</span> <a class="btc-tip-addr" href="bitcoin:'+BTC_TIP+'"><code>'+BTC_TIP+'</code></a> <button type="button" class="btc-tip-copy" data-btc="'+BTC_TIP+'">Copy</button>';
+  document.body.insertBefore(bar, document.body.firstChild);
+}
+function bindBtcTip(){
+  document.querySelectorAll('.btc-tip-copy').forEach(function(btn){
+    if(btn._btcBound) return;
+    btn._btcBound=true;
+    btn.addEventListener('click', function(){
+      var addr=btn.getAttribute('data-btc') || BTC_TIP;
+      var label=btn.textContent;
+      function done(){
+        btn.textContent='Copied!';
+        setTimeout(function(){ btn.textContent=label; }, 1200);
+      }
+      function fallback(){
+        var ta=document.createElement('textarea');
+        ta.value=addr;
+        ta.setAttribute('readonly','');
+        ta.style.position='fixed';
+        ta.style.left='-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try{ document.execCommand('copy'); }catch(e){}
+        ta.remove();
+        done();
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(addr).then(done).catch(fallback);
+      }else{
+        fallback();
+      }
+    });
+  });
+}
 function boot(){
+  ensureBtcTip();
+  bindBtcTip();
   setActiveNav();
   bindWeeklySignup();
   loadCyberTheme();

@@ -1,0 +1,25 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('fs');
+const path = require('path');
+
+const root = path.join(__dirname, '..');
+const ADDR = 'bc1qt558ajmrg2nuh6cc5q79fwuwazl3ltqq63n0x9';
+
+function sitemapPages() {
+  const xml = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+  return [...xml.matchAll(/<loc>https:\/\/cashscoreboard\.com\/([^<]*)<\/loc>/g)].map(m => m[1] === '' ? 'index.html' : m[1]);
+}
+
+test('every sitemap page and the 404 page show the Bitcoin tip address', () => {
+  const names = sitemapPages();
+  assert.ok(names.length >= 47, 'sitemap page count ' + names.length);
+  names.push('404.html');
+  for (const name of names) {
+    const html = fs.readFileSync(path.join(root, name), 'utf8');
+    assert.equal(html.includes(ADDR), true, name);
+    assert.match(html, new RegExp('href="bitcoin:' + ADDR + '"'), name);
+    assert.match(html, /class="btc-tip"/, name);
+    assert.ok(html.indexOf('class="btc-tip"') < html.indexOf('<header>'), name + ' bar is above the header');
+  }
+});
