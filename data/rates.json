@@ -260,7 +260,7 @@
   "tbills_daily": [
     {
       "term": "4-Week",
-      "as_of": "2026-12-08",
+      "as_of": "2026-12-09",
       "source_name": "U.S. Treasury Daily Treasury Bill Rates",
       "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&field_tdr_date_value=2026",
       "metric": "Coupon equivalent yield and bank discount",
@@ -271,29 +271,29 @@
     },
     {
       "term": "6-Week",
-      "as_of": "2026-12-08",
+      "as_of": "2026-12-09",
       "source_name": "U.S. Treasury Daily Treasury Bill Rates",
       "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&field_tdr_date_value=2026",
       "metric": "Coupon equivalent yield and bank discount",
-      "coupon_equivalent_yield_pct": 4.21,
-      "rate_pct": 4.21,
-      "discount_pct": 4.13,
+      "coupon_equivalent_yield_pct": 4.23,
+      "rate_pct": 4.23,
+      "discount_pct": 4.15,
       "maturity": "2027-01-21"
     },
     {
       "term": "8-Week",
-      "as_of": "2026-12-08",
+      "as_of": "2026-12-09",
       "source_name": "U.S. Treasury Daily Treasury Bill Rates",
       "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&field_tdr_date_value=2026",
       "metric": "Coupon equivalent yield and bank discount",
-      "coupon_equivalent_yield_pct": 4.26,
-      "rate_pct": 4.26,
-      "discount_pct": 4.17,
+      "coupon_equivalent_yield_pct": 4.24,
+      "rate_pct": 4.24,
+      "discount_pct": 4.16,
       "maturity": "2027-02-02"
     },
     {
       "term": "13-Week",
-      "as_of": "2026-12-08",
+      "as_of": "2026-12-09",
       "source_name": "U.S. Treasury Daily Treasury Bill Rates",
       "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&field_tdr_date_value=2026",
       "metric": "Coupon equivalent yield and bank discount",
@@ -304,29 +304,29 @@
     },
     {
       "term": "17-Week",
-      "as_of": "2026-12-08",
+      "as_of": "2026-12-09",
       "source_name": "U.S. Treasury Daily Treasury Bill Rates",
       "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&field_tdr_date_value=2026",
       "metric": "Coupon equivalent yield and bank discount",
-      "coupon_equivalent_yield_pct": 4.44,
-      "rate_pct": 4.44,
-      "discount_pct": 4.32,
-      "maturity": "2027-04-06"
+      "coupon_equivalent_yield_pct": 4.46,
+      "rate_pct": 4.46,
+      "discount_pct": 4.34,
+      "maturity": "2027-04-13"
     },
     {
       "term": "26-Week",
-      "as_of": "2026-12-08",
+      "as_of": "2026-12-09",
       "source_name": "U.S. Treasury Daily Treasury Bill Rates",
       "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&field_tdr_date_value=2026",
       "metric": "Coupon equivalent yield and bank discount",
-      "coupon_equivalent_yield_pct": 4.55,
-      "rate_pct": 4.55,
-      "discount_pct": 4.39,
+      "coupon_equivalent_yield_pct": 4.56,
+      "rate_pct": 4.56,
+      "discount_pct": 4.4,
       "maturity": "2027-06-10"
     },
     {
       "term": "52-Week",
-      "as_of": "2026-12-08",
+      "as_of": "2026-12-09",
       "source_name": "U.S. Treasury Daily Treasury Bill Rates",
       "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&field_tdr_date_value=2026",
       "metric": "Coupon equivalent yield and bank discount",
@@ -379,11 +379,11 @@
     },
     {
       "term": "17-Week",
-      "investment_rate_pct": 4.438,
-      "high_discount_rate_pct": 4.315,
-      "auction_date": "2026-12-02",
-      "maturity": "2027-04-06",
-      "cusip": "912797XQ5",
+      "investment_rate_pct": 4.459,
+      "high_discount_rate_pct": 4.335,
+      "auction_date": "2026-12-09",
+      "maturity": "2027-04-13",
+      "cusip": "912797XR3",
       "source_name": "TreasuryDirect auctioned securities API",
       "source_url": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json&type=Bill"
     },
@@ -418,5 +418,5 @@
     "Bask Bank savings \u2014 the homepage only showed promotional bundle APYs, not a standard savings APY.",
     "Default sweeps for Fidelity/E*TRADE/Vanguard/etc. beyond Schwab \u2014 need each firm's disclosure page verified."
   ],
-  "tbills_refreshed_at_et": "2026-12-09 11:28 EST"
+  "tbills_refreshed_at_et": "2026-12-10 02:08 EST"
 }
