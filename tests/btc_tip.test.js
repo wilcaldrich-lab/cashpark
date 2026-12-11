@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.join(__dirname, '..');
-const ADDR = 'bc1qt558ajmrg2nuh6cc5q79fwuwazl3ltqq63n0x9';
+const ADDR = 'bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh';
 
 function sitemapPages() {
   const xml = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');

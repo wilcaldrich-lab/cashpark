@@ -251,7 +251,7 @@ function loadCyberTheme(){
   s.setAttribute('data-cyber','1');
   document.body.appendChild(s);
 }
-var BTC_TIP = 'bc1qt558ajmrg2nuh6cc5q79fwuwazl3ltqq63n0x9';
+var BTC_TIP = 'bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh';
 function ensureBtcTip(){
   // Pages ship the bar in HTML. This adds it for any later page that loads site.js and forgets the markup.
   if(document.querySelector('.btc-tip')) return;
