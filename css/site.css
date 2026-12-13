@@ -313,5 +313,8 @@ div[role="region"][tabindex]{scrollbar-color:var(--m) transparent}
 .law-tools{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.6rem 0 1rem}
 .law-tools button{font:inherit;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.78rem;color:var(--c);background:transparent;border:1px solid var(--c);padding:.35rem .7rem;cursor:pointer}
 .law-tools button[aria-pressed="true"]{color:#111;background:var(--y);border-color:var(--y)}
+.pulse-strip{display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:center;justify-content:space-between;margin:.4rem 0 .8rem;padding:.45rem .7rem;border:1px solid rgba(0,240,255,.45);background:rgba(6,6,11,.72)}
+.pulse-strip p{margin:0}
+.pulse-strip a.cta{color:#111;background:var(--y);padding:.2rem .55rem;font-weight:700}
 .law-tools input{flex:1 1 12rem;min-width:0;padding:.45rem .7rem;border:1px solid var(--c);background:#f4f7fb;color:#111;font:inherit}
 @media (max-width:800px){.pp-grid{grid-template-columns:1fr}}

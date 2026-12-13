@@ -1,0 +1,115 @@
+{
+  "updated_at": "2026-12-13",
+  "metrics": [
+    {
+      "id": "fed-funds-target",
+      "label": "Federal funds target range",
+      "value": "4.00% to 4.25%",
+      "as_of": "2026-12-10",
+      "source_name": "Federal Reserve Bank of New York, Effective Federal Funds Rate",
+      "source_url": "https://markets.newyorkfed.org/api/rates/unsecured/effr/last/1.json",
+      "note": "The target range printed with the December 10, 2026 effective federal funds rate observation (4.14%). This is the range, not a midpoint."
+    },
+    {
+      "id": "cpi-u-yoy",
+      "label": "CPI-U year-over-year",
+      "value": "3.7%",
+      "as_of": "2026-11",
+      "source_name": "U.S. Bureau of Labor Statistics, CPI-U CUUR0000SA0",
+      "source_url": "https://data.bls.gov/timeseries/CUUR0000SA0",
+      "note": "One-decimal rounding of (336.040 / 324.122 - 1), November 2026 index versus November 2025."
+    },
+    {
+      "id": "tbill-52w",
+      "label": "52-week Treasury bill coupon-equivalent yield",
+      "value": "4.68%",
+      "as_of": "2026-12-11",
+      "source_name": "U.S. Treasury Daily Treasury Bill Rates",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&field_tdr_date_value=2026"
+    },
+    {
+      "id": "currency-stock",
+      "label": "U.S. currency in circulation, value",
+      "value": "$2,394.9 billion",
+      "as_of": "2025-12-31",
+      "source_name": "Federal Reserve, Currency in Circulation: Value",
+      "source_url": "https://www.federalreserve.gov/paymentsystems/coin_currcircvalue.htm",
+      "note": "Year-end denomination table, last updated March 5, 2026. This is not a weekly H.6 print. H.6 does not publish this denomination split, so no weekly H.6 total is shown."
+    },
+    {
+      "id": "fdic-limit",
+      "label": "FDIC standard maximum deposit insurance amount",
+      "value": "$250,000",
+      "as_of": "2023-edition",
+      "source_name": "12 U.S.C. § 1821",
+      "source_url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title12/html/USCODE-2023-title12-chap16-sec1821.htm",
+      "note": "The statute defines the standard maximum deposit insurance amount as $250,000, adjusted as that section provides."
+    }
+  ],
+  "items": [
+    {
+      "date": "2026-12-11",
+      "category": "Rates",
+      "title": "52-week bill yield is 4.68%",
+      "why": "That coupon-equivalent yield is the highest verified Treasury bill row on this site's rates file for that day.",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&field_tdr_date_value=2026",
+      "source_name": "U.S. Treasury Daily Treasury Bill Rates"
+    },
+    {
+      "date": "2026-12-10",
+      "category": "Rates",
+      "title": "Effective federal funds rate is 4.14%, target range 4.00% to 4.25%",
+      "why": "The policy range is the backdrop for short Treasury yields. It is not a savings-account rate.",
+      "source_url": "https://markets.newyorkfed.org/api/rates/unsecured/effr/last/1.json",
+      "source_name": "Federal Reserve Bank of New York"
+    },
+    {
+      "date": "2026-11",
+      "category": "Inflation",
+      "title": "CPI-U is 336.040 in November 2026, up from 324.122 a year earlier",
+      "why": "That index ratio is the inflation figure this site subtracts when it talks about a real cash yield.",
+      "source_url": "https://data.bls.gov/timeseries/CUUR0000SA0",
+      "source_name": "Bureau of Labor Statistics, CUUR0000SA0"
+    },
+    {
+      "date": "2026-11-16",
+      "category": "Banking & FDIC",
+      "title": "FDIC national interest-checking rate is 0.07%; savings is 0.39%",
+      "why": "A checking balance can earn far less than a Treasury bill even when both are cash.",
+      "source_url": "https://www.fdic.gov/national-rates-and-rate-caps/national-rates-and-rate-caps-november-2026",
+      "source_name": "FDIC National Rates and Rate Caps, November 16, 2026"
+    },
+    {
+      "date": "2025-12-31",
+      "category": "Physical Cash",
+      "title": "Currency in circulation was $2,394.9 billion at year-end 2025",
+      "why": "Most of that value is in $100 notes. The table was updated on the Fed site on March 5, 2026.",
+      "source_url": "https://www.federalreserve.gov/paymentsystems/coin_currcircvalue.htm",
+      "source_name": "Federal Reserve currency-in-circulation value table"
+    },
+    {
+      "date": "2026-05-11",
+      "category": "Physical Cash",
+      "title": "Cash was 14% of U.S. consumer payments in 2025",
+      "why": "The Federal Reserve's 2026 Diary still counts cash as about one in seven payments, by number.",
+      "source_url": "https://www.frbservices.org/news/press-releases/2026-diary-consumer-payment-choice-consumer-habits-hold-steady-payment-options-grow/",
+      "source_name": "Federal Reserve Financial Services, May 11, 2026"
+    },
+    {
+      "date": "2026-07-31",
+      "category": "Cash Laws",
+      "title": "Illinois signed a retail cash law that is not in effect until January 1, 2028",
+      "why": "A signed bill is not a rule you can rely on before its effective date.",
+      "source_url": "https://www.ilga.gov/Legislation/BillStatus/FullText?DocNum=4592&DocTypeID=HB&GAID=18&LegId=165452&Print=1&SessionID=114",
+      "source_name": "Illinois General Assembly, enrolled HB 4592"
+    },
+    {
+      "date": "2023-edition",
+      "category": "Banking & FDIC",
+      "title": "The standard deposit-insurance amount in statute is $250,000",
+      "why": "Cash in a safe deposit box is not that deposit. The limit applies to deposits the statute covers.",
+      "source_url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title12/html/USCODE-2023-title12-chap16-sec1821.htm",
+      "source_name": "12 U.S.C. § 1821"
+    }
+  ]
+}

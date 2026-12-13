@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<base href="/"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Grade your cash · cashscoreboard.com</title>
+<meta name="description" content="Score a cash split against the top verified T-bill yield and CPI-U inflation. The share card leaves your dollar amounts off."/>
+<link rel="canonical" href="https://cashscoreboard.com/cash-score.html"/>
+<link rel="alternate" hreflang="en" href="https://cashscoreboard.com/cash-score.html"/>
+<link rel="alternate" hreflang="x-default" href="https://cashscoreboard.com/cash-score.html"/>
+<meta property="og:title" content="Grade your cash · cashscoreboard.com"/>
+<meta property="og:description" content="Score a cash split against the top verified T-bill yield and CPI-U inflation. The share card leaves your dollar amounts off."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://cashscoreboard.com/cash-score.html"/>
+<meta property="og:image" content="https://cashscoreboard.com/og/cash-score.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Grade your cash"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Grade your cash · cashscoreboard.com"/>
+<meta name="twitter:description" content="Score a cash split against the top verified T-bill yield and CPI-U inflation. The share card leaves your dollar amounts off."/>
+<meta name="twitter:image" content="https://cashscoreboard.com/og/cash-score.png"/>
+<link rel="stylesheet" href="css/site.css"/>
+<link rel="icon" href="favicon.ico" sizes="any"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<link rel="manifest" href="/manifest.webmanifest"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type": "BreadcrumbList", "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Idle cash scoreboard", "item": "https://cashscoreboard.com/"},
+      {"@type": "ListItem", "position": 2, "name": "Grade your cash", "item": "https://cashscoreboard.com/cash-score.html"}
+    ]},
+    {"@type": "FAQPage", "mainEntity": [
+      {"@type": "Question", "name": "Is the Cash Score an official grade?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is this site's own 0 to 100 rule. It compares the yields you type with the top verified T-bill coupon-equivalent yield and the CPI-U year-over-year figure already stored here."}},
+      {"@type": "Question", "name": "Does the share button send my balances?", "acceptedAnswer": {"@type": "Answer", "text": "No. The default share text is the letter grade, the weighted APY, and the link to this page. Dollar amounts are not included."}}
+    ]}
+  ]
+}
+</script>
+</head>
+<body>
+<div class="btc-tip" role="note"><span class="btc-tip-label">Tip in Bitcoin:</span> <a class="btc-tip-addr" href="bitcoin:bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh"><code>bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh</code></a> <button type="button" class="btc-tip-copy" data-btc="bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh">Copy</button></div>
+<header><div class="wrap nav">
+  <a class="brand" href="/">cashscoreboard<span>.com</span></a>
+  <nav class="links">
+    <a href="/">Scoreboard</a>
+    <a href="/global/">Global</a>
+    <a href="purchasing-power.html">Purchasing power</a>
+    <a href="cash-score.html">Cash score</a>
+    <a href="physical-cash.html">Physical cash</a>
+    <a href="pulse.html">Pulse</a>
+    <a href="t-bills.html">T-Bills</a>
+    <a href="cash-rules.html">Cash rules</a>
+    <a href="methodology.html">Methodology</a>
+    <a href="disclosures.html">Disclosures</a>
+  </nav>
+</div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Idle cash scoreboard</a><span aria-hidden="true">/</span><span aria-current="page">Grade your cash</span></nav>
+<section class="hero">
+  <div class="pill">about 30 seconds</div>
+  <h1>Grade your cash</h1>
+  <p>Type how your cash is split. The score uses the yields you enter, the top verified 52-week T-bill yield on this site (4.68% as of 2026-12-11), and CPI-U inflation of 3.7% as of November 2026. The sample numbers already in the boxes are examples, not your accounts.</p>
+</section>
+<section class="card">
+  <h2 id="cs-letter">Cash Score: F</h2>
+  <p id="cs-summary">38.5 out of 100. Weighted yield 1.73%. Real yield after the 3.7% CPI-U figure: -1.97%.</p>
+  <p id="cs-gap">Annual dollars left on the table versus 4.68%, compounded annually before tax: $454.12 for 1 year and $2,577.10 for 5 years.</p>
+  <p id="cs-cover" class="small">Liquid months (checking plus savings, not T-bills): 4.0. This tool's band is 3 to 6 months. Physical cash of $200 to $1,000 is this tool's modest buffer, not a law.</p>
+  <p>
+    <button type="button" id="cs-copy">Copy score summary</button>
+    <a id="cs-share" href="https://x.com/intent/tweet?text=My%20Cash%20Score%20is%20F%20with%20a%20weighted%20APY%20of%201.73%25.%20Grade%20yours%3A%20https%3A%2F%2Fcashscoreboard.com%2Fcash-score.html">Share on X</a>
+  </p>
+  <h2>Your split</h2>
+  <form id="cash-score-form">
+    <div class="pp-grid">
+      <label>Checking amount ($)<input id="cs-check-amt" type="number" min="0" step="1" value="2000"/></label>
+      <label>Checking APY (%)<input id="cs-check-apy" type="number" min="0" step="0.01" value="0.07"/></label>
+      <label>Savings or money market amount ($)<input id="cs-save-amt" type="number" min="0" step="1" value="8000"/></label>
+      <label>Savings or money market APY (%)<input id="cs-save-apy" type="number" min="0" step="0.01" value="0.39"/></label>
+      <label>T-bills amount ($)<input id="cs-bill-amt" type="number" min="0" step="1" value="5000"/></label>
+      <label>T-bills yield (%)<input id="cs-bill-apy" type="number" min="0" step="0.01" value="4.68"/></label>
+      <label>Physical cash ($)<input id="cs-cash-amt" type="number" min="0" step="1" value="400"/></label>
+      <label>Monthly living expenses ($), optional<input id="cs-expenses" type="number" min="0" step="1" value="2500"/></label>
+    </div>
+    <p class="small muted">Checking starts at the FDIC national interest-checking rate, 0.07% as of November 16, 2026. Savings starts at the FDIC national savings rate, 0.39% on that same date, which is a benchmark, not a high-yield offer. T-bills start at the 52-week coupon-equivalent yield in this site's rates file. Physical cash is 0%. Replace any APY with the rate on your own statement.</p>
+  </form>
+  <h2>Next steps</h2>
+  <ol>
+    <li>Compare named verified rates on the <a href="/">scoreboard</a> before you treat 4.68% as a product you hold.</li>
+    <li>See how CPI-U changes old dollars on the <a href="/purchasing-power.html">purchasing-power</a> page.</li>
+    <li>If paper cash is large or tiny, read <a href="/physical-cash.html">physical cash</a> and the reporting limits on <a href="/cash-rules.html">cash rules</a>. Structuring to evade a report is a federal crime under 31 U.S.C. § 5324.</li>
+  </ol>
+</section>
+<section class="card" style="margin-top:1rem">
+  <h2>How the score is built</h2>
+  <p>The weighted yield is each bucket's amount times the APY you typed, divided by the total dollars. Up to 50 points compare that weighted yield with the benchmark. You get the full 50 only if your weighted yield is at least the benchmark. Up to 25 points compare your weighted yield with CPI-U. You get the full 25 only if your weighted yield reaches the benchmark while also clearing inflation. If you leave monthly expenses blank, those 75 points are scaled to 100 and emergency coverage is not scored.</p>
+  <p>If you enter expenses, up to 15 more points look at months of checking plus savings divided by that expense figure: 15 at 6 months or more, 10 at 3 to under 6, 5 at 1 to under 3, otherwise 0. T-bills are not counted as same-day liquid cash in that check. Up to 10 points look at physical cash: 10 if it is $200 to $1,000, 5 if it is above $1,000, 0 if it is under $200. Those 25 points sit on top of the 75, for a 100-point total. The letter grades run from A+ at 97 down through F below 60.</p>
+  <p>Dollars left on the table are the gap between compounding the total at the benchmark and compounding it at your weighted yield, once a year, for 1 year and for 5 years, rounded to cents, before tax. If your weighted yield is higher than the benchmark, the gap is negative and the line says you are ahead on this arithmetic. It is not a forecast and it is not tax.</p>
+  <p>Sources for the defaults: <a href="https://www.fdic.gov/national-rates-and-rate-caps/national-rates-and-rate-caps-november-2026" rel="noopener noreferrer" target="_blank">FDIC national rates, November 16, 2026</a>, <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&amp;field_tdr_date_value=2026" rel="noopener noreferrer" target="_blank">Treasury daily bill rates</a>, and <a href="https://data.bls.gov/timeseries/CUUR0000SA0" rel="noopener noreferrer" target="_blank">BLS CPI-U</a>. The 3-to-6-month band and the $200-to-$1,000 paper buffer are this calculator's own checks. They are not a statute.</p>
+</section>
+<section class="card" id="faq" style="margin-top:1rem">
+  <h2>Questions</h2>
+  <h3>Is the Cash Score an official grade?</h3>
+  <p>No. It is this site's own 0 to 100 rule. It compares the yields you type with the top verified T-bill coupon-equivalent yield and the CPI-U year-over-year figure already stored here.</p>
+  <h3>Does the share button send my balances?</h3>
+  <p>No. The default share text is the letter grade, the weighted APY, and the link to this page. Dollar amounts are not included.</p>
+</section>
+<section class="card related-scoreboards" style="margin-top:1rem">
+  <h2>Related Scoreboards &amp; Guides</h2>
+  <ul class="clean">
+    <li><a href="/">U.S. cash scoreboard</a></li>
+    <li><a href="/purchasing-power.html">Cash purchasing power</a></li>
+    <li><a href="/physical-cash.html">Physical cash and ATMs</a></li>
+    <li><a href="/cash-rules.html">U.S. cash rules</a></li>
+    <li><a href="/pulse.html">Daily cash pulse</a></li>
+  </ul>
+</section>
+</main>
+<footer class="wrap">
+  <p><strong>Not investment, tax, or legal advice.</strong> Replace the sample amounts and APYs with your own figures. Confirm every yield on its source.</p>
+  <p class="footer-links" data-footer="all-pages"><a href="/all-pages.html">All pages</a></p>
+</footer>
+<script src="js/cash-score.js"></script>
+<script src="js/site.js"></script>
+<script>
+(function(){
+  var bench = 4.68, cpi = 3.7;
+  function read(){
+    function v(id){ return document.getElementById(id).value; }
+    var check = Number(v('cs-check-amt')) || 0;
+    var save = Number(v('cs-save-amt')) || 0;
+    var result = cashScoreGrade({
+      buckets: [
+        {amount: check, apy: v('cs-check-apy')},
+        {amount: save, apy: v('cs-save-apy')},
+        {amount: v('cs-bill-amt'), apy: v('cs-bill-apy')},
+        {amount: v('cs-cash-amt'), apy: 0}
+      ],
+      benchmark: bench,
+      cpi: cpi,
+      expenses: v('cs-expenses'),
+      physical: v('cs-cash-amt'),
+      liquid: check + save
+    });
+    var letter = document.getElementById('cs-letter');
+    var summary = document.getElementById('cs-summary');
+    var gap = document.getElementById('cs-gap');
+    var cover = document.getElementById('cs-cover');
+    var share = document.getElementById('cs-share');
+    if (!result) {
+      letter.textContent = 'Cash Score: n/a';
+      summary.textContent = 'Enter at least one dollar amount.';
+      gap.textContent = 'n/a';
+      return;
+    }
+    letter.textContent = 'Cash Score: ' + result.letter;
+    summary.textContent = result.score.toFixed(1) + ' out of 100. Weighted yield ' + cashScorePct(result.weighted) + '. Real yield after the ' + cpi.toFixed(1) + '% CPI-U figure: ' + cashScorePct(result.real) + '.';
+    var one = cashScoreDollars(result.gap1);
+    var five = cashScoreDollars(result.gap5);
+    gap.textContent = result.gap1 >= 0
+      ? 'Annual dollars left on the table versus ' + bench.toFixed(2) + '%, compounded annually before tax: ' + one + ' for 1 year and ' + five + ' for 5 years.'
+      : 'On this arithmetic you are ahead of ' + bench.toFixed(2) + '% by ' + cashScoreDollars(-result.gap1) + ' in 1 year and ' + cashScoreDollars(-result.gap5) + ' in 5 years, compounded annually before tax.';
+    if (result.months == null) cover.textContent = 'Monthly expenses are blank, so emergency coverage is not scored. The yield points are scaled to 100.';
+    else cover.textContent = 'Liquid months (checking plus savings, not T-bills): ' + result.months.toFixed(1) + '. This tool\'s band is 3 to 6 months. Physical cash of $200 to $1,000 is this tool\'s modest buffer, not a law.';
+    var text = 'My Cash Score is ' + result.letter + ' with a weighted APY of ' + cashScorePct(result.weighted) + '. Grade yours: https://cashscoreboard.com/cash-score.html';
+    share.href = 'https://x.com/intent/tweet?text=' + encodeURIComponent(text);
+    share._summary = text;
+  }
+  document.getElementById('cash-score-form').addEventListener('input', function(){
+    read();
+    if (typeof trackEvent === 'function') trackEvent('calculator_use', {calculator:'cash_score'});
+  });
+  document.getElementById('cs-copy').addEventListener('click', function(){
+    var text = document.getElementById('cs-share')._summary || '';
+    var btn = this;
+    function done(){ var old = btn.textContent; btn.textContent = 'Copied!'; setTimeout(function(){ btn.textContent = old; }, 1200); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(done);
+    else done();
+  });
+  read();
+})();
+</script>
+</body>
+</html>
