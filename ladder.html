@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<base href="/"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>After-tax yield and T-bill ladder · cashscoreboard.com</title>
+<meta name="description" content="Compare a Treasury bill with a bank APY after federal and state tax, then split cash into four equal T-bill rungs. Yields are as of 2026-12-11."/>
+<link rel="canonical" href="https://cashscoreboard.com/ladder.html"/>
+<link rel="alternate" hreflang="en" href="https://cashscoreboard.com/ladder.html"/>
+<link rel="alternate" hreflang="x-default" href="https://cashscoreboard.com/ladder.html"/>
+<meta property="og:title" content="After-tax yield and T-bill ladder · cashscoreboard.com"/>
+<meta property="og:description" content="Compare a Treasury bill with a bank APY after federal and state tax, then split cash into four equal T-bill rungs. Yields are as of 2026-12-11."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://cashscoreboard.com/ladder.html"/>
+<meta property="og:image" content="https://cashscoreboard.com/og/ladder.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="After-tax cash yield and T-bill ladder"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="After-tax yield and T-bill ladder · cashscoreboard.com"/>
+<meta name="twitter:description" content="Compare a Treasury bill with a bank APY after federal and state tax, then split cash into four equal T-bill rungs. Yields are as of 2026-12-11."/>
+<meta name="twitter:image" content="https://cashscoreboard.com/og/ladder.png"/>
+<link rel="stylesheet" href="css/site.css"/>
+<link rel="icon" href="favicon.ico" sizes="any"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<link rel="manifest" href="/manifest.webmanifest"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type": "BreadcrumbList", "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Idle cash scoreboard", "item": "https://cashscoreboard.com/"},
+      {"@type": "ListItem", "position": 2, "name": "After-tax yield and T-bill ladder", "item": "https://cashscoreboard.com/ladder.html"}
+    ]},
+    {"@type": "FAQPage", "mainEntity": [
+      {"@type": "Question", "name": "Are Treasury bills exempt from state income tax?", "acceptedAnswer": {"@type": "Answer", "text": "31 U.S.C. § 3124 exempts stocks and obligations of the United States Government from taxation by a State or political subdivision, including tax that would count the interest. Federal income tax still applies. The statute lists exceptions, including certain franchise taxes and estate or inheritance taxes. This page is not tax advice."}},
+      {"@type": "Question", "name": "What is the tax-equivalent bank yield on this page?", "acceptedAnswer": {"@type": "Answer", "text": "It is the Treasury bill yield divided by one minus the state and local marginal rate you enter. Federal tax is applied to both the bill and the bank in the dollar comparison, so it cancels out of that equivalent yield."}}
+    ]}
+  ]
+}
+</script>
+</head>
+<body>
+<div class="btc-tip" role="note"><span class="btc-tip-label">Tip in Bitcoin:</span> <a class="btc-tip-addr" href="bitcoin:bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh"><code>bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh</code></a> <button type="button" class="btc-tip-copy" data-btc="bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh">Copy</button></div>
+<header><div class="wrap nav">
+  <a class="brand" href="/">cashscoreboard<span>.com</span></a>
+  <nav class="links">
+    <a href="/">Scoreboard</a>
+    <a href="state-of-cash-2026.html">2026 report</a>
+    <a href="ladder.html">Ladder</a>
+    <a href="glossary.html">Glossary</a>
+    <a href="counterfeit.html">Security</a>
+    <a href="pulse.html">Pulse</a>
+    <a href="cash-score.html">Cash score</a>
+    <a href="t-bills.html">T-Bills</a>
+    <a href="cash-rules.html">Cash rules</a>
+    <a href="disclosures.html">Disclosures</a>
+  </nav>
+</div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Idle cash scoreboard</a><span aria-hidden="true">/</span><span aria-current="page">After-tax yield and T-bill ladder</span></nav>
+<section class="hero">
+  <div class="pill">educational math</div>
+  <h1>After-tax yield and T-bill ladder</h1>
+  <p>Treasury bill interest is exempt from state and local income tax under 31 U.S.C. § 3124. Bank HYSA and CD interest is generally taxed by both the federal government and your state. Enter your own marginal rates. This page does not store a 50-state tax table.</p>
+</section>
+
+<section class="card" id="comparator">
+  <h2>After-tax cash yield</h2>
+  <p class="small">Coupon-equivalent yields below are from U.S. Treasury Daily Treasury Bill Rates in the site rates file, as of 2026-12-11. The 0.39% starter in the bank box is the FDIC national savings rate as of 2026-11-16, not a product APY. Replace it with the APY on the bank page you are comparing.</p>
+  <form id="tax-form" class="tool-form" autocomplete="off">
+    <label>Cash amount ($)<input id="tax-amount" inputmode="decimal" value="10000"></label>
+    <label>T-bill yield (%)<input id="tax-bill" inputmode="decimal" value="4.68"></label>
+    <label>Bank HYSA or CD APY (%)<input id="tax-bank" inputmode="decimal" value="0.39"></label>
+    <label>Federal marginal rate (%)<input id="tax-fed" inputmode="decimal" value="0"></label>
+    <label>State and local marginal rate (%)<input id="tax-state" inputmode="decimal" value="0"></label>
+  </form>
+  <p class="law-tools">
+    <button type="button" data-bill="52">52-week 4.68%</button>
+    <button type="button" data-bill="13">13-week 4.36%</button>
+    <button type="button" data-bill="4">4-week 4.18%</button>
+    <button type="button" id="state-zero">State rate 0%</button>
+  </p>
+  <p class="small" id="bill-note">Using the 52-week coupon-equivalent yield, 4.68%, as of 2026-12-11.</p>
+  <div class="grid grid-2" id="tax-out" aria-live="polite">
+    <div class="card"><div class="stat" id="out-tey">n/a</div><p class="small">Tax-equivalent bank yield. T-bill yield divided by (1 minus the state and local rate).</p></div>
+    <div class="card"><div class="stat" id="out-tbill">n/a</div><p class="small">After-tax annual dollars on the T-bill. Simple interest times (1 minus the federal rate). State tax is not applied.</p></div>
+    <div class="card"><div class="stat" id="out-bank">n/a</div><p class="small">After-tax annual dollars on the bank APY. Simple interest times (1 minus federal) times (1 minus state and local).</p></div>
+    <div class="card"><div class="stat" id="out-adv">n/a</div><p class="small">After-tax dollar advantage of the T-bill versus the bank on this amount. A negative number means the bank is ahead after the rates you entered.</p></div>
+  </div>
+</section>
+
+<section class="card" id="ladder" style="margin-top:1rem">
+  <h2>T-bill ladder</h2>
+  <p class="small">Four equal rungs. A 4-week ladder staggers a new bill about every 1 week, a 13-week ladder about every 3.25 weeks, and a 26-week ladder about every 6.5 weeks. Interest is a simple annualized estimate at the coupon-equivalent yield, not the dollars a short bill pays before it matures.</p>
+  <form id="ladder-form" class="tool-form" autocomplete="off">
+    <label>Total cash ($)<input id="lad-amount" inputmode="decimal" value="10000"></label>
+    <label>Ladder<select id="lad-term">
+      <option value="4" selected>4-week (4.18% as of 2026-12-11)</option>
+      <option value="13">13-week (4.36% as of 2026-12-11)</option>
+      <option value="26">26-week (4.56% as of 2026-12-11)</option>
+    </select></label>
+  </form>
+  <div style="overflow:auto"><table id="lad-table">
+    <thead><tr><th>Rung</th><th>Dollars</th><th>Cadence</th><th>Simple annualized interest</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p class="small" id="lad-total"></p>
+</section>
+
+<section class="card" style="margin-top:1rem">
+  <h2>What the statute actually says</h2>
+  <p>Section 3124(a) of title 31 says stocks and obligations of the United States Government are exempt from taxation by a State or political subdivision of a State. The exemption applies to each form of taxation that would require the obligation, the interest on the obligation, or both, to be considered in computing a tax. Two exceptions are written in the same subsection: a nondiscriminatory franchise tax, or another nonproperty tax in place of a franchise tax, imposed on a corporation; and an estate or inheritance tax. Subsection (b) says the federal tax status of interest on those obligations is decided under the Internal Revenue Code of 1986. Read the section: <a href="https://www.govinfo.gov/content/pkg/USCODE-2023-title31/html/USCODE-2023-title31-subtitleIII-chap31-subchapII-sec3124.htm" rel="noopener noreferrer" target="_blank">31 U.S.C. § 3124</a> (2023 edition on govinfo). Treasury bill interest is therefore out of a typical state income-tax base and still inside the federal income-tax base. Bank deposit interest and CD interest do not get that state exemption. They are generally in both bases.</p>
+  <p>The calculator follows that split and nothing else. After-tax T-bill dollars equal cash times the bill yield times (1 minus the federal marginal rate you type). After-tax bank dollars equal cash times the APY times (1 minus federal) times (1 minus the state and local rate you type). The tax-equivalent bank yield is the bill yield divided by (1 minus the state and local rate). Federal tax is on both sides, so it drops out of that equivalent yield. If you type a state rate of 0, the equivalent yield equals the bill yield. The 0% button is only for people whose state and locality do not tax this interest. It is not a list of those states.</p>
+  <p>Simple interest is the site convention. A bank APY already reflects compounding inside the bank’s own disclosure, and a coupon-equivalent yield is not an APY. This page multiplies each rate by the cash amount for one year and then applies the tax factors. It does not compound, it does not model the net investment income tax, itemized deductions, or a franchise tax, and it does not pick a bracket for you. There is no official 2026 federal bracket printed here. Type the marginal rate that applies to the next dollar of interest on your return, or leave the illustration at 0% if you only want the pretax gap.</p>
+  <p>The bill yields are the coupon-equivalent column, not the bank-discount column. On 2026-12-11 the file shows 4.68% for 52 weeks, 4.56% for 26 weeks, 4.36% for 13 weeks, and 4.18% for 4 weeks. Source: <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&amp;field_tdr_date_value=2026" rel="noopener noreferrer" target="_blank">U.S. Treasury Daily Treasury Bill Rates</a>, copied into <a href="/t-bills.html">the T-bill table</a>. The FDIC national savings rate of 0.39% and the interest-checking rate of 0.07% are as of 2026-11-16 on the <a href="https://www.fdic.gov/national-rates-and-rate-caps/national-rates-and-rate-caps-november-2026" rel="noopener noreferrer" target="_blank">FDIC national rates page</a>. Product APYs live on <a href="/hysa.html">HYSA</a> and <a href="/no-penalty-cds.html">no-penalty CDs</a>. Grade a mix of balances on <a href="/cash-score.html">Grade your cash</a>.</p>
+  <p>A ladder on this page is four equal slices of the cash you enter. The 4-week choice buys the idea of a new 4-week bill every week, so one rung matures about every 1 week once the ladder is full. Thirteen divided by four is 3.25, and twenty-six divided by four is 6.5, so those ladders are labeled about every 3.25 weeks and about every 6.5 weeks. Each rung’s dollar interest is that slice times the coupon-equivalent yield for a full year. It is not the discount you would receive on a bill that matures in a month. Auction dates, CUSIPs, and the investment rate from TreasuryDirect are a different column. The how-to for the structure, without this calculator, is <a href="/how-a-t-bill-ladder-works.html">how a T-bill ladder works</a> and <a href="/tbill-ladder-guide.html">the ladder guide</a>.</p>
+  <p>Educational math only. Not tax advice, not investment advice, and not a prediction of next week’s auction. Confirm the statute, the Treasury XML, and the bank’s own APY before you move cash. The <a href="/glossary.html">glossary</a> defines the words, and <a href="/state-of-cash-2026.html">State of Cash 2026</a> shows the pretax gap that this page then taxes.</p>
+</section>
+<section class="card related-scoreboards" style="margin-top:1rem">
+  <h2>Related Scoreboards &amp; Guides</h2>
+  <ul class="clean">
+    <li><a href="/t-bills.html">T-bill yields</a></li>
+    <li><a href="/tbill-coupon-equivalent-yield.html">Coupon-equivalent yield</a></li>
+    <li><a href="/t-bill-vs-hysa.html">T-bill vs HYSA</a></li>
+    <li><a href="/hysa.html">HYSA rates</a></li>
+    <li><a href="/cash-score.html">Grade your cash</a></li>
+    <li><a href="/glossary.html">Cash glossary</a></li>
+  </ul>
+</section>
+</main>
+<footer class="wrap">
+  <p><strong>Not investment, tax, or legal advice.</strong> Confirm each linked source. Yields move.</p>
+  <p class="footer-links" data-footer="all-pages"><a href="/all-pages.html">All pages</a></p>
+</footer>
+<script src="js/site.js"></script>
+<script>
+(function () {
+  var notes = {
+    '52': 'Using the 52-week coupon-equivalent yield, 4.68%, as of 2026-12-11.',
+    '13': 'Using the 13-week coupon-equivalent yield, 4.36%, as of 2026-12-11.',
+    '4': 'Using the 4-week coupon-equivalent yield, 4.18%, as of 2026-12-11.'
+  };
+  var ladderYield = { '4': 4.18, '13': 4.36, '26': 4.56 };
+  var ladderCadence = {
+    '4': 'every 1 week',
+    '13': 'about every 3.25 weeks',
+    '26': 'about every 6.5 weeks'
+  };
+  function num(id) {
+    var raw = document.getElementById(id).value.trim();
+    if (raw === '') return null;
+    var n = Number(raw);
+    return Number.isFinite(n) ? n : null;
+  }
+  function money(n) {
+    if (!Number.isFinite(n)) return 'n/a';
+    var sign = n < 0 ? '-' : '';
+    var cents = Math.round(Math.abs(n) * 100);
+    var whole = Math.floor(cents / 100).toLocaleString('en-US');
+    var frac = String(cents % 100).padStart(2, '0');
+    return sign + '$' + whole + '.' + frac;
+  }
+  function renderTax() {
+    var amount = num('tax-amount');
+    var bill = num('tax-bill');
+    var bank = num('tax-bank');
+    var fed = num('tax-fed');
+    var state = num('tax-state');
+    var tey = 'n/a';
+    var tbill = 'n/a';
+    var bankOut = 'n/a';
+    var adv = 'n/a';
+    if (bill !== null && state !== null && state >= 0 && state < 100) {
+      tey = (bill / (1 - state / 100)).toFixed(4) + '%';
+    }
+    if (amount !== null && amount >= 0 && bill !== null && bank !== null && fed !== null && state !== null && fed >= 0 && fed <= 100 && state >= 0 && state <= 100) {
+      var afterBill = amount * (bill / 100) * (1 - fed / 100);
+      var afterBank = amount * (bank / 100) * (1 - fed / 100) * (1 - state / 100);
+      tbill = money(afterBill);
+      bankOut = money(afterBank);
+      adv = money(afterBill - afterBank);
+    }
+    document.getElementById('out-tey').textContent = tey;
+    document.getElementById('out-tbill').textContent = tbill;
+    document.getElementById('out-bank').textContent = bankOut;
+    document.getElementById('out-adv').textContent = adv;
+  }
+  function renderLadder() {
+    var amount = num('lad-amount');
+    var term = document.getElementById('lad-term').value;
+    var y = ladderYield[term];
+    var body = document.querySelector('#lad-table tbody');
+    body.textContent = '';
+    if (amount === null || amount < 0) {
+      document.getElementById('lad-total').textContent = 'Enter a cash amount.';
+      return;
+    }
+    var totalCents = Math.round(amount * 100);
+    var base = Math.floor(totalCents / 4);
+    var extra = totalCents - base * 4;
+    var annual = 0;
+    for (var i = 0; i < 4; i++) {
+      var cents = base + (i === 3 ? extra : 0);
+      var dollars = cents / 100;
+      var interest = dollars * (y / 100);
+      annual += interest;
+      var tr = document.createElement('tr');
+      [String(i + 1), money(dollars), ladderCadence[term], money(interest) + ' at ' + y.toFixed(2) + '%'].forEach(function (cell) {
+        var td = document.createElement('td');
+        td.textContent = cell;
+        tr.appendChild(td);
+      });
+      body.appendChild(tr);
+    }
+    document.getElementById('lad-total').textContent = 'Four rungs total ' + money(totalCents / 100) + '. Simple annualized interest on the whole ladder at ' + y.toFixed(2) + '% is ' + money(annual) + '. As of 2026-12-11.';
+  }
+  document.getElementById('tax-form').addEventListener('input', renderTax);
+  document.getElementById('state-zero').addEventListener('click', function () {
+    document.getElementById('tax-state').value = '0';
+    renderTax();
+  });
+  document.querySelectorAll('[data-bill]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var key = btn.getAttribute('data-bill');
+      var yields = { '52': '4.68', '13': '4.36', '4': '4.18' };
+      document.getElementById('tax-bill').value = yields[key];
+      document.getElementById('bill-note').textContent = notes[key];
+      renderTax();
+    });
+  });
+  document.getElementById('ladder-form').addEventListener('input', renderLadder);
+  renderTax();
+  renderLadder();
+})();
+</script>
+</body>
+</html>
