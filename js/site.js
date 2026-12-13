@@ -419,6 +419,35 @@ function bindTracking(){
     }
   });
 }
+function bindEmbedCopy(){
+  document.querySelectorAll('[data-copy-embed]').forEach(function(btn){
+    if(btn._embedBound) return;
+    btn._embedBound=true;
+    btn.addEventListener('click', function(){
+      var id=btn.getAttribute('data-copy-embed');
+      var box=id ? document.getElementById(id) : null;
+      var text=box ? (box.value || box.textContent || '') : '';
+      var label=btn.textContent;
+      function done(){
+        btn.textContent='Copied!';
+        setTimeout(function(){ btn.textContent=label; }, 1200);
+      }
+      function fallback(){
+        if(!box) return;
+        box.focus();
+        box.select();
+        try{ document.execCommand('copy'); }catch(e){}
+        done();
+      }
+      trackEvent('embed_copy', {format:id || 'embed'});
+      if(navigator.clipboard && navigator.clipboard.writeText && text){
+        navigator.clipboard.writeText(text).then(done).catch(fallback);
+      }else{
+        fallback();
+      }
+    });
+  });
+}
 function boot(){
   ensureBtcTip();
   bindBtcTip();
@@ -426,6 +455,7 @@ function boot(){
   bindWeeklySignup();
   bindCalculators();
   bindTracking();
+  bindEmbedCopy();
   loadCyberTheme();
 }
 document.addEventListener('DOMContentLoaded', boot);

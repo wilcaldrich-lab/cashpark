@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="robots" content="noindex, nofollow"/>
+<title>Live cash yield badge</title>
+<style>
+  body{margin:0;font-family:"Rajdhani",system-ui,sans-serif;background:#06060b;color:#ecf3f8}
+  body.light{background:#f4f7fb;color:#111}
+  .card{border:1px solid #fcee0a;padding:1rem 1.1rem;margin:.4rem}
+  .k{font-family:"Orbitron",sans-serif;letter-spacing:.04em;color:#fcee0a;font-size:.78rem;text-transform:uppercase}
+  body.light .k{color:#8a6a00}
+  .rate{font-family:"Orbitron",sans-serif;font-size:2rem;color:#00f0ff;margin:.2rem 0}
+  body.light .rate{color:#0b6e8a}
+  a{color:#00f0ff}
+  body.light a{color:#0b4f66}
+  .btc{font-size:.75rem;overflow-wrap:anywhere;color:#a6b4c4}
+  body.compact .rate{font-size:1.4rem}
+  body.compact .card{padding:.6rem .7rem}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&amp;family=Rajdhani:wght@600&amp;display=swap"/>
+</head>
+<body>
+<div class="card">
+  <div class="k">Top verified U.S. cash yield</div>
+  <div class="rate" id="badge-rate">4.68%</div>
+  <div id="badge-name">52-Week coupon-equivalent yield, as of 2026-12-11</div>
+  <div id="badge-real">Real line: 0.98 percentage points. Simple subtraction: 4.68 minus 3.7, the CPI-U year-over-year figure as of 2026-11. Not the 13-week real yield on the global table.</div>
+  <p><a id="badge-home" href="https://cashscoreboard.com/">Powered by cashscoreboard.com</a></p>
+  <p class="btc">Tip in Bitcoin: <a href="bitcoin:bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh">bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh</a></p>
+</div>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search);
+  if(q.get('theme')==='light') document.body.classList.add('light');
+  if(q.get('size')==='compact') document.body.classList.add('compact');
+  function load(url){ return fetch(url, {cache:'no-store'}).then(function(r){ return r.json(); }); }
+  Promise.all([load('data/rates.json'), load('data/global-rates.json')]).then(function(pair){
+    var rates=pair[0], globalRates=pair[1];
+    var bills=(rates.tbills_daily||[]).filter(function(r){ return r.coupon_equivalent_yield_pct!=null; });
+    bills.sort(function(a,b){ return b.coupon_equivalent_yield_pct - a.coupon_equivalent_yield_pct; });
+    if(!bills.length) return;
+    var top=bills[0];
+    document.getElementById('badge-rate').textContent=top.coupon_equivalent_yield_pct+'%';
+    document.getElementById('badge-name').textContent=top.term+' coupon-equivalent yield, as of '+top.as_of;
+    var inf=globalRates.regions && globalRates.regions.US && globalRates.regions.US.inflation;
+    var line=document.getElementById('badge-real');
+    if(!inf || inf.value==null){ line.textContent='Real line: n/a. Inflation figure is n/a.'; return; }
+    var gap=Math.round((top.coupon_equivalent_yield_pct - inf.value)*100)/100;
+    line.textContent='Real line: '+gap+' percentage points. Simple subtraction of the CPI-U year-over-year figure as of '+(inf.as_of||'n/a')+'.';
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<base href="/"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Embed the cash scoreboard · cashscoreboard.com</title>
+<meta name="description" content="Copy an iframe or a script that shows the top verified U.S. cash yield, its as-of date, and a real-yield line when inflation is on file."/>
+<link rel="canonical" href="https://cashscoreboard.com/embed.html"/>
+<link rel="alternate" hreflang="en" href="https://cashscoreboard.com/embed.html"/>
+<link rel="alternate" hreflang="x-default" href="https://cashscoreboard.com/embed.html"/>
+<meta property="og:title" content="Embed the cash scoreboard · cashscoreboard.com"/>
+<meta property="og:description" content="Copy an iframe or a script that shows the top verified U.S. cash yield, its as-of date, and a real-yield line when inflation is on file."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://cashscoreboard.com/embed.html"/>
+<meta property="og:image" content="https://cashscoreboard.com/og/embed.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Embed the cash scoreboard"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Embed the cash scoreboard · cashscoreboard.com"/>
+<meta name="twitter:description" content="Copy an iframe or a script that shows the top verified U.S. cash yield, its as-of date, and a real-yield line when inflation is on file."/>
+<meta name="twitter:image" content="https://cashscoreboard.com/og/embed.png"/>
+<link rel="stylesheet" href="css/site.css"/>
+<link rel="icon" href="favicon.ico" sizes="any"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<link rel="manifest" href="/manifest.webmanifest"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Idle cash scoreboard", "item": "https://cashscoreboard.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Embed the cash scoreboard", "item": "https://cashscoreboard.com/embed.html"}
+  ]
+}
+</script>
+</head>
+<body>
+<div class="btc-tip" role="note"><span class="btc-tip-label">Tip in Bitcoin:</span> <a class="btc-tip-addr" href="bitcoin:bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh"><code>bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh</code></a> <button type="button" class="btc-tip-copy" data-btc="bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh">Copy</button></div>
+<header><div class="wrap nav">
+  <a class="brand" href="/">cashscoreboard<span>.com</span></a>
+  <nav class="links">
+    <a href="/">Scoreboard</a>
+    <a href="/global/">Global</a>
+    <a href="purchasing-power.html">Purchasing power</a>
+    <a href="calculator.html">Calculator</a>
+    <a href="t-bills.html">T-Bills</a>
+    <a href="cash-laws.html">Cash laws</a>
+    <a href="cash-rules.html">Cash rules</a>
+    <a href="embed.html">Embed</a>
+    <a href="methodology.html">Methodology</a>
+    <a href="disclosures.html">Disclosures</a>
+  </nav>
+</div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Idle cash scoreboard</a><span aria-hidden="true">/</span><span aria-current="page">Embed the cash scoreboard</span></nav>
+<section class="hero">
+  <div class="pill">free badge</div>
+  <h1>Embed the live cash yield</h1>
+  <p>A small card any page can show. The number is the top verified U.S. coupon-equivalent yield in the rates file, with that row's as-of date. The real line subtracts the CPI-U year-over-year figure in the global file when both exist. It always links back here.</p>
+</section>
+<section class="card">
+  <h2>Preview</h2>
+  <div class="law-tools" role="group" aria-label="Badge options">
+    <button type="button" id="theme-dark" aria-pressed="true">Dark</button>
+    <button type="button" id="theme-light" aria-pressed="false">Light</button>
+    <button type="button" id="size-full" aria-pressed="true">Full</button>
+    <button type="button" id="size-compact" aria-pressed="false">Compact</button>
+  </div>
+  <iframe id="embed-preview" title="Live badge preview" src="/embed-card.html?theme=dark&amp;size=full" style="border:0;width:min(100%,440px);height:320px;background:transparent"></iframe>
+</section>
+<section class="card" style="margin-top:1rem">
+  <h2>Copy the iframe</h2>
+  <textarea id="embed-iframe" readonly rows="4" style="width:100%;font-family:var(--mono);font-size:.85rem"></textarea>
+  <p><button type="button" data-copy-embed="embed-iframe">Copy iframe</button></p>
+  <h2>Copy the script</h2>
+  <textarea id="embed-script" readonly rows="3" style="width:100%;font-family:var(--mono);font-size:.85rem"></textarea>
+  <p><button type="button" data-copy-embed="embed-script">Copy script</button></p>
+  <h2>Copy a plain link</h2>
+  <textarea id="embed-link" readonly rows="2" style="width:100%;font-family:var(--mono);font-size:.85rem">Powered by cashscoreboard.com: https://cashscoreboard.com/</textarea>
+  <p><button type="button" data-copy-embed="embed-link">Copy link</button></p>
+  <p class="small muted">The script tag loads embed-widget.js, which inserts the same iframe. The card page asks crawlers not to index it. This showcase page is the one search engines should use.</p>
+</section>
+<section class="card" id="embed-explainer" style="margin-top:1rem">
+  <h2>What the badge is allowed to say</h2>
+  <p>The badge is a window onto the rates file, not a second scoreboard. It picks the Treasury bill row with the highest coupon-equivalent yield. The name on the card is that bill's term. The date is that row's as-of date. The percent is the coupon-equivalent yield, not the bank discount printed beside it in the file. If the file has no bill yield, the card does not invent one.</p>
+  <p>The real line is arithmetic, and it is labeled that way. It subtracts the United States CPI-U year-over-year figure stored in the global rates file from that coupon-equivalent yield. The inflation figure has its own as-of date, which is often a different month from the bill. The subtraction is not the real-yield cell on the global table. That cell uses the 13-week bill when that is the short yield the global file stored. The badge uses the top bill. Those can be different rows. If the inflation value is missing, the real line says n/a.</p>
+  <p>Nothing on the card is a promise that the yield will still be there tomorrow. The prerendered numbers are whatever the file held when this page was built. The card's script reads the same files again in the browser, so a later refresh of the rates file can change the iframe without editing the host page. A host that cached an old iframe document would be showing a stale copy. The as-of date is the check.</p>
+  <p>The link under the number goes to https://cashscoreboard.com/. That attribution is part of the badge. Removing it and keeping the number would strip the source. The plain-text copy box is only the link, for a newsletter that cannot run a script. An iframe is for a page that can show the card. The script tag is the same iframe, inserted by embed-widget.js, with a dark or light face and a compact or full size. Light mode uses dark text on a light background so the words stay readable. Compact mode only shortens the type. It does not drop the as-of date or the real line.</p>
+  <p>The badge does not show a savings APY, a money market fund yield, or a brokerage sweep. Those are different contracts and they live on their own pages. It does not give tax advice. It does not convert currencies. It does not say whether a store must take cash. That question is the <a href="/cash-laws.html">cash-law tracker</a> and the <a href="/cash-rules.html">cash-rules sheet</a>. Purchasing power over many years is the <a href="/purchasing-power.html">CPI-U calculator</a>, which uses index levels rather than this one subtraction.</p>
+  <p>Use the badge when you want a sourced percent and a date, with a road back to the table the percent came from. Use the full scoreboard when you need every row. If the card and the scoreboard ever disagree, the scoreboard's row and its source link are the ones to trust, and the card should be refreshed from that file.</p>
+</section>
+<section class="card related-scoreboards" style="margin-top:1rem">
+  <h2>Related Scoreboards &amp; Guides</h2>
+  <ul class="clean">
+    <li><a href="/">U.S. cash scoreboard</a></li>
+    <li><a href="/purchasing-power.html">Cash purchasing power</a></li>
+    <li><a href="/t-bills.html">Treasury bill yields</a></li>
+    <li><a href="/global/">Global cash yield scoreboard</a></li>
+    <li><a href="/methodology.html">Methodology</a></li>
+  </ul>
+</section>
+</main>
+<footer class="wrap">
+  <p><strong>Not investment advice.</strong> The badge repeats a row from the rates file. Confirm the source before you act.</p>
+  <p class="footer-links" data-footer="all-pages"><a href="/all-pages.html">All pages</a></p>
+<p class="footer-links"><a href="/cash-rules.html">Cash rules</a> · <a href="/embed.html">Embed the scoreboard</a></p>
+</footer>
+<script>
+(function(){
+  var theme='dark', size='full';
+  function snippet(){
+    var src='https://cashscoreboard.com/embed-card.html?theme='+theme+'&size='+size;
+    var w=size==='compact'?'320':'440';
+    var h=size==='compact'?'220':'320';
+    document.getElementById('embed-iframe').value='<iframe title="cashscoreboard.com live cash yield" src="'+src+'" width="'+w+'" height="'+h+'" style="border:0;max-width:100%" loading="lazy"></iframe>';
+    document.getElementById('embed-script').value='<script src="https://cashscoreboard.com/embed-widget.js" data-theme="'+theme+'" data-size="'+size+'"><\/script>';
+    var frame=document.getElementById('embed-preview');
+    frame.src='/embed-card.html?theme='+theme+'&size='+size;
+    frame.style.width=w+'px';
+    frame.style.height=h+'px';
+  }
+  function press(id, on){ var b=document.getElementById(id); if(b) b.setAttribute('aria-pressed', on?'true':'false'); }
+  document.getElementById('theme-dark').onclick=function(){ theme='dark'; press('theme-dark',true); press('theme-light',false); snippet(); };
+  document.getElementById('theme-light').onclick=function(){ theme='light'; press('theme-dark',false); press('theme-light',true); snippet(); };
+  document.getElementById('size-full').onclick=function(){ size='full'; press('size-full',true); press('size-compact',false); snippet(); };
+  document.getElementById('size-compact').onclick=function(){ size='compact'; press('size-full',false); press('size-compact',true); snippet(); };
+  snippet();
+})();
+</script>
+<script src="js/site.js"></script>
+</body>
+</html>
