@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<base href="/"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Cash purchasing power · cashscoreboard.com</title>
+<meta name="description" content="What past dollars buy at the latest BLS CPI-U index, and whether today&#x27;s top T-bill yield beats that inflation."/>
+<link rel="canonical" href="https://cashscoreboard.com/purchasing-power.html"/>
+<link rel="alternate" hreflang="en" href="https://cashscoreboard.com/purchasing-power.html"/>
+<link rel="alternate" hreflang="x-default" href="https://cashscoreboard.com/purchasing-power.html"/>
+<meta property="og:title" content="Cash purchasing power · cashscoreboard.com"/>
+<meta property="og:description" content="What past dollars buy at the latest BLS CPI-U index, and whether today&#x27;s top T-bill yield beats that inflation."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://cashscoreboard.com/purchasing-power.html"/>
+<meta property="og:image" content="https://cashscoreboard.com/og/purchasing-power.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Cash purchasing power"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Cash purchasing power · cashscoreboard.com"/>
+<meta name="twitter:description" content="What past dollars buy at the latest BLS CPI-U index, and whether today&#x27;s top T-bill yield beats that inflation."/>
+<meta name="twitter:image" content="https://cashscoreboard.com/og/purchasing-power.png"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="stylesheet" href="css/site.css"/>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"/>
+<link rel="icon" href="favicon.ico" sizes="any"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<link rel="manifest" href="/manifest.webmanifest"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Idle cash scoreboard",
+          "item": "https://cashscoreboard.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cash purchasing power",
+          "item": "https://cashscoreboard.com/purchasing-power.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which CPI number is used for a past year?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The BLS annual average, period M13, for series CUUR0000SA0. The current side of the ratio is the latest monthly index in the file, not an annual average for a year that is still in progress."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is a savings APY not in the real-yield panel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A savings APY is a deposit rate and can change. This panel uses zero and the top verified Treasury bill coupon-equivalent yield so each input is one sourced percent with a date."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a positive real result mean the cash beat inflation after tax?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The result is before tax. It is simple interest, not a compounded APY, and it uses the CPI index change over the latest twelve months rather than a prediction."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens when a year has no annual average?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That year is omitted. The calculator does not estimate an index, and it does not average a partial year and label it M13."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="btc-tip" role="note"><span class="btc-tip-label">Tip in Bitcoin:</span> <a class="btc-tip-addr" href="bitcoin:bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh"><code>bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh</code></a> <button type="button" class="btc-tip-copy" data-btc="bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh">Copy</button></div>
+<header><div class="wrap nav">
+  <a class="brand" href="/">cashscoreboard<span>.com</span></a>
+  <nav class="links">
+    <a href="/">Scoreboard</a>
+    <a href="/global/">Global</a>
+    <a href="purchasing-power.html">Purchasing power</a>
+    <a href="calculator.html">Calculator</a>
+    <a href="brokerage-sweeps.html">Sweeps</a>
+    <a href="money-market-funds.html">MMFs</a>
+    <a href="hysa.html">HYSA</a>
+    <a href="t-bills.html">T-Bills</a>
+    <a href="cashless.html">Cashless</a>
+    <a href="cash-laws.html">Cash laws</a>
+    <a href="paper-cash.html">Paper Cash</a>
+    <a href="methodology.html">Methodology</a>
+    <a href="newsletter.html">Newsletter</a>
+    <a href="disclosures.html">Disclosures</a>
+  </nav>
+</div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Idle cash scoreboard</a><span aria-hidden="true">/</span><span aria-current="page">Cash purchasing power</span></nav>
+<section class="hero">
+  <div class="pill">BLS CPI-U</div>
+  <h1>Cash purchasing power</h1>
+  <p>Two views of the same dollars. One uses official CPI-U indexes to show what a past amount buys at the latest index. The other asks whether cash at zero, or the top verified T-bill, beat the latest twelve-month index change. No estimated history.</p>
+</section>
+<section class="card">
+  <h2>Cash Purchasing Power Calculator</h2>
+  <div class="pp-controls">
+    <label for="pp-amount">Dollar amount<input id="pp-amount" type="number" min="0" step="1" value="10000" inputmode="decimal"/></label>
+    <label for="pp-year">Start year (BLS annual average)<select id="pp-year"><option value="1970" selected>1970</option>
+<option value="1971">1971</option>
+<option value="1972">1972</option>
+<option value="1973">1973</option>
+<option value="1974">1974</option>
+<option value="1975">1975</option>
+<option value="1976">1976</option>
+<option value="1977">1977</option>
+<option value="1978">1978</option>
+<option value="1979">1979</option>
+<option value="1980">1980</option>
+<option value="1981">1981</option>
+<option value="1982">1982</option>
+<option value="1983">1983</option>
+<option value="1984">1984</option>
+<option value="1985">1985</option>
+<option value="1986">1986</option>
+<option value="1987">1987</option>
+<option value="1988">1988</option>
+<option value="1989">1989</option>
+<option value="1990">1990</option>
+<option value="1991">1991</option>
+<option value="1992">1992</option>
+<option value="1993">1993</option>
+<option value="1994">1994</option>
+<option value="1995">1995</option>
+<option value="1996">1996</option>
+<option value="1997">1997</option>
+<option value="1998">1998</option>
+<option value="1999">1999</option>
+<option value="2000">2000</option>
+<option value="2001">2001</option>
+<option value="2002">2002</option>
+<option value="2003">2003</option>
+<option value="2004">2004</option>
+<option value="2005">2005</option>
+<option value="2006">2006</option>
+<option value="2007">2007</option>
+<option value="2008">2008</option>
+<option value="2009">2009</option>
+<option value="2010">2010</option>
+<option value="2011">2011</option>
+<option value="2012">2012</option>
+<option value="2013">2013</option>
+<option value="2014">2014</option>
+<option value="2015">2015</option>
+<option value="2016">2016</option>
+<option value="2017">2017</option>
+<option value="2018">2018</option>
+<option value="2019">2019</option>
+<option value="2020">2020</option>
+<option value="2021">2021</option>
+<option value="2022">2022</option>
+<option value="2023">2023</option>
+<option value="2024">2024</option>
+<option value="2025">2025</option></select></label>
+  </div>
+  <div class="pp-grid">
+    <section aria-labelledby="pp-a-title">
+      <h2 id="pp-a-title">What did idle cash lose?</h2>
+      <p class="small muted">Purchasing power uses the start year's M13 annual average and the latest monthly index. Cumulative inflation is the latest index divided by that annual average, minus one.</p>
+      <p id="pp-power" class="pp-out">$1,154.62 of buying power in November 2026. Indexes: 38.8 (1970 annual average) and 336.040 (November 2026).</p>
+      <p id="pp-cumul" class="pp-out">766.08% cumulative CPI-U change from the 1970 annual average to November 2026.</p>
+      <p id="pp-needed" class="pp-out">$86,608.25 in November 2026 matches the buying power of $10,000.00 in 1970.</p>
+      <p class="small">Source: <a href="https://data.bls.gov/timeseries/CUUR0000SA0" rel="noopener noreferrer" target="_blank">BLS CPI-U CUUR0000SA0</a>. Latest index 336.040 as of 2026-11.</p>
+    </section>
+    <section aria-labelledby="pp-b-title">
+      <h2 id="pp-b-title">Is your cash beating inflation right now?</h2>
+      <p class="small muted">The latest CPI-U index is 336.040 (November 2026). November 2025 was 324.122. The index ratio is 3.68%. Rounded to one decimal, that is the 3.7% figure on the global scoreboard, from the same two indexes. Nominal dollars are simple interest for one year. Inflation drag reprices that ending balance with the two monthly indexes. Before tax. Not a forecast.</p>
+      <h3>Cash at 0%</h3>
+      <p class="pp-out">Nominal dollars earned: <span id="pp-zero-nominal">$0.00</span></p>
+      <p class="pp-out">Inflation drag: <span id="pp-zero-drag">$354.66</span></p>
+      <p class="pp-out">Real purchasing power change: <span id="pp-zero-real">-$354.66</span></p>
+      <h3>52-Week Treasury bill, 4.68% coupon-equivalent yield, as of 2026-12-11</h3>
+      <p class="small">Source: <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&amp;field_tdr_date_value=2026" rel="noopener noreferrer" target="_blank">U.S. Treasury Daily Treasury Bill Rates</a></p>
+      <p class="pp-out">Nominal dollars earned: <span id="pp-bill-nominal">$468.00</span></p>
+      <p class="pp-out">Inflation drag: <span id="pp-bill-drag">$371.26</span></p>
+      <p class="pp-out">Real purchasing power change: <span id="pp-bill-real">$96.74</span></p>
+    </section>
+  </div>
+</section>
+<section class="card signup-card" style="margin-top:1rem">
+  <div class="cashpark-ml-embed" id="cashpark-weekly-signup">
+    <h2>cashscoreboard.com Weekly</h2>
+    <p class="lede">Idle-cash rate notes. Verified sources only. One email field.</p>
+    <form id="cashpark-ml-form" action="https://assets.mailerlite.com/jsonp/2706336/forms/202991480307975789/subscribe" method="get" novalidate>
+      <input type="hidden" name="ml-submit" value="1"/>
+      <input type="hidden" name="anticsrf" value="true"/>
+      <input type="email" name="fields[email]" required placeholder="you@example.com" aria-label="Email address" autocomplete="email"/>
+      <button type="submit">Subscribe</button>
+    </form>
+    <p class="privacy">Privacy: the address is used only for these notes. It is not sold. Unsubscribe from any email. Not investment advice.</p>
+    <p class="msg" id="cashpark-ml-msg" hidden></p>
+  </div>
+</section>
+<section class="card" style="margin-top:1rem">
+  <h2>Global real cash yields</h2>
+  <p class="small muted">Copied from the global rates file. Real yield is the short yield minus inflation, and only when both were fetched. n/a is not zero.</p>
+  <div style="overflow:auto"><table>
+    <thead><tr><th>Region</th><th>Real yield sign</th><th>Real yield</th><th>As of</th><th>Short yield</th><th>Short as of</th><th>Inflation</th><th>Inflation as of</th><th>Source</th></tr></thead>
+    <tbody>
+<tr><td>United States</td><td>positive</td><td>0.66%</td><td>2026-12-11</td><td>4.36%</td><td>2026-12-11</td><td>3.7%</td><td>2026-11</td><td><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&amp;field_tdr_date_value=2026" rel="noopener noreferrer" target="_blank">Calculated: nominal short rate minus CPI</a></td></tr>
+<tr><td>United Kingdom</td><td>n/a</td><td>n/a</td><td>n/a</td><td>n/a</td><td>n/a</td><td>3.7%</td><td>2026 OCT</td><td>n/a</td></tr>
+<tr><td>Eurozone</td><td>positive</td><td>0.856%</td><td>2026-12-10</td><td>2.756%</td><td>2026-12-10</td><td>1.9%</td><td>2025-12</td><td><a href="https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_3M?lastNObservations=1&amp;format=csvdata" rel="noopener noreferrer" target="_blank">Calculated: nominal short rate minus CPI</a></td></tr>
+<tr><td>Canada</td><td>negative</td><td>-0.41%</td><td>2026-11-01</td><td>2.69%</td><td>2026-11-01</td><td>3.1%</td><td>2026-10-01</td><td><a href="https://www.bankofcanada.ca/valet/observations/V122531/json?recent=1" rel="noopener noreferrer" target="_blank">Calculated: nominal short rate minus CPI</a></td></tr>
+<tr><td>Australia</td><td>n/a</td><td>n/a</td><td>n/a</td><td>n/a</td><td>n/a</td><td>3.9%</td><td>2026-09-30</td><td>n/a</td></tr>
+<tr><td>Japan</td><td>n/a</td><td>n/a</td><td>n/a</td><td>n/a</td><td>n/a</td><td>n/a</td><td>n/a</td><td>n/a</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section class="card" style="margin-top:1rem">
+  <h2>Historical milestones for $10,000</h2>
+  <p class="small muted">Each index is the BLS M13 annual average. Buying power and dollars needed use the latest monthly index, November 2026 (336.040).</p>
+  <div style="overflow:auto"><table>
+    <thead><tr><th>Year</th><th>CPI-U annual average</th><th>Buying power of $10,000</th><th>Dollars needed now</th><th>Cumulative CPI change</th></tr></thead>
+    <tbody>
+<tr><td>1970</td><td>38.8</td><td>$1,154.62</td><td>$86,608.25</td><td>766.08%</td></tr>
+<tr><td>1980</td><td>82.4</td><td>$2,452.09</td><td>$40,781.55</td><td>307.82%</td></tr>
+<tr><td>1990</td><td>130.7</td><td>$3,889.42</td><td>$25,710.79</td><td>157.11%</td></tr>
+<tr><td>2000</td><td>172.2</td><td>$5,124.39</td><td>$19,514.52</td><td>95.15%</td></tr>
+<tr><td>2010</td><td>218.056</td><td>$6,488.99</td><td>$15,410.72</td><td>54.11%</td></tr>
+<tr><td>2020</td><td>258.811</td><td>$7,701.79</td><td>$12,983.99</td><td>29.84%</td></tr>
+<tr><td>2025</td><td>321.943</td><td>$9,580.50</td><td>$10,437.87</td><td>4.38%</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section class="card" id="pp-explainer" style="margin-top:1rem">
+  <h2>How the index math works</h2>
+  
+<p>CPI-U is the Consumer Price Index for All Urban Consumers, all items, U.S. city average, not seasonally adjusted. The Bureau of Labor Statistics series ID is CUUR0000SA0. BLS publishes a monthly index and an annual average. In the public API the annual average is period M13. This page stores those published index levels in data/cpi-us.json and uses no other price history. A year the API does not return is left out. An unfinished year does not get an annual average invented from the months that have arrived.</p>
+<p>Purchasing power on this page is a ratio of two of those indexes. Pick a start year. Take the dollar amount you enter. Multiply it by that year's annual-average index divided by the latest monthly index. The result is what those old dollars buy at the latest index. The other direction, latest index divided by the start-year index, times the same amount, is what you would need at the latest index to buy the same basket the original dollars bought then. Cumulative inflation is the latest index divided by the start index, minus one. Both index levels are printed next to the result so the division can be checked. This is not a story about what a bank paid in that year. Deposit rates and bill yields from past decades are not in this file, so they are not shown.</p>
+<p>Nominal yield is the rate before inflation. Real yield is what remains after a price change. Subtracting the two percents is a shortcut. The dollar lines here do a specific pair of steps, and they say so. Nominal dollars earned are simple interest: the amount times the published percent, divided by 100, rounded to the cent. That is the same simple-interest rule as the other calculators on this site. It is not monthly compounding and it is not a bank APY. The inflation step then reprices the ending pile of dollars with the latest CPI-U index and the index from the same month a year earlier. Real purchasing power change is that buying power minus the amount you started with. Inflation drag is the ending dollar balance minus that buying power. For cash at zero, nominal earnings are zero, and the drag is the entire loss of buying power on the original amount.</p>
+<p>Zero interest is still a real outcome. A checking balance or cash kept at home can show the same dollar count a year later. The statement does not print a loss. The index moved. The same dollars cover less of the CPI basket. That is the shrinkage. It is quiet because nothing in the account went down in nominal dollars. The calculator's first column is that case, labeled as zero, not as a guess about a particular bank's checking rate. If your account pays something, it is not this column.</p>
+<p>The second column uses the highest coupon-equivalent yield among the Treasury bill rows in the rates file, with that row's as-of date and source link. A coupon-equivalent yield is the Treasury's way of stating a discounted bill so it can be compared with other annual rates. It is not a savings APY, and it is not a promise that next week's auction will match it. Beating inflation, in this panel, means the real purchasing power change is above zero. A yield can be positive and still lose purchasing power when it is below the CPI change. The comparison is before tax. Treasury interest is taxed by the federal government. This page does not compute a bracket, a state, or a withholding. An after-tax figure would be a different number.</p>
+<p>A high-yield savings APY and a money market fund's 7-day yield are different contracts. An APY describes a deposit. A 7-day yield annualizes recent fund income and can change the next time the fund publishes. Neither is dropped into this one-year CPI math, because treating a 7-day yield as a locked annual rate would invent a year the fund did not promise. Those figures stay on the <a href="/hysa.html">savings</a> page and the <a href="/money-market-funds.html">money market fund</a> page, each with its own date. The <a href="/t-bills.html">T-bill</a> page has every bill term, not only the top one. The <a href="/calculator.html">idle-cash calculator</a> can apply simple interest to a rate you have read on an issuer's page. The <a href="/global/">global scoreboard</a> lines up other currencies, and it leaves a cell at n/a when a feed did not parse.</p>
+<p>The global table on this page is that same real-yield file, not a new estimate. Real yield there is the stored short yield minus the stored inflation rate, and only when both were fetched. A blank is n/a. It is not zero, and it is not the policy rate minus inflation. Positive means the stored real yield is above zero. Negative means the stored inflation rate is higher than the stored short yield. The yield date and the inflation date can differ. The file records both.</p>
+<p>Nothing here is a forecast. The latest index is the latest month BLS has published. The bill yield is the yield on the as-of date in the rates file. The next month's index is not estimated, and a missing official series is not filled. Confirm the BLS series page and the Treasury page before you move money. This is not investment, tax, or legal advice.</p>
+
+</section>
+<section class="card" id="faq" style="margin-top:1rem">
+  <h2>Questions</h2>
+  <h3>Which CPI number is used for a past year?</h3><p>The BLS annual average, period M13, for series CUUR0000SA0. The current side of the ratio is the latest monthly index in the file, not an annual average for a year that is still in progress.</p>
+<h3>Why is a savings APY not in the real-yield panel?</h3><p>A savings APY is a deposit rate and can change. This panel uses zero and the top verified Treasury bill coupon-equivalent yield so each input is one sourced percent with a date.</p>
+<h3>Does a positive real result mean the cash beat inflation after tax?</h3><p>No. The result is before tax. It is simple interest, not a compounded APY, and it uses the CPI index change over the latest twelve months rather than a prediction.</p>
+<h3>What happens when a year has no annual average?</h3><p>That year is omitted. The calculator does not estimate an index, and it does not average a partial year and label it M13.</p>
+</section>
+<section class="card related-scoreboards" style="margin-top:1rem">
+  <h2>Related Scoreboards &amp; Guides</h2>
+  <ul class="clean">
+    <li><a href="/">U.S. cash scoreboard</a></li>
+    <li><a href="/t-bills.html">Treasury bill yields</a></li>
+    <li><a href="/hysa.html">High-yield savings</a></li>
+    <li><a href="/calculator.html">Idle-cash calculator</a></li>
+    <li><a href="/global/">Global cash yield scoreboard</a></li>
+  </ul>
+</section>
+<script type="application/json" id="pp-data">{"annual": [{"year": "1970", "index": "38.8", "period": "M13"}, {"year": "1971", "index": "40.5", "period": "M13"}, {"year": "1972", "index": "41.8", "period": "M13"}, {"year": "1973", "index": "44.4", "period": "M13"}, {"year": "1974", "index": "49.3", "period": "M13"}, {"year": "1975", "index": "53.8", "period": "M13"}, {"year": "1976", "index": "56.9", "period": "M13"}, {"year": "1977", "index": "60.6", "period": "M13"}, {"year": "1978", "index": "65.2", "period": "M13"}, {"year": "1979", "index": "72.6", "period": "M13"}, {"year": "1980", "index": "82.4", "period": "M13"}, {"year": "1981", "index": "90.9", "period": "M13"}, {"year": "1982", "index": "96.5", "period": "M13"}, {"year": "1983", "index": "99.6", "period": "M13"}, {"year": "1984", "index": "103.9", "period": "M13"}, {"year": "1985", "index": "107.6", "period": "M13"}, {"year": "1986", "index": "109.6", "period": "M13"}, {"year": "1987", "index": "113.6", "period": "M13"}, {"year": "1988", "index": "118.3", "period": "M13"}, {"year": "1989", "index": "124.0", "period": "M13"}, {"year": "1990", "index": "130.7", "period": "M13"}, {"year": "1991", "index": "136.2", "period": "M13"}, {"year": "1992", "index": "140.3", "period": "M13"}, {"year": "1993", "index": "144.5", "period": "M13"}, {"year": "1994", "index": "148.2", "period": "M13"}, {"year": "1995", "index": "152.4", "period": "M13"}, {"year": "1996", "index": "156.9", "period": "M13"}, {"year": "1997", "index": "160.5", "period": "M13"}, {"year": "1998", "index": "163.0", "period": "M13"}, {"year": "1999", "index": "166.6", "period": "M13"}, {"year": "2000", "index": "172.2", "period": "M13"}, {"year": "2001", "index": "177.1", "period": "M13"}, {"year": "2002", "index": "179.9", "period": "M13"}, {"year": "2003", "index": "184.0", "period": "M13"}, {"year": "2004", "index": "188.9", "period": "M13"}, {"year": "2005", "index": "195.3", "period": "M13"}, {"year": "2006", "index": "201.6", "period": "M13"}, {"year": "2007", "index": "207.342", "period": "M13"}, {"year": "2008", "index": "215.303", "period": "M13"}, {"year": "2009", "index": "214.537", "period": "M13"}, {"year": "2010", "index": "218.056", "period": "M13"}, {"year": "2011", "index": "224.939", "period": "M13"}, {"year": "2012", "index": "229.594", "period": "M13"}, {"year": "2013", "index": "232.957", "period": "M13"}, {"year": "2014", "index": "236.736", "period": "M13"}, {"year": "2015", "index": "237.017", "period": "M13"}, {"year": "2016", "index": "240.007", "period": "M13"}, {"year": "2017", "index": "245.120", "period": "M13"}, {"year": "2018", "index": "251.107", "period": "M13"}, {"year": "2019", "index": "255.657", "period": "M13"}, {"year": "2020", "index": "258.811", "period": "M13"}, {"year": "2021", "index": "270.970", "period": "M13"}, {"year": "2022", "index": "292.655", "period": "M13"}, {"year": "2023", "index": "304.702", "period": "M13"}, {"year": "2024", "index": "313.689", "period": "M13"}, {"year": "2025", "index": "321.943", "period": "M13"}], "latest_monthly": {"year": "2026", "period": "M11", "period_name": "November", "index": "336.040", "as_of": "2026-11", "label": "November 2026"}, "prior_monthly": {"year": "2025", "period": "M11", "period_name": "November", "index": "324.122", "as_of": "2025-11", "label": "November 2025"}, "tbill": {"rate": "4.68", "term": "52-Week", "as_of": "2026-12-11"}}</script>
+</main>
+<footer class="wrap">
+  <p><strong>Not investment, tax, or legal advice.</strong> Rates and indexes change. Confirm the linked BLS and Treasury pages before acting.</p>
+  <p class="footer-links" data-footer="all-pages"><a href="/all-pages.html">All pages</a></p>
+</footer>
+<script src="js/purchasing-power.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

@@ -299,3 +299,15 @@ div[role="region"][tabindex]{scrollbar-color:var(--m) transparent}
   .live-hero h1{font-size:1.45rem;margin-bottom:.35rem}
   .live-board li{padding:.28rem 0}
 }
+.pp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:stretch}
+.pp-out{font-family:var(--mono);color:var(--c);overflow-wrap:anywhere;margin:.35rem 0}
+.pp-controls{display:flex;flex-wrap:wrap;gap:.8rem 1.2rem;margin:.8rem 0 1rem}
+.pp-controls label{display:block;font-size:.92rem}
+.pp-controls input,.pp-controls select{display:block;margin-top:.25rem;width:100%;max-width:16rem;padding:.55rem .7rem;border:1px solid var(--c);background:#f4f7fb;color:#111;font:inherit}
+.cashpark-ml-embed form{display:flex;flex-wrap:wrap;gap:.5rem;align-items:stretch}
+.cashpark-ml-embed input[type=email]{flex:1 1 12rem;min-width:0;padding:.65rem .75rem;border:1px solid var(--c);background:#f4f7fb;color:#111;border-radius:8px;font-size:1rem}
+.cashpark-ml-embed button{padding:.65rem 1rem;border:0;border-radius:8px;background:var(--y);color:#111;font-weight:700;cursor:pointer}
+.cashpark-ml-embed .lede,.cashpark-ml-embed .privacy{color:var(--muted)}
+.cashpark-ml-embed .msg.ok{color:#b6f3d0}
+.cashpark-ml-embed .msg.err{color:#ffb4c4}
+@media (max-width:800px){.pp-grid{grid-template-columns:1fr}}

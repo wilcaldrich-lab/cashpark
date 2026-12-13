@@ -380,6 +380,18 @@ function bindCalculators(){
     if(globalCur) globalCur.addEventListener('change', onGlobal);
     renderGlobalCalc();
   }
+  var ppAmount=document.getElementById('pp-amount');
+  var ppYear=document.getElementById('pp-year');
+  if(ppAmount && !ppAmount._calcBound){
+    ppAmount._calcBound=true;
+    function onPurchasing(){
+      if(typeof renderPurchasingPower==='function') renderPurchasingPower();
+      trackEvent('calculator_use', {calculator:'purchasing_power'});
+    }
+    ppAmount.addEventListener('input', onPurchasing);
+    if(ppYear) ppYear.addEventListener('change', onPurchasing);
+    if(typeof renderPurchasingPower==='function') renderPurchasingPower();
+  }
   ['amount','current','compare'].forEach(function(id){
     const el=document.getElementById(id);
     if(!el || el._calcTrack) return;

@@ -8,6 +8,8 @@ HEAD (for example the pre-render step just refreshed the rate tables), the
 lastmod is today's date in America/New_York.
 
 Pages with a robots noindex tag, and 404.html, are left out.
+Root pages such as purchasing-power.html are included. Directory
+indexes such as global/uk/index.html are listed as directory URLs.
 Needs full git history (actions/checkout with fetch-depth: 0).
 
 Usage: python3 scripts/update_sitemap.py [--check]
