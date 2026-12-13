@@ -15,20 +15,23 @@
 <meta property="og:description" content="Estimate a year of interest on idle cash at your rate versus a verified cashscoreboard.com rate. Simple annual math, with the comparison source shown."/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://cashscoreboard.com/calculator.html"/>
-<meta property="og:image" content="https://cashscoreboard.com/og-image.png"/>
+<meta property="og:image" content="https://cashscoreboard.com/og/calculator.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="cashscoreboard.com: idle cash rates on a neon scoreboard"/>
+<meta property="og:image:alt" content="cashscoreboard.com preview: Idle cash calculator"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Idle cash calculator · cashscoreboard.com"/>
 <meta name="twitter:description" content="Estimate a year of interest on idle cash at your rate versus a verified cashscoreboard.com rate. Simple annual math, with the comparison source shown."/>
-<meta name="twitter:image" content="https://cashscoreboard.com/og-image.png"/>
+<meta name="twitter:image" content="https://cashscoreboard.com/og/calculator.png"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="preload" href="https://fonts.gstatic.com/s/orbitron/v35/yMJRMIlzdpvBhQQL_Qq7dy0.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="https://fonts.gstatic.com/s/rajdhani/v17/LDI2apCSOBg7S-QT7pa8FvOreec.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="stylesheet" href="css/site.css"/>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"/>
 <link rel="icon" href="favicon.ico" sizes="any"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<link rel="manifest" href="/manifest.webmanifest"/>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -75,13 +78,46 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does this compound?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is simple annual interest, rounded to cents. A bank that compounds daily will not match to the cent, and the page does not pretend it will."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do the comparison rates come from?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The verified rates file, the same rows as the scoreboard, including each row\u2019s metric and as-of date."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it show a rate that is not in the file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only the \u201ccurrent rate\u201d you type. The comparison menu does not add estimates for missing products."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="btc-tip" role="note"><span class="btc-tip-label">Tip in Bitcoin:</span> <a class="btc-tip-addr" href="bitcoin:bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh"><code>bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh</code></a> <button type="button" class="btc-tip-copy" data-btc="bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh">Copy</button></div>
 <header><div class="wrap nav">
-  <a class="brand" href="index.html">cashscoreboard<span>.com</span></a>
+  <a class="brand" href="/">cashscoreboard<span>.com</span></a>
   <nav class="links">
-    <a href="index.html">Scoreboard</a>
+    <a href="/">Scoreboard</a>
+    <a href="/global/">Global</a>
     <a href="calculator.html">Calculator</a>
     <a href="brokerage-sweeps.html">Sweeps</a>
     <a href="money-market-funds.html">MMFs</a>
@@ -96,6 +132,8 @@
   </nav>
 </div></header>
 <main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Idle cash scoreboard</a><span aria-hidden="true">/</span><span aria-current="page">Idle cash calculator</span></nav>
+
 
 <section class="hero"><div class="pill">tool</div><h1>Idle cash calculator</h1>
 <p>Estimate annual interest at your current rate vs a better verified cashscoreboard.com rate. Uses simple APY math (no compounding schedule).</p></section>
@@ -118,7 +156,7 @@
 <section class="card related" style="margin-top:1rem">
   <h2>Compare other idle-cash rates</h2>
   <ul class="clean">
-    <li><a href="index.html">Idle cash scoreboard</a></li>
+    <li><a href="/">Idle cash scoreboard</a></li>
     <li><a href="t-bills.html">Treasury bill rates</a></li>
     <li><a href="hysa.html">High-yield savings rates</a></li>
     <li><a href="money-market-funds.html">Money market fund yields</a></li>
@@ -126,9 +164,34 @@
     <li><a href="brokerage-sweeps.html">Brokerage cash sweep rates</a></li>
   </ul>
 </section>
+<section class="card related-scoreboards" style="margin-top:1rem">
+  <h2>Related Scoreboards &amp; Guides</h2>
+  <ul class="clean">
+    <li><a href="/can-you-still-pay-cash-in-2030.html">Can you still pay cash in 2030?</a></li>
+    <li><a href="/cash-and-shadow-economy.html">How big is the cash and shadow economy?</a></li>
+    <li><a href="/cash-at-home-and-safe-deposit-boxes.html">Cash at home vs. a safe deposit box</a></li>
+    <li><a href="/cash-laws.html">Cash acceptance law tracker</a></li>
+    <li><a href="/cash-planner.html">Cash planner spreadsheet</a></li>
+  </ul>
+</section>
+<section class="card" id="read-this">
+<h2>How to read this page</h2>
+<p>This calculator multiplies an amount by a percent and calls the result one year of simple interest. The formula is amount times rate divided by 100, rounded to cents. It does not compound monthly, it does not withhold tax, and it does not subtract an inflation rate. If you need a real yield, the global scoreboard subtracts a published CPI change from a published short rate, and only when both were fetched. This U.S. calculator stays nominal on purpose so it does not mix a Treasury yield with a CPI print you did not ask for.</p>
+<p>The comparison list is built from the rates file: T-bill coupon-equivalent yields, savings APYs, money market fund yields, sweep APYs, and no-penalty CD APYs. Each option keeps the name, the metric, and the as-of date of the row. The “your current rate” box is yours to type. If you type a number from memory, the gap you see is only as good as that memory. The honest way to fill it is to read the rate on your own statement or on the issuer’s page. The E*TRADE and Robinhood pages are examples of products this site will not guess for you. Type those only after you have the official figure.</p>
+<p>A positive gap means the comparison row’s published rate is higher than the rate you typed, on a simple annual basis. It does not mean you can switch today, that the higher product is insured the same way, or that the higher rate will last. A 7-day yield can change next week. An APY on a savings account can change. A CD APY applies to the certificate you open, on that bank’s terms. A bill’s yield is the yield of that term’s print, not a savings account. The metric is in the option label so the dollars stay attached to a contract.</p>
+<p>Use the result as a scale. Ten thousand dollars at a near-zero sweep and the same amount at a published short-term yield differ by a dollar figure large enough to notice and small enough that tax, transfer time, and minimums can still decide it. The calculator leaves those out rather than fake them. The global calculator does the same simple interest in other currencies, using only the global file, and it prints n/a when the short rate or the real yield was not fetched.</p>
+<h2>Questions</h2>
+<h3>Does this compound?</h3>
+<p>No. It is simple annual interest, rounded to cents. A bank that compounds daily will not match to the cent, and the page does not pretend it will.</p>
+<h3>Where do the comparison rates come from?</h3>
+<p>The verified rates file, the same rows as the scoreboard, including each row’s metric and as-of date.</p>
+<h3>Can it show a rate that is not in the file?</h3>
+<p>Only the “current rate” you type. The comparison menu does not add estimates for missing products.</p>
+</section>
 </main>
 <footer class="wrap">
   <p><strong>Not investment, tax, or legal advice.</strong> Rates change. Confirm on the linked source before acting. cashscoreboard.com v1 — verified rates only; gaps listed on the scoreboard.</p>
+  <p class="footer-links" data-footer="all-pages"><a href="/all-pages.html">All pages</a></p>
 </footer>
 <script src="js/site.js"></script>
 <script>

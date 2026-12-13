@@ -15,20 +15,23 @@
 <meta property="og:description" content="Compare verified HYSA APYs with money market 7-day yields. Funds are not FDIC-insured. Sources and as-of dates included."/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://cashscoreboard.com/hysa-vs-money-market.html"/>
-<meta property="og:image" content="https://cashscoreboard.com/og-image.png"/>
+<meta property="og:image" content="https://cashscoreboard.com/og/hysa-vs-money-market.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="cashscoreboard.com: idle cash rates on a neon scoreboard"/>
+<meta property="og:image:alt" content="cashscoreboard.com preview: HYSA vs money market fund"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="HYSA vs money market fund · cashscoreboard.com"/>
 <meta name="twitter:description" content="Compare verified HYSA APYs with money market 7-day yields. Funds are not FDIC-insured. Sources and as-of dates included."/>
-<meta name="twitter:image" content="https://cashscoreboard.com/og-image.png"/>
+<meta name="twitter:image" content="https://cashscoreboard.com/og/hysa-vs-money-market.png"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="preload" href="https://fonts.gstatic.com/s/orbitron/v35/yMJRMIlzdpvBhQQL_Qq7dy0.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="https://fonts.gstatic.com/s/rajdhani/v17/LDI2apCSOBg7S-QT7pa8FvOreec.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="stylesheet" href="css/site.css"/>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"/>
 <link rel="icon" href="favicon.ico" sizes="any"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<link rel="manifest" href="/manifest.webmanifest"/>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -89,13 +92,46 @@
   "license": "https://cashscoreboard.com/methodology.html"
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which one is insured?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The savings account, when it is a deposit at an FDIC-insured bank. The money market fund is not an FDIC deposit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I subtract the two percents and call the difference profit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can see the gap. You cannot call it profit until you know the metric, the insurance, the access rule, and the tax. The calculator shows simple interest only."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why aren\u2019t the percents repeated in this text?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They live in the tables and change when the rates file is refreshed. A paragraph that repeats them would become a second, staler source."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="btc-tip" role="note"><span class="btc-tip-label">Tip in Bitcoin:</span> <a class="btc-tip-addr" href="bitcoin:bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh"><code>bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh</code></a> <button type="button" class="btc-tip-copy" data-btc="bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh">Copy</button></div>
 <header><div class="wrap nav">
-  <a class="brand" href="index.html">cashscoreboard<span>.com</span></a>
+  <a class="brand" href="/">cashscoreboard<span>.com</span></a>
   <nav class="links">
-    <a href="index.html">Scoreboard</a>
+    <a href="/">Scoreboard</a>
+    <a href="/global/">Global</a>
     <a href="calculator.html">Calculator</a>
     <a href="brokerage-sweeps.html">Sweeps</a>
     <a href="money-market-funds.html">MMFs</a>
@@ -110,6 +146,8 @@
   </nav>
 </div></header>
 <main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Idle cash scoreboard</a><span aria-hidden="true">/</span><span aria-current="page">HYSA vs money market fund</span></nav>
+
 <section class="hero"><div class="pill">guide</div><h1>HYSA vs money market fund</h1>
 <p>These are different products and different rate math. A savings APY is not a money market 7-day yield. Money market funds in this file are not FDIC-insured. The FDIC savings average is a benchmark, not a product offer.</p></section>
 <section class="card"><h2>Verified HYSAs and the savings benchmark</h2>
@@ -130,9 +168,34 @@
     <li><a href="calculator.html">Idle-cash calculator</a></li>
   </ul>
 </section>
+<section class="card related-scoreboards" style="margin-top:1rem">
+  <h2>Related Scoreboards &amp; Guides</h2>
+  <ul class="clean">
+    <li><a href="/hysa-vs-no-penalty-cd.html">HYSA vs a no-penalty CD</a></li>
+    <li><a href="/hysa.html">HYSA / savings</a></li>
+    <li><a href="/">Where is idle cash actually earning?</a></li>
+    <li><a href="/india-2016-demonetization.html">When a government pulls the cash: India’s 2016 demonetization</a></li>
+    <li><a href="/long-internet-outage-money.html">What happens to your money in a long outage</a></li>
+  </ul>
+</section>
+<section class="card" id="read-this">
+<h2>How to read this page</h2>
+<p>A high-yield savings account is a bank deposit. The number attached to it is an APY. A money market fund is a fund. The number attached to it is a 7-day yield or a 7-day SEC yield. The names sound alike because both are sold as places to park cash. The contracts are different, and this page exists to keep the two tables from being read as one list of APYs. The rates themselves stay in the tables, with as-of dates, and are not copied into this explanation where they would go stale.</p>
+<p>FDIC insurance covers the deposit, up to the limit, if the bank is insured. It does not cover the fund. That single difference is enough to stop a yield-only ranking. A fund can print a higher 7-day yield than a bank’s APY on the same day and still be the wrong product if you needed deposit insurance. A bank can print a higher APY and still be the wrong product if the APY requires a direct deposit you will not set up, or if the “high” tier is a teaser the rate sheet separates from the standard tier. The row notes keep those conditions when the issuer printed them.</p>
+<p>Access is the other half. A savings account’s transfer speed is the bank’s ACH schedule. A fund’s cash is available on the brokerage’s settlement schedule, and selling is not always required if the fund is the core position. A Treasury bill, if you are also considering one, does not belong in either column: it is a discount security with a coupon-equivalent yield. The T-bill versus HYSA page is that comparison. The sweep versus fund page is the comparison when the brokerage cash is a bank sweep rather than a fund you selected.</p>
+<p>Use both tables. Check which as-of date is older before you treat the gap as live. Then read one source page from each side so you see the metric in the issuer’s own words. The calculator will turn either published rate into simple annual interest. It will not convert a 7-day yield into an APY, because that conversion is not a fact the issuer printed. Leaving the metrics labeled is the method.</p>
+<h2>Questions</h2>
+<h3>Which one is insured?</h3>
+<p>The savings account, when it is a deposit at an FDIC-insured bank. The money market fund is not an FDIC deposit.</p>
+<h3>Can I subtract the two percents and call the difference profit?</h3>
+<p>You can see the gap. You cannot call it profit until you know the metric, the insurance, the access rule, and the tax. The calculator shows simple interest only.</p>
+<h3>Why aren’t the percents repeated in this text?</h3>
+<p>They live in the tables and change when the rates file is refreshed. A paragraph that repeats them would become a second, staler source.</p>
+</section>
 </main>
 <footer class="wrap">
   <p><strong>Not investment, tax, or legal advice.</strong> Rates change. Confirm on the linked source before acting. cashscoreboard.com publishes only rows in the verified rates file. No affiliate links.</p>
+  <p class="footer-links" data-footer="all-pages"><a href="/all-pages.html">All pages</a></p>
 </footer>
 <script src="js/site.js"></script>
 

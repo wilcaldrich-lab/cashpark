@@ -13,7 +13,6 @@ Needs full git history (actions/checkout with fetch-depth: 0).
 Usage: python3 scripts/update_sitemap.py [--check]
 """
 import datetime
-import glob
 import hashlib
 import os
 import re
@@ -23,6 +22,10 @@ from zoneinfo import ZoneInfo
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 BASE = "https://cashscoreboard.com/"
+SKIP_DIRS = {
+    ".git", "node_modules", "scripts", "tests", "css", "js", "api", "data",
+    "img", "og", "__pycache__",
+}
 
 
 def visible_hash(html):
@@ -55,20 +58,37 @@ def committed_lastmod(path):
     return last, prev_hash
 
 
+def iter_html():
+    found = []
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS and not d.startswith(".")]
+        for name in filenames:
+            if name.endswith(".html"):
+                found.append(os.path.relpath(os.path.join(dirpath, name), ROOT))
+    return sorted(found)
+
+
+def loc_for(rel):
+    rel = rel.replace(os.sep, "/")
+    if rel == "index.html":
+        return BASE
+    if rel.endswith("/index.html"):
+        return BASE + rel[: -len("index.html")]
+    return BASE + rel
+
+
 def main():
     check = "--check" in sys.argv
     today = datetime.datetime.now(ZoneInfo("America/New_York")).strftime("%Y-%m-%d")
     entries = []
-    for f in sorted(glob.glob(os.path.join(ROOT, "*.html"))):
-        name = os.path.basename(f)
-        html = open(f, encoding="utf-8").read()
-        if name == "404.html" or re.search(r'<meta[^>]+name="robots"[^>]+noindex', html, re.I):
+    for rel in iter_html():
+        html = open(os.path.join(ROOT, rel), encoding="utf-8").read()
+        if os.path.basename(rel) == "404.html" or re.search(r'<meta[^>]+name="robots"[^>]+noindex', html, re.I):
             continue
-        date, head_hash = committed_lastmod(name)
+        date, head_hash = committed_lastmod(rel)
         if date is None or visible_hash(html) != head_hash:
             date = today
-        loc = BASE if name == "index.html" else BASE + name
-        entries.append((loc, date))
+        entries.append((loc_for(rel), date))
     # Homepage first, then alphabetical (matches the existing file's order of keys).
     entries.sort(key=lambda e: (e[0] != BASE, e[0]))
     out = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']

@@ -15,20 +15,23 @@
 <meta property="og:description" content="Treasury bill coupon-equivalent yields and bank discounts from Daily Treasury Bill Rates (XML feed or JSON API, whichever is newer), plus recent auctions."/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://cashscoreboard.com/t-bills.html"/>
-<meta property="og:image" content="https://cashscoreboard.com/og-image.png"/>
+<meta property="og:image" content="https://cashscoreboard.com/og/t-bills.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="cashscoreboard.com: idle cash rates on a neon scoreboard"/>
+<meta property="og:image:alt" content="cashscoreboard.com preview: T-bill yields"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Treasury bill rates today · cashscoreboard.com"/>
 <meta name="twitter:description" content="Treasury bill coupon-equivalent yields and bank discounts from Daily Treasury Bill Rates (XML feed or JSON API, whichever is newer), plus recent auctions."/>
-<meta name="twitter:image" content="https://cashscoreboard.com/og-image.png"/>
+<meta name="twitter:image" content="https://cashscoreboard.com/og/t-bills.png"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="preload" href="https://fonts.gstatic.com/s/orbitron/v35/yMJRMIlzdpvBhQQL_Qq7dy0.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="https://fonts.gstatic.com/s/rajdhani/v17/LDI2apCSOBg7S-QT7pa8FvOreec.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="stylesheet" href="css/site.css"/>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"/>
 <link rel="icon" href="favicon.ico" sizes="any"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<link rel="manifest" href="/manifest.webmanifest"/>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -89,13 +92,46 @@
   "license": "https://cashscoreboard.com/methodology.html"
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which column should I compare with a savings APY?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The coupon-equivalent yield, not the bank discount. The scoreboard uses the coupon-equivalent yield for that reason."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do these rows update inside the browser from TreasuryDirect?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The browser keeps the snapshot in the rates file. The status line names the Treasury source that snapshot came from."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are T-bills FDIC insured?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. They are Treasury obligations. FDIC insurance covers deposits at insured banks, which a bill is not."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="btc-tip" role="note"><span class="btc-tip-label">Tip in Bitcoin:</span> <a class="btc-tip-addr" href="bitcoin:bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh"><code>bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh</code></a> <button type="button" class="btc-tip-copy" data-btc="bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh">Copy</button></div>
 <header><div class="wrap nav">
-  <a class="brand" href="index.html">cashscoreboard<span>.com</span></a>
+  <a class="brand" href="/">cashscoreboard<span>.com</span></a>
   <nav class="links">
-    <a href="index.html">Scoreboard</a>
+    <a href="/">Scoreboard</a>
+    <a href="/global/">Global</a>
     <a href="calculator.html">Calculator</a>
     <a href="brokerage-sweeps.html">Sweeps</a>
     <a href="money-market-funds.html">MMFs</a>
@@ -110,6 +146,8 @@
   </nav>
 </div></header>
 <main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Idle cash scoreboard</a><span aria-hidden="true">/</span><span aria-current="page">T-bill yields</span></nav>
+
 
 <section class="hero"><div class="pill">treasury feeds</div><h1>T-bill yields</h1>
 <p>Daily rows use the rounded quotes from U.S. Treasury Daily Treasury Bill Rates (published XML feed or JSON API, whichever is newer): coupon-equivalent yield and bank discount, each only when that field is present. A missing figure is shown as —, not as another yield. Auction investment rates come from TreasuryDirect JSON.</p>
@@ -126,9 +164,34 @@
 <li><a href="tbill-ladder-guide.html">T-bill ladder guide (paid PDF)</a></li>
 </ul></section>
 
+<section class="card related-scoreboards" style="margin-top:1rem">
+  <h2>Related Scoreboards &amp; Guides</h2>
+  <ul class="clean">
+    <li><a href="/tbill-coupon-equivalent-yield.html">What a T-bill coupon equivalent means</a></li>
+    <li><a href="/tbill-ladder-guide.html">T-bill ladder guide</a></li>
+    <li><a href="/unbanked-and-cash.html">Unbanked America: who still lives on cash</a></li>
+    <li><a href="/us-tax-gap-and-cash.html">The U.S. tax gap and cash-visible income</a></li>
+    <li><a href="/vanguard-settlement-fund.html">Vanguard settlement fund</a></li>
+  </ul>
+</section>
+<section class="card" id="read-this">
+<h2>How to read this page</h2>
+<p>Treasury bills are short U.S. government securities sold at a discount. You pay less than face value and, if you hold to maturity, you receive face value. The daily table on this page has two quotes for each term: a coupon-equivalent yield and a bank discount. The coupon-equivalent yield is the one the scoreboard ranks, because it is the closer comparison with a bond yield or a savings APY. The bank discount is the quote many auction headlines use. They are not the same number. The coupon-equivalent explainer walks through the difference without inventing an example rate.</p>
+<p>The daily figures come from U.S. Treasury Daily Treasury Bill Rates. The refresh job reads the XML feed or the JSON API, whichever is newer, and writes the as-of date from that file. Auction rows come from TreasuryDirect’s auction results and use the competitive close date stored with the row. This page does not re-fetch TreasuryDirect in your browser, because that API does not allow the cross-origin request. The sentence above the table names the source the file actually used. If you want the next auction calendar, TreasuryDirect publishes when auctions happen.</p>
+<p>Bills are obligations of the Treasury. They are not bank deposits, so FDIC insurance is the wrong frame. They are marketable: you can sell before maturity in the secondary market, and the price then is whatever the market is, which can be more or less than you expect. TreasuryDirect’s page on selling marketable securities describes that. Buying through a broker and buying on TreasuryDirect are different pipes into the same bills. The broker may show the bill inside a cash-management screen next to a sweep. The sweep is still not the bill.</p>
+<p>Interest on Treasury bills is exempt from state and local income tax and subject to federal income tax. That is the Treasury’s own tax description of the product, not a calculation of what you owe. This site does not compute after-tax yield, because it does not know your state or your bracket. A ladder, buying bills that mature on a schedule, is described on the ladder page and, in more detail, in the paid guide. The guide is optional. The yields on this page are not. They are the Treasury’s prints, or they are blank.</p>
+<h2>Questions</h2>
+<h3>Which column should I compare with a savings APY?</h3>
+<p>The coupon-equivalent yield, not the bank discount. The scoreboard uses the coupon-equivalent yield for that reason.</p>
+<h3>Do these rows update inside the browser from TreasuryDirect?</h3>
+<p>No. The browser keeps the snapshot in the rates file. The status line names the Treasury source that snapshot came from.</p>
+<h3>Are T-bills FDIC insured?</h3>
+<p>No. They are Treasury obligations. FDIC insurance covers deposits at insured banks, which a bill is not.</p>
+</section>
 </main>
 <footer class="wrap">
   <p><strong>Not investment, tax, or legal advice.</strong> Rates change. Confirm on the linked source before acting. cashscoreboard.com v1 — verified rates only; gaps listed on the scoreboard.</p>
+  <p class="footer-links" data-footer="all-pages"><a href="/all-pages.html">All pages</a></p>
 </footer>
 <script src="js/site.js"></script>
 <script>

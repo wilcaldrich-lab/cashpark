@@ -15,20 +15,23 @@
 <meta property="og:description" content="SPAXX and SWVXX 7-day yields side by side from Fidelity and Schwab, with as-of dates. Not a recommendation."/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://cashscoreboard.com/spaxx-vs-swvxx.html"/>
-<meta property="og:image" content="https://cashscoreboard.com/og-image.png"/>
+<meta property="og:image" content="https://cashscoreboard.com/og/spaxx-vs-swvxx.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="cashscoreboard.com: idle cash rates on a neon scoreboard"/>
+<meta property="og:image:alt" content="cashscoreboard.com preview: SPAXX vs SWVXX"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="SPAXX vs SWVXX · cashscoreboard.com"/>
 <meta name="twitter:description" content="SPAXX and SWVXX 7-day yields side by side from Fidelity and Schwab, with as-of dates. Not a recommendation."/>
-<meta name="twitter:image" content="https://cashscoreboard.com/og-image.png"/>
+<meta name="twitter:image" content="https://cashscoreboard.com/og/spaxx-vs-swvxx.png"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="preload" href="https://fonts.gstatic.com/s/orbitron/v35/yMJRMIlzdpvBhQQL_Qq7dy0.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="https://fonts.gstatic.com/s/rajdhani/v17/LDI2apCSOBg7S-QT7pa8FvOreec.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="stylesheet" href="css/site.css"/>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"/>
 <link rel="icon" href="favicon.ico" sizes="any"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<link rel="manifest" href="/manifest.webmanifest"/>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -89,13 +92,46 @@
   "license": "https://cashscoreboard.com/methodology.html"
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which fund is safer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This page does not rank safety. It shows two published 7-day yields and names the fund type. Read each sponsor\u2019s holdings and waiver note."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I compare these yields with a savings APY?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only as different measurements. An APY is a bank deposit convention. A 7-day yield is a fund convention. The scoreboard keeps the metric on the row."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why might the yields differ by a few tenths?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Different portfolios, fees, and waivers. The source page, not this paragraph, is where the current gap is printed."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="btc-tip" role="note"><span class="btc-tip-label">Tip in Bitcoin:</span> <a class="btc-tip-addr" href="bitcoin:bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh"><code>bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh</code></a> <button type="button" class="btc-tip-copy" data-btc="bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh">Copy</button></div>
 <header><div class="wrap nav">
-  <a class="brand" href="index.html">cashscoreboard<span>.com</span></a>
+  <a class="brand" href="/">cashscoreboard<span>.com</span></a>
   <nav class="links">
-    <a href="index.html">Scoreboard</a>
+    <a href="/">Scoreboard</a>
+    <a href="/global/">Global</a>
     <a href="calculator.html">Calculator</a>
     <a href="brokerage-sweeps.html">Sweeps</a>
     <a href="money-market-funds.html">MMFs</a>
@@ -110,6 +146,8 @@
   </nav>
 </div></header>
 <main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Idle cash scoreboard</a><span aria-hidden="true">/</span><span aria-current="page">SPAXX vs SWVXX</span></nav>
+
 
 <section class="hero"><div class="pill">seo</div><h1>SPAXX vs SWVXX</h1>
 <p id="lead">SPAXX 3.64% as of 2026-12-06 and SWVXX 3.83% as of 2026-12-07, from the verified file.</p></section>
@@ -126,9 +164,34 @@
     <li><a href="calculator.html">Idle-cash calculator</a></li>
   </ul>
 </section>
+<section class="card related-scoreboards" style="margin-top:1rem">
+  <h2>Related Scoreboards &amp; Guides</h2>
+  <ul class="clean">
+    <li><a href="/spot-a-counterfeit.html">How to spot a counterfeit</a></li>
+    <li><a href="/support.html">Tip jar</a></li>
+    <li><a href="/sweep-vs-money-market.html">Sweep vs a money market fund</a></li>
+    <li><a href="/t-bill-vs-hysa.html">T-bill vs HYSA</a></li>
+    <li><a href="/t-bills.html">T-bill yields</a></li>
+  </ul>
+</section>
+<section class="card" id="read-this">
+<h2>How to read this page</h2>
+<p>SPAXX and SWVXX are both money market funds that people use as a parking place, and they are not the same fund. SPAXX is the Fidelity Government Money Market Fund. SWVXX is the Schwab Prime Advantage Money Fund, Investor Shares. One is a government fund. The other is a prime fund, which holds a different mix of short paper and says so on Schwab’s page. The yields on this site are the 7-day figures in the rates file, each linked to the sponsor’s page and dated. This comparison does not average them and does not declare a winner beyond what those two rows show today.</p>
+<p>A higher 7-day yield is not a safety ranking. Government and prime funds can both aim to hold a stable $1 share price, and both can publish a new yield every business day. Fee waivers, when the source mentions them, are part of the yield you see and can end. The badge on each row is the thing to read before the percent. A 7-day yield is not a bank APY and not a Treasury bill’s coupon-equivalent yield. Those three measurements show up side by side on the scoreboard so the difference stays visible.</p>
+<p>Neither fund is an FDIC deposit. If you hold the shares in a brokerage account, SIPC’s role is the custody of the shares if the broker fails, not a guarantee of the yield. A Treasury bill is a direct obligation of the U.S. Treasury and is quoted differently, as a discount and as a coupon-equivalent yield. The T-bill page and the coupon-equivalent explainer are the right place for that measurement. The sweep-versus-fund page is the right place if the cash is sitting in a bank sweep instead of a fund you chose.</p>
+<p>Use the two source links on the rows when you want the current print. This prose does not repeat the percents, because the table is refreshed from the rates file and a sentence here would lag. Check the as-of dates. If one fund’s date is older, you are not looking at the same day. Then decide whether you care about the sponsor, the government-versus-prime portfolio, the waiver language, and how fast you can move the cash. Those are the comparisons the yields alone do not settle.</p>
+<h2>Questions</h2>
+<h3>Which fund is safer?</h3>
+<p>This page does not rank safety. It shows two published 7-day yields and names the fund type. Read each sponsor’s holdings and waiver note.</p>
+<h3>Can I compare these yields with a savings APY?</h3>
+<p>Only as different measurements. An APY is a bank deposit convention. A 7-day yield is a fund convention. The scoreboard keeps the metric on the row.</p>
+<h3>Why might the yields differ by a few tenths?</h3>
+<p>Different portfolios, fees, and waivers. The source page, not this paragraph, is where the current gap is printed.</p>
+</section>
 </main>
 <footer class="wrap">
   <p><strong>Not investment, tax, or legal advice.</strong> Rates change. Confirm on the linked source before acting. cashscoreboard.com v1 — verified rates only; gaps listed on the scoreboard.</p>
+  <p class="footer-links" data-footer="all-pages"><a href="/all-pages.html">All pages</a></p>
 </footer>
 <script src="js/site.js"></script>
 <script>

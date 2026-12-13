@@ -4,11 +4,42 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.join(__dirname, '..');
-const pages = fs.readdirSync(root).filter(f => f.endsWith('.html')).sort();
+function walk(dir, rel) {
+  const out = [];
+  for (const name of fs.readdirSync(dir)) {
+    if (name === 'node_modules' || name === '.git' || name === 'scripts' || name === 'tests') continue;
+    const full = path.join(dir, name);
+    const next = rel ? rel + '/' + name : name;
+    if (fs.statSync(full).isDirectory()) {
+      if (!rel && ['css', 'js', 'api', 'data', 'img', 'og'].includes(name)) continue;
+      out.push(...walk(full, next));
+    } else if (name.endsWith('.html')) out.push(next);
+  }
+  return out;
+}
+const pages = walk(root, '').sort();
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 const noindex = h => /<meta[^>]+name="robots"[^>]+noindex/i.test(h);
 const indexable = pages.filter(f => f !== '404.html' && !noindex(read(f)));
-const expectedUrl = f => 'https://cashscoreboard.com/' + (f === 'index.html' ? '' : f);
+const CLUSTER = new Set([
+  'global/index.html',
+  'global/us/index.html',
+  'global/uk/index.html',
+  'global/ca/index.html',
+  'global/au/index.html',
+]);
+const CLUSTER_LINKS = [
+  ['x-default', 'https://cashscoreboard.com/global/'],
+  ['en-US', 'https://cashscoreboard.com/global/us/'],
+  ['en-GB', 'https://cashscoreboard.com/global/uk/'],
+  ['en-CA', 'https://cashscoreboard.com/global/ca/'],
+  ['en-AU', 'https://cashscoreboard.com/global/au/'],
+];
+const expectedUrl = f => {
+  if (f === 'index.html') return 'https://cashscoreboard.com/';
+  if (f.endsWith('/index.html')) return 'https://cashscoreboard.com/' + f.slice(0, -'index.html'.length);
+  return 'https://cashscoreboard.com/' + f;
+};
 
 test('every indexable page has a self canonical, title and description in range', () => {
   for (const f of indexable) {
@@ -21,9 +52,15 @@ test('every indexable page has a self canonical, title and description in range'
     assert.ok(long.length <= 50, `${f} topic part of title too long (${long.length})`);
     const desc = (h.match(/<meta name="description" content="([^"]*)"/) || [])[1];
     assert.ok(desc && desc.length >= 70 && desc.length < 155, `${f} description length ${desc && desc.length}`);
-    const canonRe = canon.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    assert.match(h, new RegExp('<link rel="alternate" hreflang="en" href="' + canonRe + '"/>'), f + ' hreflang en');
-    assert.match(h, new RegExp('<link rel="alternate" hreflang="x-default" href="' + canon.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '"/>'), f + ' hreflang x-default');
+    if (CLUSTER.has(f)) {
+      for (const [lang, href] of CLUSTER_LINKS) {
+        assert.match(h, new RegExp('<link rel="alternate" hreflang="' + lang + '" href="' + href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '"/>'), f + ' ' + lang);
+      }
+    } else {
+      const canonRe = canon.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      assert.match(h, new RegExp('<link rel="alternate" hreflang="en" href="' + canonRe + '"/>'), f + ' hreflang en');
+      assert.match(h, new RegExp('<link rel="alternate" hreflang="x-default" href="' + canonRe + '"/>'), f + ' hreflang x-default');
+    }
   }
 });
 

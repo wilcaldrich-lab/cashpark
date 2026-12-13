@@ -15,20 +15,23 @@
 <meta property="og:description" content="Optional tip for cashscoreboard.com. Pay what you want, from $1, with $5 suggested. A tip is not a product purchase or advice."/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://cashscoreboard.com/support.html"/>
-<meta property="og:image" content="https://cashscoreboard.com/og-image.png"/>
+<meta property="og:image" content="https://cashscoreboard.com/og/support.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="cashscoreboard.com: idle cash rates on a neon scoreboard"/>
+<meta property="og:image:alt" content="cashscoreboard.com preview: Tip jar"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Tip jar · cashscoreboard.com"/>
 <meta name="twitter:description" content="Optional tip for cashscoreboard.com. Pay what you want, from $1, with $5 suggested. A tip is not a product purchase or advice."/>
-<meta name="twitter:image" content="https://cashscoreboard.com/og-image.png"/>
+<meta name="twitter:image" content="https://cashscoreboard.com/og/support.png"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="preload" href="https://fonts.gstatic.com/s/orbitron/v35/yMJRMIlzdpvBhQQL_Qq7dy0.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="https://fonts.gstatic.com/s/rajdhani/v17/LDI2apCSOBg7S-QT7pa8FvOreec.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="stylesheet" href="css/site.css"/>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"/>
 <link rel="icon" href="favicon.ico" sizes="any"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<link rel="manifest" href="/manifest.webmanifest"/>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -75,13 +78,46 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does a tip include a download?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Downloads belong to the planner, the T-bill guide, and the template pack, each with its own checkout. A tip returns you to this page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the Bitcoin address the same as the Stripe tip?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Bitcoin is the address in the bar at the top of every page. Stripe is the button on this page. They are separate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will tipping change the rates I see?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Rates come from official sources. A payment does not unlock a different number."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="btc-tip" role="note"><span class="btc-tip-label">Tip in Bitcoin:</span> <a class="btc-tip-addr" href="bitcoin:bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh"><code>bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh</code></a> <button type="button" class="btc-tip-copy" data-btc="bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh">Copy</button></div>
 <header><div class="wrap nav">
-  <a class="brand" href="index.html">cashscoreboard<span>.com</span></a>
+  <a class="brand" href="/">cashscoreboard<span>.com</span></a>
   <nav class="links">
-  <a href="index.html">Scoreboard</a>
+  <a href="/">Scoreboard</a>
+    <a href="/global/">Global</a>
     <a href="calculator.html">Calculator</a>
     <a href="brokerage-sweeps.html">Sweeps</a>
     <a href="money-market-funds.html">MMFs</a>
@@ -99,6 +135,8 @@
   </nav>
 </div></header>
 <main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Idle cash scoreboard</a><span aria-hidden="true">/</span><span aria-current="page">Tip jar</span></nav>
+
 
 <section class="hero"><div class="pill">optional tip</div>
 <h1>Tip jar</h1>
@@ -127,14 +165,39 @@
     <li>It is not a subscription, and it does not change the free <a href="newsletter.html">weekly newsletter</a>.</li>
     <li>It is not a way to send a support request. For a question, write to support@cashscoreboard.com.</li>
   </ul>
-  <p><a href="disclosures.html">Disclosures</a> · <a href="index.html">Scoreboard</a>.</p>
+  <p><a href="disclosures.html">Disclosures</a> · <a href="/">Scoreboard</a>.</p>
 </section>
 
+<section class="card related-scoreboards" style="margin-top:1rem">
+  <h2>Related Scoreboards &amp; Guides</h2>
+  <ul class="clean">
+    <li><a href="/sweep-vs-money-market.html">Sweep vs a money market fund</a></li>
+    <li><a href="/t-bill-vs-hysa.html">T-bill vs HYSA</a></li>
+    <li><a href="/t-bills.html">T-bill yields</a></li>
+    <li><a href="/tbill-coupon-equivalent-yield.html">What a T-bill coupon equivalent means</a></li>
+    <li><a href="/tbill-ladder-guide.html">T-bill ladder guide</a></li>
+  </ul>
+</section>
+<section class="card" id="read-this">
+<h2>How to read this page</h2>
+<p>The tip jar is optional. The button opens a Stripe payment link on the cashscoreboard.com account, pay-what-you-want, with the minimum and the suggested amount printed on this page. A tip does not buy the cash planner, the T-bill guide, the budget templates, or the bundle. Those have their own buttons and their own prices on their own pages. A tip also does not buy advice, a rate alert, or a change to any figure on the scoreboard. After payment, Stripe returns you here. The Bitcoin line at the top of the page is a separate way to tip. It is not a Stripe checkout.</p>
+<p>Stripe is the payment processor. The statement descriptor on the card is the one this page names. Sales tax, if Stripe adds it, is part of Stripe’s checkout, not a number this site invents. The site does not store your card. The email on a receipt is Stripe’s. If you were charged and did not mean to be, the success and product pages say to write to the support address published on those pages. This explanation does not add a second address.</p>
+<p>Nothing about a tip changes the methodology. Rates still come only from official pages. The global cells that are n/a stay n/a whether or not anyone tips. The newsletter is still the free weekly note, started from the signup form, not from a payment. Pro alerts remain not for sale. If a page ever linked a tip to a higher rate or to early access to numbers, that would be a different product, and it is not this one.</p>
+<p>Use the scoreboard, the global table, and the calculator whether or not you tip. They are the public pages. The calculator is simple annual interest on a rate from the file or, on the global page, on a fetched official series. It is not a paid feature. Confirm any rate on the linked source before you move money. A tip is a thank-you, not a subscription and not a recommendation.</p>
+<h2>Questions</h2>
+<h3>Does a tip include a download?</h3>
+<p>No. Downloads belong to the planner, the T-bill guide, and the template pack, each with its own checkout. A tip returns you to this page.</p>
+<h3>Is the Bitcoin address the same as the Stripe tip?</h3>
+<p>No. Bitcoin is the address in the bar at the top of every page. Stripe is the button on this page. They are separate.</p>
+<h3>Will tipping change the rates I see?</h3>
+<p>No. Rates come from official sources. A payment does not unlock a different number.</p>
+</section>
 </main>
 <footer class="wrap">
   <p><strong>Not investment, tax, or legal advice.</strong> Rates change. Confirm on the linked source before acting. cashscoreboard.com v1 — verified rates only; gaps listed on the scoreboard.</p>
   <p data-footer="products"><a href="cash-planner.html">Cash planner spreadsheet</a> · <a href="tbill-ladder-guide.html">T-bill ladder guide</a> · <a href="budget-templates.html">Budget templates</a></p>
   <p data-footer="tip"><a href="support.html">Tip jar / Buy me a coffee</a>.</p>
+  <p class="footer-links" data-footer="all-pages"><a href="/all-pages.html">All pages</a></p>
 </footer>
 <script>
 (function () {

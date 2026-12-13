@@ -171,11 +171,30 @@ function ratesLoadFailed(ids){
     el.innerHTML='<tr><td colspan="'+span+'" class="empty">Rates could not be loaded. Refresh the page, or check the linked official sources.</td></tr>';
   });
 }
+function pagePath(){
+  var p = location.pathname || '/';
+  if(p.length>1 && p.endsWith('/')) p=p.slice(0,-1);
+  if(p.endsWith('/index.html')) p=p.slice(0,-'/index.html'.length);
+  if(p==='') p='/';
+  return p;
+}
+function linkPath(href){
+  if(!href || /^(https?:|mailto:|bitcoin:|#)/i.test(href)) return '';
+  var p=href.split('#')[0];
+  if(p==='' || p==='index.html' || p==='/index.html' || p==='/') return '/';
+  if(!p.startsWith('/')) p='/'+p;
+  if(p.endsWith('/index.html')) p=p.slice(0,-'/index.html'.length);
+  if(p.length>1 && p.endsWith('/')) p=p.slice(0,-1);
+  return p || '/';
+}
+function trackEvent(name, params){
+  if(typeof window.gtag==='function') window.gtag('event', name, params||{});
+}
 function setActiveNav(){
-  const path = location.pathname.split('/').pop() || 'index.html';
+  const path = pagePath();
   document.querySelectorAll('.links a').forEach(a=>{
-    const href=(a.getAttribute('href')||'').split('/').pop();
-    if(href===path) a.classList.add('active');
+    const href=linkPath(a.getAttribute('href')||'');
+    if(href && href===path) a.classList.add('active');
   });
   document.querySelectorAll('th:not([scope])').forEach(th=>th.setAttribute('scope','col'));
   // Let keyboard users scroll wide tables: make each scroll wrapper a focusable, labelled region.
@@ -234,7 +253,10 @@ function bindWeeklySignup(form){
       .then(function(payload){
         const result=mailerLiteResult(payload);
         if(msg){ msg.textContent=result.text; msg.className='msg '+(result.ok?'ok':'err'); msg.hidden=false; }
-        if(result.ok) form.reset();
+        if(result.ok){
+          form.reset();
+          trackEvent('newsletter_signup', {method:'mailerlite'});
+        }
       })
       .catch(function(){
         if(msg){ msg.textContent='Network error. Try again.'; msg.className='msg err'; msg.hidden=false; }
@@ -292,11 +314,106 @@ function bindBtcTip(){
     });
   });
 }
+function dollarsPlain(n){
+  const x=finiteNumber(n);
+  if(x==null) return 'n/a';
+  const sign=x<0?'-':'';
+  const parts=Math.abs(x).toFixed(2).split('.');
+  parts[0]=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return sign+'$'+parts[0]+'.'+parts[1];
+}
+function renderInstantCalc(){
+  const amountEl=document.getElementById('instant-amount');
+  const out=document.getElementById('instant-out');
+  if(!amountEl || !out) return;
+  const amount=finiteNumber(amountEl.value);
+  const rate=finiteNumber(amountEl.getAttribute('data-rate'));
+  const name=amountEl.getAttribute('data-name')||'';
+  const asof=amountEl.getAttribute('data-as-of')||'';
+  if(amount==null || rate==null){ out.textContent='n/a'; return; }
+  const earn=annualSimpleInterest(amount, rate);
+  out.textContent=dollarsPlain(earn)+' a year at '+pct(rate)+' ('+name+', as of '+asof+'). Simple interest, before tax.';
+}
+function renderGlobalCalc(){
+  const amountEl=document.getElementById('global-amount');
+  const currencyEl=document.getElementById('global-currency');
+  const out=document.getElementById('global-out');
+  const dataEl=document.getElementById('global-rates-data');
+  if(!amountEl || !currencyEl || !out || !dataEl) return;
+  let payload;
+  try{ payload=JSON.parse(dataEl.textContent); }catch(e){ out.textContent='n/a'; return; }
+  const region=(payload.regions||{})[currencyEl.value];
+  const amount=finiteNumber(amountEl.value);
+  if(!region || amount==null){ out.textContent='n/a'; return; }
+  const bill=region.bill && region.bill.value!=null ? region.bill : null;
+  const policy=region.policy && region.policy.value!=null ? region.policy : null;
+  const nominal=bill || policy;
+  const real=region.real && region.real.value!=null ? region.real : null;
+  if(!nominal){
+    out.textContent='Nominal earnings: n/a. Real earnings: n/a. No official short rate is on file for this currency.';
+    return;
+  }
+  const kind=bill ? 'short yield' : 'policy rate (no bill yield is on file)';
+  const nom=annualSimpleInterest(amount, nominal.value);
+  const realText=real ? dollarsPlain(annualSimpleInterest(amount, real.value))+' a year at '+pct(real.value)+' real, as of '+real.as_of : 'n/a';
+  out.textContent='Nominal: '+dollarsPlain(nom)+' a year at '+pct(nominal.value)+' '+kind+', as of '+nominal.as_of+'. Real: '+realText+'.';
+}
+function bindCalculators(){
+  const instant=document.getElementById('instant-amount');
+  if(instant && !instant._calcBound){
+    instant._calcBound=true;
+    instant.addEventListener('input', function(){
+      renderInstantCalc();
+      trackEvent('calculator_use', {calculator:'us_idle_cash'});
+    });
+    renderInstantCalc();
+  }
+  const globalAmt=document.getElementById('global-amount');
+  const globalCur=document.getElementById('global-currency');
+  if(globalAmt && !globalAmt._calcBound){
+    globalAmt._calcBound=true;
+    function onGlobal(){
+      renderGlobalCalc();
+      trackEvent('calculator_use', {calculator:'global_cash'});
+    }
+    globalAmt.addEventListener('input', onGlobal);
+    if(globalCur) globalCur.addEventListener('change', onGlobal);
+    renderGlobalCalc();
+  }
+  ['amount','current','compare'].forEach(function(id){
+    const el=document.getElementById(id);
+    if(!el || el._calcTrack) return;
+    el._calcTrack=true;
+    el.addEventListener('input', function(){ trackEvent('calculator_use', {calculator:'compare'}); });
+  });
+}
+function bindTracking(){
+  if(document.documentElement._cashTrack) return;
+  document.documentElement._cashTrack=true;
+  document.addEventListener('click', function(e){
+    const el=e.target && e.target.closest ? e.target.closest('a,button') : null;
+    if(!el) return;
+    const href=el.getAttribute('href')||'';
+    if(el.classList.contains('btc-tip-copy') || href.indexOf('bitcoin:')===0 || el.id==='tip'){
+      trackEvent('tip_click', {href:href||'copy'});
+      return;
+    }
+    if(/buy\.stripe\.com/i.test(href) || el.classList.contains('buy-btn')){
+      trackEvent('begin_checkout', {href:href});
+      return;
+    }
+    if(/^https?:/i.test(href) && href.indexOf('cashscoreboard.com')===-1 && href.indexOf(location.host)===-1){
+      trackEvent('outbound_click', {href:href});
+    }
+  });
+}
 function boot(){
   ensureBtcTip();
   bindBtcTip();
   setActiveNav();
   bindWeeklySignup();
+  bindCalculators();
+  bindTracking();
   loadCyberTheme();
 }
 document.addEventListener('DOMContentLoaded', boot);

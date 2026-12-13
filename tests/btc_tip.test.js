@@ -8,7 +8,11 @@ const ADDR = 'bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh';
 
 function sitemapPages() {
   const xml = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
-  return [...xml.matchAll(/<loc>https:\/\/cashscoreboard\.com\/([^<]*)<\/loc>/g)].map(m => m[1] === '' ? 'index.html' : m[1]);
+  return [...xml.matchAll(/<loc>https:\/\/cashscoreboard\.com\/([^<]*)<\/loc>/g)].map(m => {
+    if (m[1] === '') return 'index.html';
+    if (m[1].endsWith('/')) return m[1] + 'index.html';
+    return m[1];
+  });
 }
 
 test('every sitemap page and the 404 page show the Bitcoin tip address', () => {

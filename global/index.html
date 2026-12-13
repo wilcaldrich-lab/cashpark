@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<base href="/"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Global cash yield scoreboard · cashscoreboard.com</title>
+<meta name="description" content="Policy rates, short yields, CPI, and real yields for the US, UK, euro area, Canada, Australia, and Japan. Official sources or n/a."/>
+<link rel="canonical" href="https://cashscoreboard.com/global/"/>
+<link rel="alternate" hreflang="x-default" href="https://cashscoreboard.com/global/"/>
+<link rel="alternate" hreflang="en-US" href="https://cashscoreboard.com/global/us/"/>
+<link rel="alternate" hreflang="en-GB" href="https://cashscoreboard.com/global/uk/"/>
+<link rel="alternate" hreflang="en-CA" href="https://cashscoreboard.com/global/ca/"/>
+<link rel="alternate" hreflang="en-AU" href="https://cashscoreboard.com/global/au/"/>
+<meta property="og:title" content="Global cash yield scoreboard · cashscoreboard.com"/>
+<meta property="og:description" content="Policy rates, short yields, CPI, and real yields for the US, UK, euro area, Canada, Australia, and Japan. Official sources or n/a."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://cashscoreboard.com/global/"/>
+<meta property="og:image" content="https://cashscoreboard.com/og/global.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Global cash yield scoreboard · cashscoreboard.com"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Global cash yield scoreboard · cashscoreboard.com"/>
+<meta name="twitter:description" content="Policy rates, short yields, CPI, and real yields for the US, UK, euro area, Canada, Australia, and Japan. Official sources or n/a."/>
+<meta name="twitter:image" content="https://cashscoreboard.com/og/global.png"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="stylesheet" href="css/site.css"/>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"/>
+<link rel="icon" href="favicon.ico" sizes="any"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<link rel="manifest" href="/manifest.webmanifest"/>
+</head>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://cashscoreboard.com/#org",
+      "name": "cashscoreboard.com",
+      "url": "https://cashscoreboard.com/",
+      "logo": "https://cashscoreboard.com/og/home.png"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Idle cash scoreboard",
+          "item": "https://cashscoreboard.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Global cash yields",
+          "item": "https://cashscoreboard.com/global/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the real yield?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The short nominal yield minus the CPI inflation rate, and only when both were fetched. If either is n/a, the real yield is n/a."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why are some cells n/a?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The official endpoint did not return a parseable observation on the last refresh. The cell is not filled with a guess or with yesterday\u2019s number."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the calculator convert currencies?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It applies one currency\u2019s own official rate to an amount you type in that currency. It does not turn pounds into dollars."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<body>
+<div class="btc-tip" role="note"><span class="btc-tip-label">Tip in Bitcoin:</span> <a class="btc-tip-addr" href="bitcoin:bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh"><code>bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh</code></a> <button type="button" class="btc-tip-copy" data-btc="bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh">Copy</button></div>
+<header><div class="wrap nav">
+  <a class="brand" href="/">cashscoreboard<span>.com</span></a>
+  <nav class="links">
+    <a href="/">Scoreboard</a>
+    <a href="/global/">Global</a>
+    <a href="calculator.html">Calculator</a>
+    <a href="brokerage-sweeps.html">Sweeps</a>
+    <a href="money-market-funds.html">MMFs</a>
+    <a href="hysa.html">HYSA</a>
+    <a href="t-bills.html">T-Bills</a>
+    <a href="cashless.html">Cashless</a>
+    <a href="cash-laws.html">Cash laws</a>
+    <a href="paper-cash.html">Paper Cash</a>
+    <a href="methodology.html">Methodology</a>
+    <a href="newsletter.html">Newsletter</a>
+    <a href="disclosures.html">Disclosures</a>
+  </nav>
+</div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Idle cash scoreboard</a><span aria-hidden="true">/</span><span aria-current="page">Global cash yields</span></nav>
+<section class="hero"><div class="pill">six currencies</div><h1>Global Cash Yield Scoreboard</h1>
+<p>Policy rate, short-term sovereign or bill yield where an official series parsed, latest CPI inflation, and the real yield. Every number links to the source that returned it. A cell without a source is n/a.</p></section>
+<section class="card"><h2>Official series</h2>
+<div style="overflow:auto"><table>
+<thead><tr><th>Region</th><th>Currency</th><th>Policy</th><th>As of</th><th>Source</th><th>Short yield</th><th>As of</th><th>Source</th><th>Inflation</th><th>As of</th><th>Source</th><th>Real yield</th><th>As of</th><th>Source</th></tr></thead>
+<tbody id="global-rows"><!--GLOBAL_ROWS-->
+<tr><td><a href="/global/us/">United States</a></td><td>USD</td><td>4.14%</td><td>2026-12-10</td><td><a href="https://markets.newyorkfed.org/api/rates/unsecured/effr/last/1.json" rel="noopener noreferrer" target="_blank">Federal Reserve Bank of New York, Effective Federal Funds Rate</a></td><td>4.36%</td><td>2026-12-11</td><td><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&amp;field_tdr_date_value=2026" rel="noopener noreferrer" target="_blank">U.S. Treasury Daily Treasury Bill Rates</a></td><td>3.7%</td><td>2026-11</td><td><a href="https://api.bls.gov/publicAPI/v1/timeseries/data/CUUR0000SA0" rel="noopener noreferrer" target="_blank">U.S. Bureau of Labor Statistics, CPI-U CUUR0000SA0</a></td><td>0.66%</td><td>2026-12-11</td><td><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&amp;field_tdr_date_value=2026" rel="noopener noreferrer" target="_blank">Calculated: nominal short rate minus CPI</a></td></tr>
+<tr><td><a href="/global/uk/">United Kingdom</a></td><td>GBP</td><td>4%</td><td>2026-12-13</td><td><a href="https://www.bankofengland.co.uk/monetary-policy/the-interest-rate-bank-rate" rel="noopener noreferrer" target="_blank">Bank of England, Bank Rate</a></td><td>n/a</td><td>n/a</td><td>n/a</td><td>3.7%</td><td>2026 OCT</td><td><a href="https://api.beta.ons.gov.uk/v1/data?uri=/economy/inflationandpriceindices/timeseries/l55o/mm23" rel="noopener noreferrer" target="_blank">Office for National Statistics, CPI annual rate L55O</a></td><td>n/a</td><td>n/a</td><td>n/a</td></tr>
+<tr><td><a href="/global/eu/">Eurozone</a></td><td>EUR</td><td>2.5%</td><td>2026-12-13</td><td><a href="https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?lastNObservations=1&amp;format=csvdata" rel="noopener noreferrer" target="_blank">European Central Bank, deposit facility rate</a></td><td>2.756%</td><td>2026-12-10</td><td><a href="https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_3M?lastNObservations=1&amp;format=csvdata" rel="noopener noreferrer" target="_blank">European Central Bank, euro area yield curve 3-month spot</a></td><td>1.9%</td><td>2025-12</td><td><a href="https://data-api.ecb.europa.eu/service/data/ICP/M.U2.N.000000.4.ANR?lastNObservations=1&amp;format=csvdata" rel="noopener noreferrer" target="_blank">European Central Bank, HICP overall annual rate</a></td><td>0.856%</td><td>2026-12-10</td><td><a href="https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_3M?lastNObservations=1&amp;format=csvdata" rel="noopener noreferrer" target="_blank">Calculated: nominal short rate minus CPI</a></td></tr>
+<tr><td><a href="/global/ca/">Canada</a></td><td>CAD</td><td>2.75%</td><td>2026-12-10</td><td><a href="https://www.bankofcanada.ca/valet/observations/V39079/json?recent=1" rel="noopener noreferrer" target="_blank">Bank of Canada, target for the overnight rate</a></td><td>2.69%</td><td>2026-11-01</td><td><a href="https://www.bankofcanada.ca/valet/observations/V122531/json?recent=1" rel="noopener noreferrer" target="_blank">Bank of Canada, 3-month treasury bill yield</a></td><td>3.1%</td><td>2026-10-01</td><td><a href="https://www.bankofcanada.ca/valet/observations/STATIC_TOTALCPICHANGE/json?recent=1" rel="noopener noreferrer" target="_blank">Bank of Canada, total CPI year-over-year</a></td><td>-0.41%</td><td>2026-11-01</td><td><a href="https://www.bankofcanada.ca/valet/observations/V122531/json?recent=1" rel="noopener noreferrer" target="_blank">Calculated: nominal short rate minus CPI</a></td></tr>
+<tr><td><a href="/global/au/">Australia</a></td><td>AUD</td><td>4.83%</td><td>2026-11-30</td><td><a href="https://www.rba.gov.au/statistics/tables/csv/f1.1-data.csv" rel="noopener noreferrer" target="_blank">Reserve Bank of Australia, F1.1 cash rate target (monthly average)</a></td><td>n/a</td><td>n/a</td><td>n/a</td><td>3.9%</td><td>2026-09-30</td><td><a href="https://www.rba.gov.au/statistics/tables/csv/g1-data.csv" rel="noopener noreferrer" target="_blank">Reserve Bank of Australia, G1 consumer price inflation, year-ended</a></td><td>n/a</td><td>n/a</td><td>n/a</td></tr>
+<tr><td><a href="/global/jp/">Japan</a></td><td>JPY</td><td>n/a</td><td>n/a</td><td>n/a</td><td>n/a</td><td>n/a</td><td>n/a</td><td>n/a</td><td>n/a</td><td>n/a</td><td>n/a</td><td>n/a</td><td>n/a</td></tr>
+<!--/GLOBAL_ROWS--></tbody>
+</table></div>
+<p class="small muted">File generated 2026-12-13T13:19:37Z. Real yield uses the short yield minus inflation. It is not computed from the policy rate.</p></section>
+<section class="card"><h2>How much idle cash do you have?</h2>
+<form id="global-calc">
+  <label for="global-amount">Amount in the selected currency</label>
+  <input id="global-amount" type="number" min="0" step="1" value="10000"/>
+  <label for="global-currency">Currency</label>
+  <select id="global-currency">
+    <option value="US">USD</option>
+    <option value="UK">GBP</option>
+    <option value="EA">EUR</option>
+    <option value="CA">CAD</option>
+    <option value="AU">AUD</option>
+    <option value="JP">JPY</option>
+  </select>
+  <p id="global-out" class="calc-out">Nominal and real earnings load from the official file.</p>
+  <p class="small muted">Simple annual interest. Nominal uses the short yield when it exists, otherwise the policy rate, and the sentence says which. Real uses the real-yield cell only. n/a stays n/a. No currency conversion.</p>
+</form>
+<script type="application/json" id="global-rates-data">{"generated_at": "2026-12-13T13:19:37Z", "regions": {"US": {"name": "United States", "currency": "USD", "policy": {"value": 4.14, "as_of": "2026-12-10", "source_url": "https://markets.newyorkfed.org/api/rates/unsecured/effr/last/1.json", "source_name": "Federal Reserve Bank of New York, Effective Federal Funds Rate", "note": "Target range on this observation: 4.0 to 4.25."}, "bill": {"value": 4.36, "as_of": "2026-12-11", "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&field_tdr_date_value=2026", "source_name": "U.S. Treasury Daily Treasury Bill Rates", "note": "13-week Treasury bill coupon-equivalent yield from data/rates.json."}, "inflation": {"value": 3.7, "as_of": "2026-11", "source_url": "https://api.bls.gov/publicAPI/v1/timeseries/data/CUUR0000SA0", "source_name": "U.S. Bureau of Labor Statistics, CPI-U CUUR0000SA0", "note": "Year-over-year change computed as (336.04 / 324.122 - 1) from November 2026 versus November 2025."}, "real": {"value": 0.66, "as_of": "2026-12-11", "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&field_tdr_date_value=2026", "source_name": "Calculated: nominal short rate minus CPI", "note": "Nominal as of 2026-12-11 minus inflation as of 2026-11. The two dates may differ."}}, "UK": {"name": "United Kingdom", "currency": "GBP", "policy": {"value": 4.0, "as_of": "2026-12-13", "source_url": "https://www.bankofengland.co.uk/monetary-policy/the-interest-rate-bank-rate", "source_name": "Bank of England, Bank Rate", "note": "Figure read from the Bank of England Bank Rate page. The page lists the next decision as 17 December 2026."}, "bill": {"value": null, "as_of": null, "source_url": null, "source_name": null, "note": "No Bank of England or DMO bill-yield endpoint returned a parseable series from this refresh."}, "inflation": {"value": 3.7, "as_of": "2026 OCT", "source_url": "https://api.beta.ons.gov.uk/v1/data?uri=/economy/inflationandpriceindices/timeseries/l55o/mm23", "source_name": "Office for National Statistics, CPI annual rate L55O", "note": "Latest monthly observation in the ONS MM23 series. Label: 2026 OCT."}, "real": {"value": null, "as_of": null, "source_url": null, "source_name": null, "note": "Real yield is nominal short rate minus inflation, and one of those inputs is n/a."}}, "EA": {"name": "Eurozone", "currency": "EUR", "policy": {"value": 2.5, "as_of": "2026-12-13", "source_url": "https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?lastNObservations=1&format=csvdata", "source_name": "European Central Bank, deposit facility rate", "note": "ECB FM key DFR."}, "bill": {"value": 2.756, "as_of": "2026-12-10", "source_url": "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_3M?lastNObservations=1&format=csvdata", "source_name": "European Central Bank, euro area yield curve 3-month spot", "note": "This is the ECB yield-curve 3-month spot rate (SR_3M), not a Treasury-bill auction yield."}, "inflation": {"value": 1.9, "as_of": "2025-12", "source_url": "https://data-api.ecb.europa.eu/service/data/ICP/M.U2.N.000000.4.ANR?lastNObservations=1&format=csvdata", "source_name": "European Central Bank, HICP overall annual rate", "note": "Latest observation returned by the ECB HICP annual-rate series."}, "real": {"value": 0.856, "as_of": "2026-12-10", "source_url": "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_3M?lastNObservations=1&format=csvdata", "source_name": "Calculated: nominal short rate minus CPI", "note": "Nominal as of 2026-12-10 minus inflation as of 2025-12. The two dates may differ."}}, "CA": {"name": "Canada", "currency": "CAD", "policy": {"value": 2.75, "as_of": "2026-12-10", "source_url": "https://www.bankofcanada.ca/valet/observations/V39079/json?recent=1", "source_name": "Bank of Canada, target for the overnight rate", "note": "Valet series V39079."}, "bill": {"value": 2.69, "as_of": "2026-11-01", "source_url": "https://www.bankofcanada.ca/valet/observations/V122531/json?recent=1", "source_name": "Bank of Canada, 3-month treasury bill yield", "note": "Valet series V122531, monthly."}, "inflation": {"value": 3.1, "as_of": "2026-10-01", "source_url": "https://www.bankofcanada.ca/valet/observations/STATIC_TOTALCPICHANGE/json?recent=1", "source_name": "Bank of Canada, total CPI year-over-year", "note": "Valet series STATIC_TOTALCPICHANGE."}, "real": {"value": -0.41, "as_of": "2026-11-01", "source_url": "https://www.bankofcanada.ca/valet/observations/V122531/json?recent=1", "source_name": "Calculated: nominal short rate minus CPI", "note": "Nominal as of 2026-11-01 minus inflation as of 2026-10-01. The two dates may differ."}}, "AU": {"name": "Australia", "currency": "AUD", "policy": {"value": 4.83, "as_of": "2026-11-30", "source_url": "https://www.rba.gov.au/statistics/tables/csv/f1.1-data.csv", "source_name": "Reserve Bank of Australia, F1.1 cash rate target (monthly average)", "note": "First numeric column of the latest dated F1.1 row. Later treasury-note columns were not present on that row."}, "bill": {"value": null, "as_of": null, "source_url": null, "source_name": null, "note": "The latest RBA F1.1 row did not include a treasury-note yield, so the short sovereign bill is n/a."}, "inflation": {"value": 3.9, "as_of": "2026-09-30", "source_url": "https://www.rba.gov.au/statistics/tables/csv/g1-data.csv", "source_name": "Reserve Bank of Australia, G1 consumer price inflation, year-ended", "note": "Year-ended inflation column of the latest dated G1 row that contains a CPI index."}, "real": {"value": null, "as_of": null, "source_url": null, "source_name": null, "note": "Real yield is nominal short rate minus inflation, and one of those inputs is n/a."}}, "JP": {"name": "Japan", "currency": "JPY", "policy": {"value": null, "as_of": null, "source_url": null, "source_name": null, "note": "No Bank of Japan endpoint returned a parseable policy-rate observation on this refresh."}, "bill": {"value": null, "as_of": null, "source_url": null, "source_name": null, "note": "No Bank of Japan or Ministry of Finance bill-yield endpoint returned a parseable series on this refresh."}, "inflation": {"value": null, "as_of": null, "source_url": null, "source_name": null, "note": "No Statistics Bureau of Japan endpoint returned a parseable CPI observation on this refresh."}, "real": {"value": null, "as_of": null, "source_url": null, "source_name": null, "note": "Real yield is nominal short rate minus inflation, and one of those inputs is n/a."}}}}</script>
+</section>
+<section class="card"><h2>Why a cell is n/a</h2>
+<ul class="clean"><li><strong>United Kingdom short yield.</strong> No Bank of England or DMO bill-yield endpoint returned a parseable series from this refresh.</li>
+<li><strong>United Kingdom real yield.</strong> Real yield is nominal short rate minus inflation, and one of those inputs is n/a.</li>
+<li><strong>Australia short yield.</strong> The latest RBA F1.1 row did not include a treasury-note yield, so the short sovereign bill is n/a.</li>
+<li><strong>Australia real yield.</strong> Real yield is nominal short rate minus inflation, and one of those inputs is n/a.</li>
+<li><strong>Japan policy rate.</strong> No Bank of Japan endpoint returned a parseable policy-rate observation on this refresh.</li>
+<li><strong>Japan short yield.</strong> No Bank of Japan or Ministry of Finance bill-yield endpoint returned a parseable series on this refresh.</li>
+<li><strong>Japan inflation.</strong> No Statistics Bureau of Japan endpoint returned a parseable CPI observation on this refresh.</li>
+<li><strong>Japan real yield.</strong> Real yield is nominal short rate minus inflation, and one of those inputs is n/a.</li></ul>
+<p>Country notes: <a href="/global/us/">United States</a>, <a href="/global/uk/">United Kingdom</a>, <a href="/global/eu/">Eurozone</a>, <a href="/global/ca/">Canada</a>, <a href="/global/au/">Australia</a>, <a href="/global/jp/">Japan</a>. Dollar product rates stay on the <a href="/">U.S. scoreboard</a>.</p>
+</section>
+<section class="card"><h2>How to read the columns</h2>
+<p>The policy column is the central bank’s own short rate: the effective federal funds rate, Bank Rate, the ECB deposit facility, the Bank of Canada overnight target, or the RBA cash-rate target. It is not a savings account. The short-yield column is a bill or, for the euro area, the yield-curve 3-month spot, and only when that series parsed. Inflation is a published consumer-price percent, not an index level. Real yield subtracts inflation from the short yield. It does not subtract inflation from the policy rate, even when the bill cell is empty.</p>
+<p>As-of dates are the observation dates, except Bank Rate, where the source page does not print a separate effective date and the file records the day the page was read, plus the next decision date in the note. A comparison that ignores those dates treats a monthly CPI print and a daily bill print as if they were the same morning. They are not. The calculator repeats the date in the sentence so the dollars stay attached to a publication.</p>
+<p>U.S. product rows are intentionally absent. Brokerage sweeps, money market funds, savings APYs, and no-penalty CDs have their own pages and their own issuer links. Copying them here would make this URL compete with the scoreboard. Use the country page for the United States when you want the three official series and the links into those product pages, without a second ranking.</p>
+</section>
+<section class="card related-scoreboards" style="margin-top:1rem">
+  <h2>Related Scoreboards &amp; Guides</h2>
+  <ul class="clean">
+    <li><a href="/global/jp/">Japan cash yields</a></li>
+    <li><a href="/global/uk/">United Kingdom cash yields</a></li>
+    <li><a href="/global/us/">United States cash yields</a></li>
+    <li><a href="/how-a-t-bill-ladder-works.html">How a T-bill ladder works</a></li>
+    <li><a href="/how-long-does-a-bill-last.html">How long a bill lasts</a></li>
+  </ul>
+</section>
+</main>
+<footer class="wrap">
+  <p><strong>Not investment, tax, or legal advice.</strong> Rates change. Confirm on the linked source before acting. cashscoreboard.com publishes only figures taken from an official source, with an as-of date. Missing figures stay n/a.</p>
+  <p class="footer-links" data-footer="all-pages"><a href="/all-pages.html">All pages</a></p>
+</footer>
+<script src="js/site.js"></script>
+</body>
+</html>

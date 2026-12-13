@@ -15,20 +15,23 @@
 <meta property="og:description" content="Verified idle-cash rates: brokerage sweeps, money market funds, Treasury bills, savings APYs, and no-penalty CDs, each with an as-of date."/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://cashscoreboard.com/"/>
-<meta property="og:image" content="https://cashscoreboard.com/og-image.png"/>
+<meta property="og:image" content="https://cashscoreboard.com/og/home.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="cashscoreboard.com: idle cash rates on a neon scoreboard"/>
+<meta property="og:image:alt" content="cashscoreboard.com preview: Where is idle cash actually earning?"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Idle cash scoreboard · cashscoreboard.com"/>
 <meta name="twitter:description" content="Verified idle-cash rates: brokerage sweeps, money market funds, Treasury bills, savings APYs, and no-penalty CDs, each with an as-of date."/>
-<meta name="twitter:image" content="https://cashscoreboard.com/og-image.png"/>
+<meta name="twitter:image" content="https://cashscoreboard.com/og/home.png"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="preload" href="https://fonts.gstatic.com/s/orbitron/v35/yMJRMIlzdpvBhQQL_Qq7dy0.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="https://fonts.gstatic.com/s/rajdhani/v17/LDI2apCSOBg7S-QT7pa8FvOreec.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="stylesheet" href="css/site.css"/>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"/>
 <link rel="icon" href="favicon.ico" sizes="any"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<link rel="manifest" href="/manifest.webmanifest"/>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -66,13 +69,28 @@
   "license": "https://cashscoreboard.com/methodology.html"
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Idle cash scoreboard",
+      "item": "https://cashscoreboard.com/"
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="btc-tip" role="note"><span class="btc-tip-label">Tip in Bitcoin:</span> <a class="btc-tip-addr" href="bitcoin:bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh"><code>bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh</code></a> <button type="button" class="btc-tip-copy" data-btc="bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh">Copy</button></div>
 <header><div class="wrap nav">
-  <a class="brand" href="index.html">cashscoreboard<span>.com</span></a>
+  <a class="brand" href="/">cashscoreboard<span>.com</span></a>
   <nav class="links">
-    <a href="index.html">Scoreboard</a>
+    <a href="/">Scoreboard</a>
+    <a href="/global/">Global</a>
     <a href="calculator.html">Calculator</a>
     <a href="brokerage-sweeps.html">Sweeps</a>
     <a href="money-market-funds.html">MMFs</a>
@@ -87,27 +105,29 @@
   </nav>
 </div></header>
 <main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><span aria-current="page">Idle cash scoreboard</span></nav>
 
-<section class="splash" aria-labelledby="splash-title">
-  <p class="splash-kicker"><span class="dot" aria-hidden="true"></span>Live feed · verified sources · no invented numbers</p>
-  <p class="glitch" id="splash-title" data-text="Cash
-Scoreboard">Cash<span class="l2">Scoreboard</span></p>
-  <p class="splash-sub">Your idle cash is <b>losing the race</b> or winning it. Sweeps, money funds, T-bills, savings and CDs, ranked by what they pay right now.</p>
-  <p class="splash-top" id="splash-top" hidden><span class="label">Top verified rate</span><span class="big">—</span><span class="who"></span></p>
-  <div class="splash-actions">
-    <a class="cta" href="#cashpark-weekly-signup">Jack in: free Weekly →</a>
-    <a class="cta alt" href="#scoreboard">See the scoreboard</a>
-  </div>
-</section>
-<div class="ticker" id="rate-ticker" role="region" aria-label="Top verified rates" hidden>
-  <span class="ticker-tag">LIVE RATES</span>
-  <div class="ticker-viewport" tabindex="0"><div class="ticker-track"></div></div>
-</div>
 
-<section class="hero">
-  <div class="pill">v1 · verified sources only</div>
+<section class="hero live-hero">
+  <div class="pill">verified sources only</div>
   <h1>Where is idle cash actually earning?</h1>
-  <p>A simple scoreboard of brokerage sweeps, money market funds, T-bills, savings accounts, and the FDIC national average — each row linked to an official source with an as-of date. No invented numbers.</p>
+  <p>The five highest verified U.S. rows in the rates file, beside a simple annual-earnings estimate. Every figure keeps its as-of date. Nothing on this page is estimated.</p>
+  <div class="live-grid">
+    <section class="card live-board" aria-labelledby="live-board-title">
+      <h2 id="live-board-title">Live Cash Scoreboard</h2>
+      <ol id="top5"><li><span class="rank">1</span><span class="who"><a href="t-bills.html">52-Week</a><span class="badge">coupon equiv. yield</span></span><span class="rate">4.68%</span><span class="asof">as of 2026-12-11</span></li><li><span class="rank">2</span><span class="who"><a href="t-bills.html">26-Week</a><span class="badge">coupon equiv. yield</span></span><span class="rate">4.56%</span><span class="asof">as of 2026-12-11</span></li><li><span class="rank">3</span><span class="who"><a href="t-bills.html">17-Week</a><span class="badge">coupon equiv. yield</span></span><span class="rate">4.45%</span><span class="asof">as of 2026-12-11</span></li><li><span class="rank">4</span><span class="who"><a href="t-bills.html">13-Week</a><span class="badge">coupon equiv. yield</span></span><span class="rate">4.36%</span><span class="asof">as of 2026-12-11</span></li><li><span class="rank">5</span><span class="who"><a href="t-bills.html">8-Week</a><span class="badge">coupon equiv. yield</span></span><span class="rate">4.28%</span><span class="asof">as of 2026-12-11</span></li></ol>
+      <p class="small"><a href="/global/">Global Cash Yield Scoreboard</a> · <a href="#scoreboard">Full U.S. table</a></p>
+    </section>
+    <section class="card" aria-labelledby="instant-title">
+      <h2 id="instant-title">How much idle cash do you have?</h2>
+      <form id="instant-calc">
+        <label for="instant-amount">Amount in U.S. dollars</label>
+        <input id="instant-amount" name="amount" type="number" min="0" step="1" value="10000" inputmode="decimal" data-rate="4.68" data-as-of="2026-12-11" data-name="52-Week"/>
+        <p id="instant-out" class="calc-out">$468.00 a year at 4.68% (52-Week, as of 2026-12-11). Simple interest, before tax.</p>
+        <p class="small muted" id="instant-note">Simple annual interest on the top verified rate in the list. Not a forecast, not compounded, and not advice.</p>
+      </form>
+    </section>
+  </div>
 </section>
 <section class="card signup-card" style="margin-bottom:1rem">
 <!--
@@ -120,20 +140,20 @@ Scoreboard">Cash<span class="l2">Scoreboard</span></p>
   <style>
     .cashpark-ml-embed { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; max-width: 28rem; }
     .cashpark-ml-embed h2, .cashpark-ml-embed h3 { margin: 0 0 0.35rem; font-size: 1.15rem; }
-    .cashpark-ml-embed .lede { margin: 0 0 0.85rem; color: #444; font-size: 0.95rem; line-height: 1.4; }
+    .cashpark-ml-embed .lede { margin: 0 0 0.85rem; color: #d7e0ea; font-size: 0.95rem; line-height: 1.4; }
     .cashpark-ml-embed form { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: stretch; }
     .cashpark-ml-embed input[type=email] {
-      flex: 1 1 12rem; min-width: 0; padding: 0.65rem 0.75rem; border: 1px solid #c9c9c9;
+      flex: 1 1 12rem; min-width: 0; padding: 0.65rem 0.75rem; border: 1px solid #00f0ff; background:#f4f7fb; color:#111;
       border-radius: 8px; font-size: 1rem;
     }
     .cashpark-ml-embed button {
-      padding: 0.65rem 1rem; border: 0; border-radius: 8px; background: #0b3d2e; color: #fff;
+      padding: 0.65rem 1rem; border: 0; border-radius: 8px; background: #fcee0a; color: #111;
       font-weight: 600; cursor: pointer; font-size: 0.95rem;
     }
     .cashpark-ml-embed button:disabled { opacity: 0.6; cursor: wait; }
-    .cashpark-ml-embed .privacy { margin: 0.65rem 0 0; font-size: 0.8rem; color: #666; line-height: 1.35; }
+    .cashpark-ml-embed .privacy { margin: 0.65rem 0 0; font-size: 0.8rem; color: #c9d4e0; line-height: 1.35; }
     .cashpark-ml-embed .msg { margin: 0.65rem 0 0; font-size: 0.9rem; }
-    .cashpark-ml-embed .msg.ok { color: #0b3d2e; }
+    .cashpark-ml-embed .msg.ok { color: #b6f3d0; }
     .cashpark-ml-embed .msg.err { color: #9b1c1c; }
   </style>
 
@@ -198,9 +218,20 @@ Scoreboard">Cash<span class="l2">Scoreboard</span></p>
   </ul>
 </section>
 
+<section class="card related-scoreboards" style="margin-top:1rem">
+  <h2>Related Scoreboards &amp; Guides</h2>
+  <ul class="clean">
+    <li><a href="/india-2016-demonetization.html">When a government pulls the cash: India’s 2016 demonetization</a></li>
+    <li><a href="/long-internet-outage-money.html">What happens to your money in a long outage</a></li>
+    <li><a href="/methodology.html">Methodology</a></li>
+    <li><a href="/money-market-funds.html">Money market funds</a></li>
+    <li><a href="/newsletter.html">Get idle-cash rate notes</a></li>
+  </ul>
+</section>
 </main>
 <footer class="wrap">
   <p><strong>Not investment, tax, or legal advice.</strong> Rates change. Confirm on the linked source before acting. cashscoreboard.com v1 — verified rates only; gaps listed on the scoreboard.</p>
+  <p class="footer-links" data-footer="all-pages"><a href="/all-pages.html">All pages</a></p>
 </footer>
 <script src="js/site.js"></script>
 <script>
@@ -218,6 +249,29 @@ loadRates().then(data=>{
   }
   for(const r of (data.no_penalty_cds||[])){rows.push({cat:'No-penalty CD', name:r.name, rate:r.rate_pct, metric:r.metric, as_of:r.as_of, url:r.source_url, src:r.source_name});}
   const ranked = sortByRateDesc(rows, r=>r.rate);
+
+  const top = ranked.filter(r => !/national/i.test(r.metric||'') && !/national/i.test(r.name||'')).slice(0,5);
+  const list = document.getElementById('top5');
+  function liveHref(cat){
+    if((cat||'').indexOf('T-bill')===0) return 't-bills.html';
+    if(cat==='Money market fund') return 'money-market-funds.html';
+    if(cat==='Brokerage sweep') return 'brokerage-sweeps.html';
+    if(cat==='No-penalty CD') return 'no-penalty-cds.html';
+    if((cat||'').indexOf('HYSA')===0) return 'hysa.html';
+    return 'best-place-for-idle-cash.html';
+  }
+  if(list){
+    list.innerHTML = top.map(function(r,i){
+      return '<li><span class="rank">'+(i+1)+'</span><span class="who"><a href="'+liveHref(r.cat)+'">'+esc(r.name)+'</a><span class="badge">'+esc(r.metric||'')+'</span></span><span class="rate">'+pct(r.rate)+'</span><span class="asof">as of '+esc(r.as_of)+'</span></li>';
+    }).join('');
+  }
+  const amountEl = document.getElementById('instant-amount');
+  if(amountEl && top[0]){
+    amountEl.setAttribute('data-rate', String(top[0].rate));
+    amountEl.setAttribute('data-as-of', top[0].as_of||'');
+    amountEl.setAttribute('data-name', top[0].name||'');
+    if(window.renderInstantCalc) window.renderInstantCalc();
+  }
   document.getElementById('scoreboard').innerHTML = ranked.map(r=>rowHTML([
     esc(r.cat), esc(r.name), rateCell(r.rate, r.metric), esc(r.as_of), link(r.url, r.src), affiliateCell(r)
   ])).join('');

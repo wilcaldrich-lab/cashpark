@@ -1,0 +1,15 @@
+{
+  "name": "cashscoreboard.com",
+  "short_name": "Cash Scoreboard",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#06060b",
+  "theme_color": "#fcee0a",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

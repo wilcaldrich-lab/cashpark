@@ -37,24 +37,25 @@ def key_file():
 
 
 def url_for(name):
-    if name == "index.html":
+    rel = name.replace("\\", "/")
+    if rel == "index.html":
         return f"https://{HOST}/"
-    return f"https://{HOST}/{name}"
+    if rel.endswith("/index.html"):
+        return f"https://{HOST}/{rel[:-len('index.html')]}"
+    return f"https://{HOST}/{rel}"
 
 
 def changed_pages(since):
     import subprocess
     out = subprocess.run(
-        ["git", "diff", "--name-only", since, "HEAD", "--", "*.html", "sitemap.xml"],
+        ["git", "diff", "--name-only", since, "HEAD"],
         cwd=ROOT, capture_output=True, text=True, check=True,
     ).stdout
     names = []
     for line in out.splitlines():
-        name = Path(line.strip()).name
-        if name == "sitemap.xml":
-            names.append("sitemap.xml")
-        elif name.endswith(".html") and "/" not in line.strip():
-            names.append(name)
+        rel = line.strip().replace("\\", "/")
+        if rel == "sitemap.xml" or rel.endswith(".html"):
+            names.append(rel)
     return names
 
 

@@ -344,7 +344,7 @@ function pcInitStash(){
   });
   pcEl('pc-mix').innerHTML=PC_DENOMS.map(function(d){ return '<option value="'+d+'"'+(d==='$20'?' selected':'')+'>'+d+'</option>'; }).join('');
   loadRates().then(function(data){ rates=pcPickTopRates(data); render(); })
-    .catch(function(){ out.innerHTML='<p class="note">Could not load the rates file. Open the <a href="index.html">scoreboard</a> for current rates.</p>'; });
+    .catch(function(){ out.innerHTML='<p class="note">Could not load the rates file. Open the <a href="/">scoreboard</a> for current rates.</p>'; });
 }
 function pcInitLifespan(){
   var form=pcEl('pc-life'); if(!form) return;

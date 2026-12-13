@@ -15,20 +15,23 @@
 <meta property="og:description" content="The scoreboard for your cash, in a cashless world: cash-acceptance laws, cash-use data, outages, and digital-dollar news, all with sources."/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://cashscoreboard.com/cashless.html"/>
-<meta property="og:image" content="https://cashscoreboard.com/og-image.png"/>
+<meta property="og:image" content="https://cashscoreboard.com/og/cashless.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="cashscoreboard.com: idle cash rates on a neon scoreboard"/>
+<meta property="og:image:alt" content="cashscoreboard.com preview: Cash in a cashless world"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Cash in a cashless world · cashscoreboard.com"/>
 <meta name="twitter:description" content="The scoreboard for your cash, in a cashless world: cash-acceptance laws, cash-use data, outages, and digital-dollar news, all with sources."/>
-<meta name="twitter:image" content="https://cashscoreboard.com/og-image.png"/>
+<meta name="twitter:image" content="https://cashscoreboard.com/og/cashless.png"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="preload" href="https://fonts.gstatic.com/s/orbitron/v35/yMJRMIlzdpvBhQQL_Qq7dy0.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="https://fonts.gstatic.com/s/rajdhani/v17/LDI2apCSOBg7S-QT7pa8FvOreec.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="stylesheet" href="css/site.css"/>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"/>
 <link rel="icon" href="favicon.ico" sizes="any"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<link rel="manifest" href="/manifest.webmanifest"/>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -66,13 +69,46 @@
   "publisher": {"@id": "https://cashscoreboard.com/#org"}
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is it illegal everywhere to refuse cash?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. There is no single national retail rule on this site. Each row is one jurisdiction, with its own text and effective date."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a signed bill mean the rule is in force?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only if the text says it is in force. A future effective date means the obligation has not started. The tracker keeps that date visible."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this page give legal advice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It points at official texts. A store\u2019s specific situation is a lawyer\u2019s question, not a scoreboard question."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="btc-tip" role="note"><span class="btc-tip-label">Tip in Bitcoin:</span> <a class="btc-tip-addr" href="bitcoin:bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh"><code>bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh</code></a> <button type="button" class="btc-tip-copy" data-btc="bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh">Copy</button></div>
 <header><div class="wrap nav">
-  <a class="brand" href="index.html">cashscoreboard<span>.com</span></a>
+  <a class="brand" href="/">cashscoreboard<span>.com</span></a>
   <nav class="links">
-    <a href="index.html">Scoreboard</a>
+    <a href="/">Scoreboard</a>
+    <a href="/global/">Global</a>
     <a href="calculator.html">Calculator</a>
     <a href="brokerage-sweeps.html">Sweeps</a>
     <a href="money-market-funds.html">MMFs</a>
@@ -87,6 +123,8 @@
   </nav>
 </div></header>
 <main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Idle cash scoreboard</a><span aria-hidden="true">/</span><span aria-current="page">Cash in a cashless world</span></nav>
+
 <section class="hero"><div class="pill">new section</div>
 <h1>Cash in a cashless world</h1>
 <p>The scoreboard for your cash, in a cashless world. cashscoreboard.com already shows where idle cash earns the most. This section tracks the other half: whether you can still use cash, and what happens when the digital rails fail.</p></section>
@@ -109,9 +147,34 @@
 <div class="prose"><p>Our job is to show where idle cash earns something and to link every number to an official source. Cash that earns nothing in a drawer and cash that earns 4% in an account are different tools, but you need both to work. Money in the bank only helps if you can reach it and spend it. This section keeps a plain, sourced record of how that is changing.</p>
 <p>No predictions dressed up as facts, and no product pitches. If we cannot link a source, it does not go in. For how bills work on the page — serial numbers, counterfeits, a stash calculator, and official lifespans — see the <a href="paper-cash.html">Paper Cash</a> section.</p></div>
 <p class="small muted">Subscribe to <a href="newsletter.html">cashscoreboard.com Weekly</a> to get the rate recap and a short cash-in-a-cashless-world section each issue.</p></section>
+<section class="card related-scoreboards" style="margin-top:1rem">
+  <h2>Related Scoreboards &amp; Guides</h2>
+  <ul class="clean">
+    <li><a href="/disclosures.html">Disclosures</a></li>
+    <li><a href="/emergency-fund.html">Where to keep an emergency fund</a></li>
+    <li><a href="/etrade-cash-sweep-rate.html">E*TRADE cash sweep rate</a></li>
+    <li><a href="/fidelity-core-position.html">Fidelity core position</a></li>
+    <li><a href="/fidelity-spaxx-yield.html">Fidelity SPAXX 7-day yield</a></li>
+  </ul>
+</section>
+<section class="card" id="read-this">
+<h2>How to read this page</h2>
+<p>Cash-acceptance laws are statutes and ordinances that tell some in-person businesses they must take U.S. currency for some sales. They are not a national rule. Massachusetts has had a version for decades. Other states and cities passed their own texts later, with different thresholds, different exemptions for overnight hours or unattended machines, and different dates. A headline that says a state “banned cashless stores” is the start of the reading, not the end. The tracker on this site quotes the official text and the effective date. Where a bill is signed but not yet in effect, the row says so.</p>
+<p>Illinois is the example to read carefully. The enrolled bill sets a future effective date and a list of exemptions, including self-service checkouts and overnight hours. Citing the signature without the date would tell a reader the rule is live when the statute says it is not. Other states in the tracker have their own exemptions: a maximum bill denomination, a temporary system outage, a membership club, or a cap on the size of the purchase. Those details change whether a store that “must take cash” must take your hundred-dollar bill at midnight.</p>
+<p>This page is not a legal opinion and not a list of stores. Enforcement is local. A city rule and a state rule can both exist, and the text says which one yields. The news roundup links reporting that counted states. The count is the reporter’s, and the tracker is the statutes. If a legislature amends a bill, the tracker has to change with the official text, not with the old headline. Rates and yields elsewhere on this site have nothing to do with whether a coffee shop must take a note. They are a different section of the same publication.</p>
+<p>If you are here because a trip or a storm makes you wonder whether a card will work, the outage page is the companion. It describes what cash-acceptance exemptions say about system failures, not a prediction that any network will fail. Keep the statute’s date next to the claim. A law that starts in a later year is not a law you can rely on this weekend. The official bill page is one click from the row for that reason.</p>
+<h2>Questions</h2>
+<h3>Is it illegal everywhere to refuse cash?</h3>
+<p>No. There is no single national retail rule on this site. Each row is one jurisdiction, with its own text and effective date.</p>
+<h3>Does a signed bill mean the rule is in force?</h3>
+<p>Only if the text says it is in force. A future effective date means the obligation has not started. The tracker keeps that date visible.</p>
+<h3>Does this page give legal advice?</h3>
+<p>No. It points at official texts. A store’s specific situation is a lawyer’s question, not a scoreboard question.</p>
+</section>
 </main>
 <footer class="wrap">
   <p><strong>Not investment, tax, or legal advice.</strong> Rates change. Confirm on the linked source before acting. cashscoreboard.com publishes only items with a linked official or primary source. No affiliate links on this page.</p>
+  <p class="footer-links" data-footer="all-pages"><a href="/all-pages.html">All pages</a></p>
 </footer>
 <script src="js/site.js"></script>
 </body>

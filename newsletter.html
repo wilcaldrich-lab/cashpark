@@ -15,20 +15,23 @@
 <meta property="og:description" content="Email-only signup for cashscoreboard.com Weekly idle-cash rate notes. Not investment advice."/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://cashscoreboard.com/newsletter.html"/>
-<meta property="og:image" content="https://cashscoreboard.com/og-image.png"/>
+<meta property="og:image" content="https://cashscoreboard.com/og/newsletter.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="cashscoreboard.com: idle cash rates on a neon scoreboard"/>
+<meta property="og:image:alt" content="cashscoreboard.com preview: Get idle-cash rate notes"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Newsletter · cashscoreboard.com"/>
 <meta name="twitter:description" content="Email-only signup for cashscoreboard.com Weekly idle-cash rate notes. Not investment advice."/>
-<meta name="twitter:image" content="https://cashscoreboard.com/og-image.png"/>
+<meta name="twitter:image" content="https://cashscoreboard.com/og/newsletter.png"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="preload" href="https://fonts.gstatic.com/s/orbitron/v35/yMJRMIlzdpvBhQQL_Qq7dy0.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="https://fonts.gstatic.com/s/rajdhani/v17/LDI2apCSOBg7S-QT7pa8FvOreec.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="stylesheet" href="css/site.css"/>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"/>
 <link rel="icon" href="favicon.ico" sizes="any"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<link rel="manifest" href="/manifest.webmanifest"/>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -75,13 +78,46 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does the newsletter include Pro alerts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Pro rate alerts are not for sale. The free weekly note is the only email this form starts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will the email quote a rate that is not on the site?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It should not. Figures in the letter come from the same verified rows as the scoreboard, each with a source and an as-of date."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a signup investment advice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. A note that a published yield changed is not a recommendation to move cash. Confirm the issuer\u2019s page before you act."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="btc-tip" role="note"><span class="btc-tip-label">Tip in Bitcoin:</span> <a class="btc-tip-addr" href="bitcoin:bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh"><code>bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh</code></a> <button type="button" class="btc-tip-copy" data-btc="bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh">Copy</button></div>
 <header><div class="wrap nav">
-  <a class="brand" href="index.html">cashscoreboard<span>.com</span></a>
+  <a class="brand" href="/">cashscoreboard<span>.com</span></a>
   <nav class="links">
-    <a href="index.html">Scoreboard</a>
+    <a href="/">Scoreboard</a>
+    <a href="/global/">Global</a>
     <a href="calculator.html">Calculator</a>
     <a href="brokerage-sweeps.html">Sweeps</a>
     <a href="money-market-funds.html">MMFs</a>
@@ -96,6 +132,8 @@
   </nav>
 </div></header>
 <main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Idle cash scoreboard</a><span aria-hidden="true">/</span><span aria-current="page">Get idle-cash rate notes</span></nav>
+
 <section class="hero">
   <div class="pill">cashscoreboard.com Weekly</div>
   <h1>Get idle-cash rate notes</h1>
@@ -112,20 +150,20 @@
   <style>
     .cashpark-ml-embed { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; max-width: 28rem; }
     .cashpark-ml-embed h2, .cashpark-ml-embed h3 { margin: 0 0 0.35rem; font-size: 1.15rem; }
-    .cashpark-ml-embed .lede { margin: 0 0 0.85rem; color: #444; font-size: 0.95rem; line-height: 1.4; }
+    .cashpark-ml-embed .lede { margin: 0 0 0.85rem; color: #d7e0ea; font-size: 0.95rem; line-height: 1.4; }
     .cashpark-ml-embed form { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: stretch; }
     .cashpark-ml-embed input[type=email] {
-      flex: 1 1 12rem; min-width: 0; padding: 0.65rem 0.75rem; border: 1px solid #c9c9c9;
+      flex: 1 1 12rem; min-width: 0; padding: 0.65rem 0.75rem; border: 1px solid #00f0ff; background:#f4f7fb; color:#111;
       border-radius: 8px; font-size: 1rem;
     }
     .cashpark-ml-embed button {
-      padding: 0.65rem 1rem; border: 0; border-radius: 8px; background: #0b3d2e; color: #fff;
+      padding: 0.65rem 1rem; border: 0; border-radius: 8px; background: #fcee0a; color: #111;
       font-weight: 600; cursor: pointer; font-size: 0.95rem;
     }
     .cashpark-ml-embed button:disabled { opacity: 0.6; cursor: wait; }
-    .cashpark-ml-embed .privacy { margin: 0.65rem 0 0; font-size: 0.8rem; color: #666; line-height: 1.35; }
+    .cashpark-ml-embed .privacy { margin: 0.65rem 0 0; font-size: 0.8rem; color: #c9d4e0; line-height: 1.35; }
     .cashpark-ml-embed .msg { margin: 0.65rem 0 0; font-size: 0.9rem; }
-    .cashpark-ml-embed .msg.ok { color: #0b3d2e; }
+    .cashpark-ml-embed .msg.ok { color: #b6f3d0; }
     .cashpark-ml-embed .msg.err { color: #9b1c1c; }
   </style>
 
@@ -148,9 +186,34 @@
 
 </section>
 <p class="small muted">No confirmation step: you’re on the list as soon as you subscribe. Unsubscribe anytime from any email.</p>
+<section class="card related-scoreboards" style="margin-top:1rem">
+  <h2>Related Scoreboards &amp; Guides</h2>
+  <ul class="clean">
+    <li><a href="/no-penalty-cds.html">No-penalty CDs</a></li>
+    <li><a href="/paper-cash.html">Paper Cash</a></li>
+    <li><a href="/robinhood-gold-interest.html">Robinhood Gold interest</a></li>
+    <li><a href="/schwab-cash-sweep-rate.html">Schwab cash sweep rate</a></li>
+    <li><a href="/spaxx-vs-swvxx.html">SPAXX vs SWVXX</a></li>
+  </ul>
+</section>
+<section class="card" id="read-this">
+<h2>How to read this page</h2>
+<p>cashscoreboard.com Weekly is a short email about idle-cash rates already published on this site. It is not a brokerage account, not a trade alert, and not the paid Pro rate-alert product. That product page stays noindex and says the alerts are not for sale. Subscribing does not open a bank or a TreasuryDirect account, and it does not change any rate. The form asks for one email field. The note under the form says the address is used for these updates and is not sold.</p>
+<p>The form posts to the MailerLite subscribe endpoint already embedded on the page. Double opt-in for this form was turned off on 2026-12-01, which the comment in the homepage form records: a successful signup is active without a confirmation email. You can still unsubscribe from any message. If the request fails, the form shows the error instead of pretending the address was added. There is no second list and no bundled offer.</p>
+<p>What the letter can honestly contain is a change in a row that is already in the rates file: a new as-of date, a yield that the issuer’s page changed, or a product that was removed because the official page no longer printed a number. It should not contain a rate that is not on the scoreboard. Promotional “up to” offers that never print a single figure are omitted on purpose, and the methodology page says why. If you want the number itself, the scoreboard is the record. The email is a pointer, not a second data source.</p>
+<p>The global scoreboard is a different file. It holds policy rates, short bill yields, and CPI prints from central banks and statistics offices, and it leaves a cell at n/a when the official feed did not parse. The weekly note may mention that a cell is n/a. It will not fill the cell. The same rule applies to a brokerage whose sweep rate is missing, including names that readers search for and that this site refuses to estimate.</p>
+<h2>Questions</h2>
+<h3>Does the newsletter include Pro alerts?</h3>
+<p>No. Pro rate alerts are not for sale. The free weekly note is the only email this form starts.</p>
+<h3>Will the email quote a rate that is not on the site?</h3>
+<p>It should not. Figures in the letter come from the same verified rows as the scoreboard, each with a source and an as-of date.</p>
+<h3>Is a signup investment advice?</h3>
+<p>No. A note that a published yield changed is not a recommendation to move cash. Confirm the issuer’s page before you act.</p>
+</section>
 </main>
 <footer class="wrap">
   <p><strong>Not investment, tax, or legal advice.</strong> Rates change. Confirm on the linked source before acting. cashscoreboard.com v1 — verified rates only; gaps listed on the scoreboard.</p>
+  <p class="footer-links" data-footer="all-pages"><a href="/all-pages.html">All pages</a></p>
 </footer>
 <script src="js/site.js"></script>
 </body>

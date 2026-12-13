@@ -53,7 +53,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(6,6,11,.88);backdrop-fil
 .links a:hover{color:var(--y);text-decoration:none;text-shadow:0 0 8px rgba(252,238,10,.5)}
 .links a.active{color:var(--y);border-bottom-color:var(--m)}
 @media (max-width:640px){
-  header{position:static}
+  header{position:sticky;top:0}
   .nav{gap:.4rem}
   .links{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:.35rem;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
   .links a{white-space:nowrap;flex:0 0 auto}
@@ -280,3 +280,22 @@ div[role="region"][tabindex]{scrollbar-color:var(--m) transparent}
 .splash-actions{filter:drop-shadow(0 0 12px rgba(252,238,10,.3))}
 #scoreboard{scroll-margin-top:6rem}
 @media (max-width:640px){div[style*="overflow"]>table{min-width:600px}th,td{padding:.5rem .45rem}}
+
+.crumbs{display:flex;flex-wrap:wrap;gap:.35rem .45rem;margin:1rem 0 .2rem;color:var(--muted);font-size:.92rem}
+.crumbs a{color:var(--c)}
+.crumbs [aria-current="page"]{color:var(--text)}
+.live-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr);gap:1rem;align-items:stretch;margin-top:1rem}
+.live-board ol{list-style:none;margin:.4rem 0 0;padding:0}
+.live-board li{display:grid;grid-template-columns:1.6rem minmax(0,1fr) auto;gap:.35rem .6rem;align-items:baseline;padding:.45rem 0;border-bottom:1px solid rgba(0,240,255,.25)}
+.live-board .rank{font-family:var(--mono);color:var(--y)}
+.live-board .asof{grid-column:2 / -1;color:var(--muted);font-size:.85rem}
+.calc-out{font-family:var(--mono);color:var(--c);font-size:1.05rem;overflow-wrap:anywhere}
+#instant-calc label,#global-calc label{display:block;margin:.4rem 0 .25rem}
+#instant-amount,#global-amount,#global-currency{width:100%;max-width:16rem;padding:.55rem .7rem;border:1px solid var(--c);background:#f4f7fb;color:#111;font:inherit}
+.footer-links{margin-top:.6rem}
+@media (max-width:800px){
+  .live-grid{grid-template-columns:1fr}
+  .hero{padding:.7rem 0 .4rem}
+  .live-hero h1{font-size:1.45rem;margin-bottom:.35rem}
+  .live-board li{padding:.28rem 0}
+}

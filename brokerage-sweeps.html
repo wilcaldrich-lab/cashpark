@@ -15,20 +15,23 @@
 <meta property="og:description" content="Brokerage sweep rates verified on issuer disclosure pages, including everyday uninvested cash, with as-of dates and source links."/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://cashscoreboard.com/brokerage-sweeps.html"/>
-<meta property="og:image" content="https://cashscoreboard.com/og-image.png"/>
+<meta property="og:image" content="https://cashscoreboard.com/og/brokerage-sweeps.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="cashscoreboard.com: idle cash rates on a neon scoreboard"/>
+<meta property="og:image:alt" content="cashscoreboard.com preview: Brokerage sweeps"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Brokerage cash sweep rates · cashscoreboard.com"/>
 <meta name="twitter:description" content="Brokerage sweep rates verified on issuer disclosure pages, including everyday uninvested cash, with as-of dates and source links."/>
-<meta name="twitter:image" content="https://cashscoreboard.com/og-image.png"/>
+<meta name="twitter:image" content="https://cashscoreboard.com/og/brokerage-sweeps.png"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="preload" href="https://fonts.gstatic.com/s/orbitron/v35/yMJRMIlzdpvBhQQL_Qq7dy0.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="https://fonts.gstatic.com/s/rajdhani/v17/LDI2apCSOBg7S-QT7pa8FvOreec.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="stylesheet" href="css/site.css"/>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"/>
 <link rel="icon" href="favicon.ico" sizes="any"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<link rel="manifest" href="/manifest.webmanifest"/>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -89,13 +92,46 @@
   "license": "https://cashscoreboard.com/methodology.html"
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why are some brokers missing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Their official sweep page did not give a figure we could verify, or it has not been added. The page says so instead of estimating."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a sweep FDIC insured?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When the cash is a deposit at an FDIC-insured program bank, deposit insurance follows FDIC rules, including the limit and how balances at the same bank add up. The disclosure names the banks."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I compare the sweep APY with a fund yield directly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only while you remember they are different products. The table keeps the metric on each row so the comparison stays labeled."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="btc-tip" role="note"><span class="btc-tip-label">Tip in Bitcoin:</span> <a class="btc-tip-addr" href="bitcoin:bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh"><code>bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh</code></a> <button type="button" class="btc-tip-copy" data-btc="bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh">Copy</button></div>
 <header><div class="wrap nav">
-  <a class="brand" href="index.html">cashscoreboard<span>.com</span></a>
+  <a class="brand" href="/">cashscoreboard<span>.com</span></a>
   <nav class="links">
-    <a href="index.html">Scoreboard</a>
+    <a href="/">Scoreboard</a>
+    <a href="/global/">Global</a>
     <a href="calculator.html">Calculator</a>
     <a href="brokerage-sweeps.html">Sweeps</a>
     <a href="money-market-funds.html">MMFs</a>
@@ -110,6 +146,8 @@
   </nav>
 </div></header>
 <main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Idle cash scoreboard</a><span aria-hidden="true">/</span><span aria-current="page">Brokerage sweeps</span></nav>
+
 
 <section class="hero"><div class="pill">category</div><h1>Brokerage sweeps</h1><p>Default uninvested cash rates verified on brokerage disclosure pages.</p></section>
 <section class="card"><h2>Verified brokerage sweep rates</h2><div style="overflow:auto"><table>
@@ -120,7 +158,7 @@
 <section class="card related" style="margin-top:1rem">
   <h2>Compare other idle-cash rates</h2>
   <ul class="clean">
-    <li><a href="index.html">Idle cash scoreboard</a></li>
+    <li><a href="/">Idle cash scoreboard</a></li>
     <li><a href="t-bills.html">Treasury bill rates</a></li>
     <li><a href="hysa.html">High-yield savings rates</a></li>
     <li><a href="money-market-funds.html">Money market fund yields</a></li>
@@ -128,9 +166,34 @@
     <li><a href="no-penalty-cds.html">No-penalty CD rates</a></li>
   </ul>
 </section>
+<section class="card related-scoreboards" style="margin-top:1rem">
+  <h2>Related Scoreboards &amp; Guides</h2>
+  <ul class="clean">
+    <li><a href="/budget-templates.html">Budget template pack</a></li>
+    <li><a href="/calculator.html">Idle cash calculator</a></li>
+    <li><a href="/can-you-still-pay-cash-in-2030.html">Can you still pay cash in 2030?</a></li>
+    <li><a href="/cash-and-shadow-economy.html">How big is the cash and shadow economy?</a></li>
+    <li><a href="/cash-at-home-and-safe-deposit-boxes.html">Cash at home vs. a safe deposit box</a></li>
+  </ul>
+</section>
+<section class="card" id="read-this">
+<h2>How to read this page</h2>
+<p>A brokerage sweep is the program that takes cash you have not invested and moves it into one or more banks, under a disclosure the broker writes. The rate is whatever that disclosure prints. It is often an APY, and it is often much lower than a money market fund the same firm offers, or a Treasury bill of a few weeks. This table includes only sweep programs whose official page printed a number we could store with an as-of date. If a firm is absent, the gap note is the result, not a guess.</p>
+<p>FDIC insurance can apply to a sweep deposit because the money is a deposit at a bank. Coverage is the FDIC’s limit, and balances you already hold at the same bank count toward that limit. The FDIC’s page on what financial products are insured is the reference for that boundary. A money market fund bought in the same account is not that deposit, even if the screen says “cash.” SIPC does not turn a fund into an insured deposit either. Read the disclosure for the list of program banks and for how the broker allocates balances above one bank’s limit.</p>
+<p>Schwab’s everyday sweep and Schwab’s Intelligent Portfolios sweep are both on the file because each has its own official rate page. They are not interchangeable. Fidelity’s default cash position is usually a government fund, so it is on the fund table, not forced into this sweep table. E*TRADE’s sweep is a common search and is not in the file, so the E*TRADE page says the rate is unpublished here. That is deliberate. A missing row is more useful than a copied forum number.</p>
+<p>When you compare a sweep APY with a 7-day fund yield or a T-bill coupon-equivalent yield, keep the badge. The calculator will multiply any two rates from the file by an amount, as simple interest. It cannot tell you how many days the sweep takes to move, whether the APY requires a minimum, or what you would owe in tax. The broker’s cash page is the procedure. This page is the published rate and the date it was published.</p>
+<h2>Questions</h2>
+<h3>Why are some brokers missing?</h3>
+<p>Their official sweep page did not give a figure we could verify, or it has not been added. The page says so instead of estimating.</p>
+<h3>Is a sweep FDIC insured?</h3>
+<p>When the cash is a deposit at an FDIC-insured program bank, deposit insurance follows FDIC rules, including the limit and how balances at the same bank add up. The disclosure names the banks.</p>
+<h3>Should I compare the sweep APY with a fund yield directly?</h3>
+<p>Only while you remember they are different products. The table keeps the metric on each row so the comparison stays labeled.</p>
+</section>
 </main>
 <footer class="wrap">
   <p><strong>Not investment, tax, or legal advice.</strong> Rates change. Confirm on the linked source before acting. cashscoreboard.com v1 — verified rates only; gaps listed on the scoreboard.</p>
+  <p class="footer-links" data-footer="all-pages"><a href="/all-pages.html">All pages</a></p>
 </footer>
 <script src="js/site.js"></script>
 <script>

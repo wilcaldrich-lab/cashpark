@@ -15,20 +15,23 @@
 <meta property="og:description" content="No-penalty CD APYs from Ally, Marcus, and Synchrony, with term length, withdrawal notes, as-of dates, and source links."/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://cashscoreboard.com/no-penalty-cds.html"/>
-<meta property="og:image" content="https://cashscoreboard.com/og-image.png"/>
+<meta property="og:image" content="https://cashscoreboard.com/og/no-penalty-cds.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="cashscoreboard.com: idle cash rates on a neon scoreboard"/>
+<meta property="og:image:alt" content="cashscoreboard.com preview: No-penalty CDs"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="No-penalty CD rates · cashscoreboard.com"/>
 <meta name="twitter:description" content="No-penalty CD APYs from Ally, Marcus, and Synchrony, with term length, withdrawal notes, as-of dates, and source links."/>
-<meta name="twitter:image" content="https://cashscoreboard.com/og-image.png"/>
+<meta name="twitter:image" content="https://cashscoreboard.com/og/no-penalty-cds.png"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="preload" href="https://fonts.gstatic.com/s/orbitron/v35/yMJRMIlzdpvBhQQL_Qq7dy0.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="https://fonts.gstatic.com/s/rajdhani/v17/LDI2apCSOBg7S-QT7pa8FvOreec.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="stylesheet" href="css/site.css"/>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"/>
 <link rel="icon" href="favicon.ico" sizes="any"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<link rel="manifest" href="/manifest.webmanifest"/>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -89,13 +92,46 @@
   "license": "https://cashscoreboard.com/methodology.html"
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are the rows sorted by term or by APY?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The page follows the rates file and the sort the script applies, which ranks by the published APY. The term is still on the row. Read both."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do all no-penalty CDs let me withdraw part of the balance?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not necessarily. Some require a full close. The bank\u2019s page is the rule. The note repeats it only when the source stated it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why isn\u2019t every bank\u2019s CD here?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only no-penalty certificates with a printed APY and date are included. A traditional CD, or a page with no number, is out."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="btc-tip" role="note"><span class="btc-tip-label">Tip in Bitcoin:</span> <a class="btc-tip-addr" href="bitcoin:bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh"><code>bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh</code></a> <button type="button" class="btc-tip-copy" data-btc="bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh">Copy</button></div>
 <header><div class="wrap nav">
-  <a class="brand" href="index.html">cashscoreboard<span>.com</span></a>
+  <a class="brand" href="/">cashscoreboard<span>.com</span></a>
   <nav class="links">
-    <a href="index.html">Scoreboard</a>
+    <a href="/">Scoreboard</a>
+    <a href="/global/">Global</a>
     <a href="calculator.html">Calculator</a>
     <a href="brokerage-sweeps.html">Sweeps</a>
     <a href="money-market-funds.html">MMFs</a>
@@ -110,6 +146,8 @@
   </nav>
 </div></header>
 <main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Idle cash scoreboard</a><span aria-hidden="true">/</span><span aria-current="page">No-penalty CDs</span></nav>
+
 
 <section class="hero"><div class="pill">category</div><h1>No-penalty CDs</h1>
 <p>Only certificates whose issuer page or rate feed stated no early-withdrawal penalty, using the as-of dates in the verified rates file. Terms and withdrawal rules are in the notes. “Visit …” buttons, where shown, are direct links to the bank’s own page and are not affiliate links. <a href="disclosures.html#affiliates">Disclosures</a>.</p></section>
@@ -129,9 +167,34 @@
     <li><a href="calculator.html">Idle-cash calculator</a></li>
   </ul>
 </section>
+<section class="card related-scoreboards" style="margin-top:1rem">
+  <h2>Related Scoreboards &amp; Guides</h2>
+  <ul class="clean">
+    <li><a href="/paper-cash.html">Paper Cash</a></li>
+    <li><a href="/robinhood-gold-interest.html">Robinhood Gold interest</a></li>
+    <li><a href="/schwab-cash-sweep-rate.html">Schwab cash sweep rate</a></li>
+    <li><a href="/spaxx-vs-swvxx.html">SPAXX vs SWVXX</a></li>
+    <li><a href="/spot-a-counterfeit.html">How to spot a counterfeit</a></li>
+  </ul>
+</section>
+<section class="card" id="read-this">
+<h2>How to read this page</h2>
+<p>This is the full no-penalty CD table, not a single winner. Every row is a certificate whose issuer printed an APY, a term, and a date. The metric is an APY. Terms differ, so the highest APY is not the same decision as the shortest term. A seven-month certificate and an eleven-month certificate can both be called no-penalty and still pay different APYs on the same day. The as-of dates can differ too. Do not treat the table as one market quote from this morning.</p>
+<p>The early-withdrawal feature is the reason these rows are separated from ordinary CDs, which are not on this site unless they are no-penalty. Ordinary CDs charge a penalty the bank’s schedule describes. A no-penalty CD waives that particular charge and may still require you to close the whole account, wait a few days after opening, or keep a minimum. Those conditions stay in the note when the source printed them. If the source is silent, the row does not invent a friendlier rule.</p>
+<p>FDIC insurance is deposit insurance, up to the limit, at an insured bank. It is not a promise that the APY continues after the term, and it is not insurance of a money market fund you might compare it with. The fund table is linked so you can see 7-day yields beside these APYs without pretending they are APYs. Treasury bills are linked for the same reason: a coupon-equivalent yield is the Treasury’s measurement, and the bill is not a deposit.</p>
+<p>The “best no-penalty CD” page is the short version of the same rows, pointed at the top of the sort. Use this table when you want every verified term. Use the calculator when you want simple annual interest on one of these APYs and on the rate you earn now. The calculator does not apply a penalty, because these rows are the no-penalty set, and it does not estimate a bank that is absent. Absent banks stay absent until their own page prints a number.</p>
+<h2>Questions</h2>
+<h3>Are the rows sorted by term or by APY?</h3>
+<p>The page follows the rates file and the sort the script applies, which ranks by the published APY. The term is still on the row. Read both.</p>
+<h3>Do all no-penalty CDs let me withdraw part of the balance?</h3>
+<p>Not necessarily. Some require a full close. The bank’s page is the rule. The note repeats it only when the source stated it.</p>
+<h3>Why isn’t every bank’s CD here?</h3>
+<p>Only no-penalty certificates with a printed APY and date are included. A traditional CD, or a page with no number, is out.</p>
+</section>
 </main>
 <footer class="wrap">
   <p><strong>Not investment, tax, or legal advice.</strong> Rates change. Confirm on the linked source before acting. cashscoreboard.com v1 — verified rates only; gaps listed on the scoreboard.</p>
+  <p class="footer-links" data-footer="all-pages"><a href="/all-pages.html">All pages</a></p>
 </footer>
 <script src="js/site.js"></script>
 <script>

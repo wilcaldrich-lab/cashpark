@@ -15,20 +15,23 @@
 <meta property="og:description" content="Verified SPAXX 7-day yield from Fidelity’s fund page. cashscoreboard.com does not publish a separate unverified Fidelity default-sweep rate."/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://cashscoreboard.com/fidelity-core-position.html"/>
-<meta property="og:image" content="https://cashscoreboard.com/og-image.png"/>
+<meta property="og:image" content="https://cashscoreboard.com/og/fidelity-core-position.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="cashscoreboard.com: idle cash rates on a neon scoreboard"/>
+<meta property="og:image:alt" content="cashscoreboard.com preview: Fidelity core position"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Fidelity core position · SPAXX · cashscoreboard.com"/>
 <meta name="twitter:description" content="Verified SPAXX 7-day yield from Fidelity’s fund page. cashscoreboard.com does not publish a separate unverified Fidelity default-sweep rate."/>
-<meta name="twitter:image" content="https://cashscoreboard.com/og-image.png"/>
+<meta name="twitter:image" content="https://cashscoreboard.com/og/fidelity-core-position.png"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="preload" href="https://fonts.gstatic.com/s/orbitron/v35/yMJRMIlzdpvBhQQL_Qq7dy0.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="https://fonts.gstatic.com/s/rajdhani/v17/LDI2apCSOBg7S-QT7pa8FvOreec.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="stylesheet" href="css/site.css"/>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"/>
 <link rel="icon" href="favicon.ico" sizes="any"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<link rel="manifest" href="/manifest.webmanifest"/>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -89,13 +92,46 @@
   "license": "https://cashscoreboard.com/methodology.html"
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is the core position a bank account?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. In the common case it is a money market fund, and the fund is not an FDIC deposit. Check the position name on your own statement."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is the yield?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On the table, from the rates file, linked to Fidelity. This text does not repeat the percent."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if my core position is not SPAXX?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Then this yield is not your rate. Use the position your account actually holds, and only a figure that sponsor publishes."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="btc-tip" role="note"><span class="btc-tip-label">Tip in Bitcoin:</span> <a class="btc-tip-addr" href="bitcoin:bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh"><code>bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh</code></a> <button type="button" class="btc-tip-copy" data-btc="bc1qffs3txq2str34pdjg82xggq3u6sv0mlukax9yh">Copy</button></div>
 <header><div class="wrap nav">
-  <a class="brand" href="index.html">cashscoreboard<span>.com</span></a>
+  <a class="brand" href="/">cashscoreboard<span>.com</span></a>
   <nav class="links">
-    <a href="index.html">Scoreboard</a>
+    <a href="/">Scoreboard</a>
+    <a href="/global/">Global</a>
     <a href="calculator.html">Calculator</a>
     <a href="brokerage-sweeps.html">Sweeps</a>
     <a href="money-market-funds.html">MMFs</a>
@@ -110,6 +146,8 @@
   </nav>
 </div></header>
 <main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Idle cash scoreboard</a><span aria-hidden="true">/</span><span aria-current="page">Fidelity core position</span></nav>
+
 <section class="hero"><div class="pill">guide</div><h1>Fidelity core position</h1>
 <p id="lead">The verified Fidelity fund on file is SPAXX — Fidelity Government Money Market Fund. People searching for a Fidelity core position usually mean this fund. A separate default cash-sweep rate, if the core position is not SPAXX, is not in the file.</p></section>
 <section class="card"><h2>SPAXX</h2>
@@ -126,9 +164,34 @@
     <li><a href="money-market-funds.html">Money market fund yields</a></li>
   </ul>
 </section>
+<section class="card related-scoreboards" style="margin-top:1rem">
+  <h2>Related Scoreboards &amp; Guides</h2>
+  <ul class="clean">
+    <li><a href="/fidelity-spaxx-yield.html">Fidelity SPAXX 7-day yield</a></li>
+    <li><a href="/global/au/">Australia cash yields</a></li>
+    <li><a href="/global/ca/">Canada cash yields</a></li>
+    <li><a href="/global/eu/">Eurozone cash yields</a></li>
+    <li><a href="/global/">Global cash yield scoreboard</a></li>
+  </ul>
+</section>
+<section class="card" id="read-this">
+<h2>How to read this page</h2>
+<p>A core position is Fidelity’s label for the default place uninvested cash sits inside the account. For many brokerage accounts that position is the Fidelity Government Money Market Fund, SPAXX. It is not a second, quieter rate hiding behind the fund. The yield you can verify is the fund’s 7-day yield, linked from the SPAXX page and stored in the rates file with Fidelity’s as-of date. This page exists so a search for “core position” lands on that distinction instead of on a guessed APY.</p>
+<p>Uninvested cash is cash that is not in a stock, a fund you chose, or a bill. Until you give a different instruction, the core position is where it waits. That is an account setting, described in Fidelity’s account documents, not a savings account at a bank. The government fund’s portfolio and the fact that it is not FDIC-insured are the same facts as on the SPAXX yield page. If your account uses a different core position, the yield on this page is not automatically yours. Read the position name on your statement.</p>
+<p>A bank sweep at another broker, a high-yield savings APY, and a Treasury bill’s coupon-equivalent yield are the comparisons people want next. They are different contracts. The scoreboard lists them in separate categories with the metric on the badge. Use the sweep page when the cash is in a program bank. Use the T-bill page when you want the Treasury’s own daily bill rates. Use the calculator only after you know which row matches the account you have. Applying SPAXX’s yield to a bank sweep balance would invent a result.</p>
+<p>Nothing here is a trade instruction. Changing a core position, buying a different money market fund, or moving cash to a bank is an account action with its own timing. Settlement and transfer times are on Fidelity’s schedule, not on this site. The number, if you need it, is the one in the table. This explanation stays in words so a later refresh of the yield does not leave a stale percent in a paragraph.</p>
+<h2>Questions</h2>
+<h3>Is the core position a bank account?</h3>
+<p>No. In the common case it is a money market fund, and the fund is not an FDIC deposit. Check the position name on your own statement.</p>
+<h3>Where is the yield?</h3>
+<p>On the table, from the rates file, linked to Fidelity. This text does not repeat the percent.</p>
+<h3>What if my core position is not SPAXX?</h3>
+<p>Then this yield is not your rate. Use the position your account actually holds, and only a figure that sponsor publishes.</p>
+</section>
 </main>
 <footer class="wrap">
   <p><strong>Not investment, tax, or legal advice.</strong> Rates change. Confirm on the linked source before acting. cashscoreboard.com publishes only rows in the verified rates file. No affiliate links.</p>
+  <p class="footer-links" data-footer="all-pages"><a href="/all-pages.html">All pages</a></p>
 </footer>
 <script src="js/site.js"></script>
 
