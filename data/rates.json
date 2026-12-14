@@ -1,6 +1,6 @@
 {
-  "generated_at_et": "2026-12-08 03:03 EST",
-  "note": "Rates file updated 2026-12-08 after a re-check of savings, money market fund, sweep, and no-penalty CD rates on official issuer or government pages. Promotional 'up to' offers and pages that did not print a number were omitted. No affiliate links. T-bill rows are refreshed automatically from Treasury feeds; see each row's as-of or auction date. Where an official page still carried an older as-of date, that date was kept: SoFi rate sheet October 20, FDIC national average November 16 (the December update had not been posted), Popular Direct effective November 23, Ally rates November 30, Schwab Intelligent Portfolios sweep effective December 1, Vanguard VMFXX December 4, Fidelity SPAXX December 6. Synchrony's public High Yield Savings page still printed no APY or date in its HTML, but Synchrony's official retail products API still listed 3.75% APY on every High Yield Savings balance tier (productId 100) and 0.25% APY on the 11-month no-penalty CD (productId 611), so those rates and their 2026-11-25 as-of date were kept. Bread Savings prints a script-filled 'accurate as of' date, so its as-of is the date that page was read (2026-12-03).",
+  "generated_at_et": "2026-12-14",
+  "note": "Rates file updated 2026-12-14 for eight savings and money-market rows. Promotional 'up to' offers and pages that did not print a number were omitted. No affiliate links. T-bill rows are refreshed automatically from Treasury feeds; see each row's as-of or auction date. Where an official page still carried an older as-of date, that date was kept: SoFi rate sheet October 20, FDIC national average November 16, Ally rates November 30, Schwab Intelligent Portfolios sweep effective December 1. Synchrony's public High Yield Savings page still printed no APY or date in its HTML, but Synchrony's official retail products API still listed 3.75% APY on every High Yield Savings balance tier (productId 100) and 0.25% APY on the 11-month no-penalty CD (productId 611), so those rates and their 2026-11-25 as-of date were kept. Bread Savings prints a script-filled 'accurate as of' date, so its as-of is the date that page was read (2026-12-03).",
   "brokerage_sweeps": [
     {
       "name": "Charles Schwab \u2014 Bank Sweep / Schwab One Interest (everyday uninvested cash)",
@@ -27,9 +27,9 @@
     {
       "ticker": "SPAXX",
       "name": "Fidelity Government Money Market Fund",
-      "rate_pct": 3.64,
+      "rate_pct": 3.69,
       "metric": "7-day yield",
-      "as_of": "2026-12-06",
+      "as_of": "2026-12-13",
       "source_name": "Fidelity fund research \u2014 SPAXX",
       "source_url": "https://fundresearch.fidelity.com/mutual-funds/performance-and-risk/31617H102",
       "fdic": false
@@ -37,9 +37,9 @@
     {
       "ticker": "SWVXX",
       "name": "Schwab Prime Advantage Money Fund \u2014 Investor Shares",
-      "rate_pct": 3.83,
+      "rate_pct": 3.89,
       "metric": "7-day yield (with waivers)",
-      "as_of": "2026-12-07",
+      "as_of": "2026-12-11",
       "source_name": "Schwab Asset Management \u2014 SWVXX",
       "source_url": "https://www.schwabassetmanagement.com/products/swvxx",
       "fdic": false
@@ -47,9 +47,9 @@
     {
       "ticker": "SNAXX",
       "name": "Schwab Prime Advantage Money Fund \u2014 Ultra Shares",
-      "rate_pct": 3.98,
+      "rate_pct": 4.04,
       "metric": "7-day yield (with waivers)",
-      "as_of": "2026-12-07",
+      "as_of": "2026-12-11",
       "notes": "$1,000,000 minimum",
       "source_name": "Schwab Money Fund Yields",
       "source_url": "https://www.schwabassetmanagement.com/products/money-fund-yields",
@@ -58,9 +58,9 @@
     {
       "ticker": "SNVXX",
       "name": "Schwab Government Money Fund \u2014 Investor Shares",
-      "rate_pct": 3.68,
+      "rate_pct": 3.75,
       "metric": "7-day yield (with waivers)",
-      "as_of": "2026-12-07",
+      "as_of": "2026-12-11",
       "source_name": "Schwab Money Fund Yields",
       "source_url": "https://www.schwabassetmanagement.com/products/money-fund-yields",
       "fdic": false
@@ -68,9 +68,9 @@
     {
       "ticker": "SWGXX",
       "name": "Schwab Government Money Fund \u2014 Sweep Shares",
-      "rate_pct": 3.58,
+      "rate_pct": 3.65,
       "metric": "7-day yield (with waivers)",
-      "as_of": "2026-12-07",
+      "as_of": "2026-12-11",
       "notes": "Limited eligibility as a designated cash feature.",
       "source_name": "Schwab Money Fund Yields",
       "source_url": "https://www.schwabassetmanagement.com/products/money-fund-yields",
@@ -79,10 +79,10 @@
     {
       "ticker": "VMFXX",
       "name": "Vanguard Federal Money Market Fund",
-      "rate_pct": 3.95,
+      "rate_pct": 4.0,
       "metric": "7-day SEC yield",
-      "as_of": "2026-12-04",
-      "notes": "Profile field secYield (3.95%, as of 12/04/2026). The same page shows a 4.02% compound yield; that is not the SEC yield.",
+      "as_of": "2026-12-11",
+      "notes": "7-day SEC yield as of 2026-12-11. A compound yield on the same profile is not this SEC yield.",
       "source_name": "Vanguard fund profile \u2014 VMFXX",
       "source_url": "https://investor.vanguard.com/investment-products/mutual-funds/profile/vmfxx",
       "fdic": false
@@ -121,9 +121,9 @@
     },
     {
       "name": "Marcus by Goldman Sachs Online Savings",
-      "rate_pct": 3.5,
+      "rate_pct": 3.75,
       "metric": "APY",
-      "as_of": "2026-12-08",
+      "as_of": "2026-12-14",
       "notes": "Standard APY. A separate 3-month referral boost of 1.00% is not included. No minimum deposit.",
       "source_name": "Marcus high-yield online savings",
       "source_url": "https://www.marcus.com/us/en/savings/high-yield-savings",
@@ -151,10 +151,10 @@
     },
     {
       "name": "Popular Direct Plus Savings",
-      "rate_pct": 4.25,
+      "rate_pct": 4.45,
       "metric": "APY",
-      "as_of": "2026-11-23",
-      "notes": "Popular Bank product that replaced Select Savings. $5,000 minimum opening deposit in new money. Issuer page lists 4.25% APY and 4.162% interest rate, effective as of Monday, November 23, 2026. Rate may change at any time. Re-checked on the official savings page on 2026-12-04.",
+      "as_of": "2026-12-14",
+      "notes": "Popular Bank product that replaced Select Savings. $5,000 minimum opening deposit in new money. Issuer page lists 4.45% APY, effective 2026-12-14. Rate may change at any time.",
       "source_name": "Popular Direct Plus Savings",
       "source_url": "https://www.populardirect.com/products/savings/",
       "fdic": true
