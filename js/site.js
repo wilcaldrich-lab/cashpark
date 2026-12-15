@@ -221,7 +221,7 @@ function mailerLiteSubscribeUrl(action, email){
 }
 function mailerLiteResult(res){
   if(res && res.success){
-    return {ok:true, text:'Thanks — you’re subscribed to cashscoreboard.com Weekly.'};
+    return {ok:true, text:'Check your email and click the link to confirm. Check spam if you do not see it.'};
   }
   const err=(res && res.errors && res.errors.fields && res.errors.fields.email && res.errors.fields.email[0])
     || (res && res.message)

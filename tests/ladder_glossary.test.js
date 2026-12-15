@@ -29,7 +29,8 @@ test('ladder uses the verified bill yields and the statute formula', () => {
   const daily = rates.tbills_daily;
   for (const term of ['4-Week', '13-Week', '26-Week', '52-Week']) {
     const row = daily.find(r => r.term === term);
-    assert.equal(row.as_of, '2026-12-11');
+    assert.match(row.as_of, /^\d{4}-\d{2}-\d{2}$/);
+    assert.equal(html.includes(row.as_of), true, term + ' date');
     assert.equal(html.includes(row.coupon_equivalent_yield_pct.toFixed(2)), true, term);
   }
   assert.match(html, /31 U\.S\.C\. § 3124/);

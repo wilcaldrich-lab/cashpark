@@ -9,7 +9,7 @@ class CashPulseTest(unittest.TestCase):
     def test_snapshot_has_sourced_metrics_and_feed(self):
         with open(os.path.join(ROOT, "data", "cash-pulse.json"), encoding="utf-8") as handle:
             data = json.load(handle)
-        self.assertEqual(data["updated_at"], "2026-12-13")
+        self.assertEqual(data["updated_at"], "2026-12-15")
         self.assertGreaterEqual(len(data["metrics"]), 5)
         self.assertGreaterEqual(len(data["items"]), 6)
         self.assertLessEqual(len(data["items"]), 8)

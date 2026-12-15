@@ -201,10 +201,11 @@ test('noindex pages, icons, and manifest stay in place', () => {
 
 test('global table is pre-rendered with real figures and explicit gaps', () => {
   const html = read('global/index.html');
-  assert.match(html, /4\.14%/);
-  assert.match(html, /4\.36%/);
-  assert.match(html, />n\/a</);
   const data = JSON.parse(fs.readFileSync(path.join(root, 'data/global-rates.json'), 'utf8'));
+  const bill = data.regions.US.bill.value.toFixed(2) + '%';
+  assert.match(html, /4\.14%/);
+  assert.match(html, new RegExp(bill.replace('.', '\\.')));
+  assert.match(html, />n\/a</);
   assert.equal(data.regions.JP.policy.value, null);
   assert.equal(data.regions.UK.bill.value, null);
   assert.ok(data.regions.US.bill.value > 0);

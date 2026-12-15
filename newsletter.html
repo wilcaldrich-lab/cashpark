@@ -152,7 +152,7 @@
   cashscoreboard.com Weekly — MailerLite form (form id 202991480307975789, group id 202991475695290045).
   The MailerLite form name was left unchanged.
   The subscribe URL returns JSON and allows cross-origin GET. site.js submits with fetch.
-  Double opt-in is OFF on this form (turned off 2026-12-01): signups are active in the group immediately, with no confirmation email. No campaigns; free plan.
+  Double opt-in is on: MailerLite sends a confirmation email, and the address is not on the list until that link is clicked. No campaigns; free plan.
 -->
 <div class="cashpark-ml-embed" id="cashpark-weekly-signup">
   <style>
@@ -193,7 +193,7 @@
 </div>
 
 </section>
-<p class="small muted">No confirmation step: you’re on the list as soon as you subscribe. Unsubscribe anytime from any email.</p>
+<p class="small muted">You'll get a quick confirmation email. Click the link in it to finish signing up (check spam if you don't see it). Unsubscribe anytime from any email.</p>
 <section class="card related-scoreboards" style="margin-top:1rem">
   <h2>Related Scoreboards &amp; Guides</h2>
   <ul class="clean">
@@ -207,7 +207,7 @@
 <section class="card" id="read-this">
 <h2>How to read this page</h2>
 <p>cashscoreboard.com Weekly is a short email about idle-cash rates already published on this site. It is not a brokerage account, not a trade alert, and not the paid Pro rate-alert product. That product page stays noindex and says the alerts are not for sale. Subscribing does not open a bank or a TreasuryDirect account, and it does not change any rate. The form asks for one email field. The note under the form says the address is used for these updates and is not sold.</p>
-<p>The form posts to the MailerLite subscribe endpoint already embedded on the page. Double opt-in for this form was turned off on 2026-12-01, which the comment in the homepage form records: a successful signup is active without a confirmation email. You can still unsubscribe from any message. If the request fails, the form shows the error instead of pretending the address was added. There is no second list and no bundled offer.</p>
+<p>The form posts to the MailerLite subscribe endpoint already embedded on the page. Double opt-in is on, so a successful request sends a confirmation email. Click the link in that email to finish signing up. Check spam if you do not see it. You can unsubscribe from any message after you confirm. If the request fails, the form shows the error instead of pretending the address was added. There is no second list and no bundled offer.</p>
 <p>What the letter can honestly contain is a change in a row that is already in the rates file: a new as-of date, a yield that the issuer’s page changed, or a product that was removed because the official page no longer printed a number. It should not contain a rate that is not on the scoreboard. Promotional “up to” offers that never print a single figure are omitted on purpose, and the methodology page says why. If you want the number itself, the scoreboard is the record. The email is a pointer, not a second data source.</p>
 <p>The global scoreboard is a different file. It holds policy rates, short bill yields, and CPI prints from central banks and statistics offices, and it leaves a cell at n/a when the official feed did not parse. The weekly note may mention that a cell is n/a. It will not fill the cell. The same rule applies to a brokerage whose sweep rate is missing, including names that readers search for and that this site refuses to estimate.</p>
 <h2>Questions</h2>

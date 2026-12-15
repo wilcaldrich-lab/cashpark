@@ -12,8 +12,8 @@
         "note": "Target range on this observation: 4.0 to 4.25."
       },
       "bill": {
-        "value": 4.36,
-        "as_of": "2026-12-11",
+        "value": 4.39,
+        "as_of": "2026-12-14",
         "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&field_tdr_date_value=2026",
         "source_name": "U.S. Treasury Daily Treasury Bill Rates",
         "note": "13-week Treasury bill coupon-equivalent yield from data/rates.json."
@@ -26,11 +26,11 @@
         "note": "Year-over-year change computed as (336.04 / 324.122 - 1) from November 2026 versus November 2025."
       },
       "real": {
-        "value": 0.66,
-        "as_of": "2026-12-11",
+        "value": 0.69,
+        "as_of": "2026-12-14",
         "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&field_tdr_date_value=2026",
         "source_name": "Calculated: nominal short rate minus CPI",
-        "note": "Nominal as of 2026-12-11 minus inflation as of 2026-11. The two dates may differ."
+        "note": "Nominal as of 2026-12-14 minus inflation as of 2026-11. The two dates may differ."
       }
     },
     "UK": {

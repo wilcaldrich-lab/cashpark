@@ -4,14 +4,18 @@ on:
     # Treasury bill auction results are typically posted shortly after the
     # 11:30 AM ET close. Daily Treasury bill rates are usually on the Treasury
     # site by 6:00 PM ET (FRBNY input quotes are taken near 3:30 PM).
-    # GitHub Actions cron on this repo has been running about 6–9 hours after
-    # the scheduled UTC time, so the old single 9:30 AM ET job often landed
-    # mid-afternoon and sometimes before the daily dump. Three weekday slots
-    # cover auction results, the daily dump, and a late backup if Treasury or
-    # GitHub is late. Times are UTC and stay after those ET cutovers in both
-    # EST and EDT.
+    # GitHub Actions cron on this repo has been running hours after the
+    # scheduled UTC time. On 2026-12-14 the three weekday slots produced no
+    # run at all; the next schedule event fired 2026-12-15 13:29 UTC and
+    # committed that day's Treasury print. GitHub delays schedules under load
+    # and can drop a queued run, especially near the top of the hour. Extra
+    # weekday slots at off-peak minutes give a dropped window another chance
+    # the same day. Times are UTC and stay after the ET cutovers in both EST
+    # and EDT. The job no-ops when the file is already current.
     - cron: "45 17 * * 1-5"   # 12:45 PM EST / 1:45 PM EDT — auction results
+    - cron: "27 18 * * 1-5"   # 1:27 PM EST / 2:27 PM EDT — second auction look
     - cron: "45 23 * * 1-5"   # 6:45 PM EST / 7:45 PM EDT — daily bill rates
+    - cron: "17 11 * * 1-5"   # 6:17 AM EST / 7:17 AM EDT — morning catch-up
     - cron: "15 3 * * 2-6"    # 10:15 PM EST / 11:15 PM EDT Mon–Fri evenings
   workflow_dispatch:
 

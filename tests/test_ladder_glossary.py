@@ -14,12 +14,12 @@ class LadderGlossaryTest(unittest.TestCase):
     def test_yields_match_rates_file(self):
         rates = json.loads(read("data/rates.json"))
         page = read("ladder.html")
-        wanted = {"4-Week": "4.18", "13-Week": "4.36", "26-Week": "4.56", "52-Week": "4.68"}
+        wanted = {"4-Week", "13-Week", "26-Week", "52-Week"}
         for row in rates["tbills_daily"]:
             if row["term"] in wanted:
-                self.assertEqual(row["as_of"], "2026-12-11")
-                self.assertEqual(f"{row['coupon_equivalent_yield_pct']:.2f}", wanted[row["term"]])
-                self.assertIn(wanted[row["term"]], page)
+                shown = f"{row['coupon_equivalent_yield_pct']:.2f}"
+                self.assertIn(row["as_of"], page)
+                self.assertIn(shown, page)
         self.assertIn("31 U.S.C. § 3124", page)
 
     def test_pages_and_sitemap(self):
