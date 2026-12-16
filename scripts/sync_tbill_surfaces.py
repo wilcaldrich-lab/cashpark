@@ -64,6 +64,13 @@ def sync_ladder(text: str, rows: dict) -> str:
         f"in the site rates file, as of {as_of}",
         "ladder intro",
     )
+    text = replace(
+        text,
+        r'(id="tax-bill"[^>]*value=")[\d.]+',
+        rf"\g<1>{w52}",
+        "ladder tax default",
+        count=1,
+    )
     text = replace(text, r"52-week \d+\.\d+%", f"52-week {w52}%", "ladder 52-week button", count=1)
     text = replace(text, r"13-week \d+\.\d+%", f"13-week {w13}%", "ladder 13-week button", count=1)
     text = replace(text, r"4-week \d+\.\d+%", f"4-week {w4}%", "ladder 4-week button", count=1)
