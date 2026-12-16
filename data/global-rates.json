@@ -13,7 +13,7 @@
       },
       "bill": {
         "value": 4.39,
-        "as_of": "2026-12-15",
+        "as_of": "2026-12-16",
         "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&field_tdr_date_value=2026",
         "source_name": "U.S. Treasury Daily Treasury Bill Rates",
         "note": "13-week Treasury bill coupon-equivalent yield from data/rates.json."
@@ -27,10 +27,10 @@
       },
       "real": {
         "value": 0.69,
-        "as_of": "2026-12-15",
+        "as_of": "2026-12-16",
         "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&field_tdr_date_value=2026",
         "source_name": "Calculated: nominal short rate minus CPI",
-        "note": "Nominal as of 2026-12-15 minus inflation as of 2026-11. The two dates may differ."
+        "note": "Nominal as of 2026-12-16 minus inflation as of 2026-11. The two dates may differ."
       }
     },
     "UK": {
