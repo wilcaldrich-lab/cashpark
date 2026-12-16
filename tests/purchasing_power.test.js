@@ -28,19 +28,21 @@ test('CPI-U file is the official CUUR0000SA0 series with annual averages and a l
 });
 
 test('purchasing-power page prerenders the BLS ratio and the T-bill comparison', () => {
+  const rates = JSON.parse(fs.readFileSync(path.join(root, 'data/rates.json'), 'utf8'));
+  const top = rates.tbills_daily.slice().sort((a, b) => b.coupon_equivalent_yield_pct - a.coupon_equivalent_yield_pct)[0];
   const start = cpi.annual[0];
   const fig = pp.fragments({
     annual: cpi.annual,
     latest_monthly: cpi.latest_monthly,
     prior_monthly: cpi.prior_monthly,
-    tbill: { rate: '4.68' },
+    tbill: { rate: String(top.coupon_equivalent_yield_pct) },
   }, 10000, start.year);
   assert.equal(start.index, '38.8');
   assert.equal(fig.powerDollars, '$1,154.62');
   assert.equal(fig.neededDollars, '$86,608.25');
   assert.equal(fig.cumulPct, '766.08%');
   assert.equal(fig.zeroNominal, '$0.00');
-  assert.equal(fig.billNominal, '$468.00');
+  assert.equal(page.includes(fig.billNominal), true);
   for (const bit of [fig.power, fig.cumul, fig.needed, fig.zeroDrag, fig.zeroReal, fig.billDrag, fig.billReal]) {
     assert.equal(page.includes(bit), true, bit);
   }
@@ -52,8 +54,6 @@ test('purchasing-power page prerenders the BLS ratio and the T-bill comparison',
   assert.match(page, /id="pp-year"/);
   assert.match(page, /og\/purchasing-power\.png/);
   assert.match(page, /cashpark-ml-form/);
-  const rates = JSON.parse(fs.readFileSync(path.join(root, 'data/rates.json'), 'utf8'));
-  const top = rates.tbills_daily.slice().sort((a, b) => b.coupon_equivalent_yield_pct - a.coupon_equivalent_yield_pct)[0];
   assert.match(page, new RegExp(top.term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   assert.match(page, new RegExp(String(top.coupon_equivalent_yield_pct)));
   assert.match(page, new RegExp(top.as_of));

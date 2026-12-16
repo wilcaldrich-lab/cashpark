@@ -35,6 +35,8 @@ jobs:
           python-version: "3.12"
       - name: Pull Treasury daily bill rates and auction results into data/rates.json
         run: python3 scripts/refresh_tbills.py
+      - name: Copy those bill yields into ladder, purchasing power, and the pulse
+        run: python3 scripts/sync_tbill_surfaces.py
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -49,7 +51,8 @@ jobs:
         run: |
           git config user.name "cashpark-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/rates.json sitemap.xml '*.html'
+          git add data/rates.json data/cash-pulse.json data/global-rates.json sitemap.xml
+          git add -- '*.html' 'global/index.html' 'global/us/index.html'
           if git diff --staged --quiet; then
             echo "No rate changes"
             echo "changed=false" >> "$GITHUB_OUTPUT"

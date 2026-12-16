@@ -12,7 +12,7 @@ const astro = /\b(astrology|horoscope|zodiac|aries|taurus|gemini|cancer|leo|virg
 
 test('cash-pulse.json matches the pulse page and uses sourced figures', () => {
   const data = JSON.parse(read('data/cash-pulse.json'));
-  assert.equal(data.updated_at, '2026-12-15');
+  assert.equal(data.updated_at, '2026-12-16');
   assert.ok(data.metrics.length >= 5);
   assert.ok(data.items.length >= 6 && data.items.length <= 8);
   const page = read('pulse.html');
@@ -48,8 +48,10 @@ test('cash score math uses the verified defaults and hides balances from the sha
   assert.equal(result.letter, 'F');
   assert.equal(result.score, 38.5);
   const html = read('cash-score.html');
+  const rates = JSON.parse(read('data/rates.json'));
+  const bill = rates.tbills_daily.find(row => row.term === '52-Week');
   assert.match(html, /0\.07%/);
-  assert.match(html, /4\.68%/);
+  assert.match(html, new RegExp(bill.coupon_equivalent_yield_pct.toFixed(2).replace('.', '\\.') + '%'));
   assert.match(html, /Cash Score: F/);
   assert.match(html, /x\.com\/intent\/tweet/);
   assert.equal(html.includes('value="2000"') && html.includes('cs-share'), true);

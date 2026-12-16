@@ -5,12 +5,12 @@
 <base href="/"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>After-tax yield and T-bill ladder · cashscoreboard.com</title>
-<meta name="description" content="Compare a Treasury bill with a bank APY after federal and state tax, then split cash into four equal T-bill rungs. Yields are as of 2026-12-14."/>
+<meta name="description" content="Compare a Treasury bill with a bank APY after federal and state tax, then split cash into four equal T-bill rungs. Yields are as of 2026-12-15."/>
 <link rel="canonical" href="https://cashscoreboard.com/ladder.html"/>
 <link rel="alternate" hreflang="en" href="https://cashscoreboard.com/ladder.html"/>
 <link rel="alternate" hreflang="x-default" href="https://cashscoreboard.com/ladder.html"/>
 <meta property="og:title" content="After-tax yield and T-bill ladder · cashscoreboard.com"/>
-<meta property="og:description" content="Compare a Treasury bill with a bank APY after federal and state tax, then split cash into four equal T-bill rungs. Yields are as of 2026-12-14."/>
+<meta property="og:description" content="Compare a Treasury bill with a bank APY after federal and state tax, then split cash into four equal T-bill rungs. Yields are as of 2026-12-15."/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://cashscoreboard.com/ladder.html"/>
 <meta property="og:image" content="https://cashscoreboard.com/og/ladder.png"/>
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="After-tax cash yield and T-bill ladder"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="After-tax yield and T-bill ladder · cashscoreboard.com"/>
-<meta name="twitter:description" content="Compare a Treasury bill with a bank APY after federal and state tax, then split cash into four equal T-bill rungs. Yields are as of 2026-12-14."/>
+<meta name="twitter:description" content="Compare a Treasury bill with a bank APY after federal and state tax, then split cash into four equal T-bill rungs. Yields are as of 2026-12-15."/>
 <meta name="twitter:image" content="https://cashscoreboard.com/og/ladder.png"/>
 <link rel="stylesheet" href="css/site.css"/>
 <link rel="icon" href="favicon.ico" sizes="any"/>
@@ -68,7 +68,7 @@
 
 <section class="card" id="comparator">
   <h2>After-tax cash yield</h2>
-  <p class="small">Coupon-equivalent yields below are from U.S. Treasury Daily Treasury Bill Rates in the site rates file, as of 2026-12-14. The 0.39% starter in the bank box is the FDIC national savings rate as of 2026-11-16, not a product APY. Replace it with the APY on the bank page you are comparing.</p>
+  <p class="small">Coupon-equivalent yields below are from U.S. Treasury Daily Treasury Bill Rates in the site rates file, as of 2026-12-15. The 0.39% starter in the bank box is the FDIC national savings rate as of 2026-11-16, not a product APY. Replace it with the APY on the bank page you are comparing.</p>
   <form id="tax-form" class="tool-form" autocomplete="off">
     <label>Cash amount ($)<input id="tax-amount" inputmode="decimal" value="10000"></label>
     <label>T-bill yield (%)<input id="tax-bill" inputmode="decimal" value="4.68"></label>
@@ -77,12 +77,12 @@
     <label>State and local marginal rate (%)<input id="tax-state" inputmode="decimal" value="0"></label>
   </form>
   <p class="law-tools">
-    <button type="button" data-bill="52">52-week 4.68%</button>
+    <button type="button" data-bill="52">52-week 4.66%</button>
     <button type="button" data-bill="13">13-week 4.39%</button>
     <button type="button" data-bill="4">4-week 4.18%</button>
     <button type="button" id="state-zero">State rate 0%</button>
   </p>
-  <p class="small" id="bill-note">Using the 52-week coupon-equivalent yield, 4.68%, as of 2026-12-14.</p>
+  <p class="small" id="bill-note">Using the 52-week coupon-equivalent yield, 4.66%, as of 2026-12-15.</p>
   <div class="grid grid-2" id="tax-out" aria-live="polite">
     <div class="card"><div class="stat" id="out-tey">n/a</div><p class="small">Tax-equivalent bank yield. T-bill yield divided by (1 minus the state and local rate).</p></div>
     <div class="card"><div class="stat" id="out-tbill">n/a</div><p class="small">After-tax annual dollars on the T-bill. Simple interest times (1 minus the federal rate). State tax is not applied.</p></div>
@@ -97,9 +97,9 @@
   <form id="ladder-form" class="tool-form" autocomplete="off">
     <label>Total cash ($)<input id="lad-amount" inputmode="decimal" value="10000"></label>
     <label>Ladder<select id="lad-term">
-      <option value="4" selected>4-week (4.18% as of 2026-12-14)</option>
-      <option value="13">13-week (4.39% as of 2026-12-14)</option>
-      <option value="26">26-week (4.59% as of 2026-12-14)</option>
+      <option value="4" selected>4-week (4.18% as of 2026-12-15)</option>
+      <option value="13">13-week (4.39% as of 2026-12-15)</option>
+      <option value="26">26-week (4.59% as of 2026-12-15)</option>
     </select></label>
   </form>
   <div style="overflow:auto"><table id="lad-table">
@@ -114,7 +114,7 @@
   <p>Section 3124(a) of title 31 says stocks and obligations of the United States Government are exempt from taxation by a State or political subdivision of a State. The exemption applies to each form of taxation that would require the obligation, the interest on the obligation, or both, to be considered in computing a tax. Two exceptions are written in the same subsection: a nondiscriminatory franchise tax, or another nonproperty tax in place of a franchise tax, imposed on a corporation; and an estate or inheritance tax. Subsection (b) says the federal tax status of interest on those obligations is decided under the Internal Revenue Code of 1986. Read the section: <a href="https://www.govinfo.gov/content/pkg/USCODE-2023-title31/html/USCODE-2023-title31-subtitleIII-chap31-subchapII-sec3124.htm" rel="noopener noreferrer" target="_blank">31 U.S.C. § 3124</a> (2023 edition on govinfo). Treasury bill interest is therefore out of a typical state income-tax base and still inside the federal income-tax base. Bank deposit interest and CD interest do not get that state exemption. They are generally in both bases.</p>
   <p>The calculator follows that split and nothing else. After-tax T-bill dollars equal cash times the bill yield times (1 minus the federal marginal rate you type). After-tax bank dollars equal cash times the APY times (1 minus federal) times (1 minus the state and local rate you type). The tax-equivalent bank yield is the bill yield divided by (1 minus the state and local rate). Federal tax is on both sides, so it drops out of that equivalent yield. If you type a state rate of 0, the equivalent yield equals the bill yield. The 0% button is only for people whose state and locality do not tax this interest. It is not a list of those states.</p>
   <p>Simple interest is the site convention. A bank APY already reflects compounding inside the bank’s own disclosure, and a coupon-equivalent yield is not an APY. This page multiplies each rate by the cash amount for one year and then applies the tax factors. It does not compound, it does not model the net investment income tax, itemized deductions, or a franchise tax, and it does not pick a bracket for you. There is no official 2026 federal bracket printed here. Type the marginal rate that applies to the next dollar of interest on your return, or leave the illustration at 0% if you only want the pretax gap.</p>
-  <p>The bill yields are the coupon-equivalent column, not the bank-discount column. On 2026-12-14 the file shows 4.68% for 52 weeks, 4.59% for 26 weeks, 4.39% for 13 weeks, and 4.18% for 4 weeks. Source: <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&amp;field_tdr_date_value=2026" rel="noopener noreferrer" target="_blank">U.S. Treasury Daily Treasury Bill Rates</a>, copied into <a href="/t-bills.html">the T-bill table</a>. The FDIC national savings rate of 0.39% and the interest-checking rate of 0.07% are as of 2026-11-16 on the <a href="https://www.fdic.gov/national-rates-and-rate-caps/national-rates-and-rate-caps-november-2026" rel="noopener noreferrer" target="_blank">FDIC national rates page</a>. Product APYs live on <a href="/hysa.html">HYSA</a> and <a href="/no-penalty-cds.html">no-penalty CDs</a>. Grade a mix of balances on <a href="/cash-score.html">Grade your cash</a>.</p>
+  <p>The bill yields are the coupon-equivalent column, not the bank-discount column. On 2026-12-15 the file shows 4.66% for 52 weeks, 4.59% for 26 weeks, 4.39% for 13 weeks, and 4.18% for 4 weeks. Source: <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&amp;field_tdr_date_value=2026" rel="noopener noreferrer" target="_blank">U.S. Treasury Daily Treasury Bill Rates</a>, copied into <a href="/t-bills.html">the T-bill table</a>. The FDIC national savings rate of 0.39% and the interest-checking rate of 0.07% are as of 2026-11-16 on the <a href="https://www.fdic.gov/national-rates-and-rate-caps/national-rates-and-rate-caps-november-2026" rel="noopener noreferrer" target="_blank">FDIC national rates page</a>. Product APYs live on <a href="/hysa.html">HYSA</a> and <a href="/no-penalty-cds.html">no-penalty CDs</a>. Grade a mix of balances on <a href="/cash-score.html">Grade your cash</a>.</p>
   <p>A ladder on this page is four equal slices of the cash you enter. The 4-week choice buys the idea of a new 4-week bill every week, so one rung matures about every 1 week once the ladder is full. Thirteen divided by four is 3.25, and twenty-six divided by four is 6.5, so those ladders are labeled about every 3.25 weeks and about every 6.5 weeks. Each rung’s dollar interest is that slice times the coupon-equivalent yield for a full year. It is not the discount you would receive on a bill that matures in a month. Auction dates, CUSIPs, and the investment rate from TreasuryDirect are a different column. The how-to for the structure, without this calculator, is <a href="/how-a-t-bill-ladder-works.html">how a T-bill ladder works</a> and <a href="/tbill-ladder-guide.html">the ladder guide</a>.</p>
   <p>Educational math only. Not tax advice, not investment advice, and not a prediction of next week’s auction. Confirm the statute, the Treasury XML, and the bank’s own APY before you move cash. The <a href="/glossary.html">glossary</a> defines the words, and <a href="/state-of-cash-2026.html">State of Cash 2026</a> shows the pretax gap that this page then taxes.</p>
 </section>
@@ -138,9 +138,9 @@
 <script>
 (function () {
   var notes = {
-    '52': 'Using the 52-week coupon-equivalent yield, 4.68%, as of 2026-12-14.',
-    '13': 'Using the 13-week coupon-equivalent yield, 4.39%, as of 2026-12-14.',
-    '4': 'Using the 4-week coupon-equivalent yield, 4.18%, as of 2026-12-14.'
+    '52': 'Using the 52-week coupon-equivalent yield, 4.66%, as of 2026-12-15.',
+    '13': 'Using the 13-week coupon-equivalent yield, 4.39%, as of 2026-12-15.',
+    '4': 'Using the 4-week coupon-equivalent yield, 4.18%, as of 2026-12-15.'
   };
   var ladderYield = { '4': 4.18, '13': 4.39, '26': 4.59 };
   var ladderCadence = {
@@ -214,7 +214,7 @@
       });
       body.appendChild(tr);
     }
-    document.getElementById('lad-total').textContent = 'Four rungs total ' + money(totalCents / 100) + '. Simple annualized interest on the whole ladder at ' + y.toFixed(2) + '% is ' + money(annual) + '. As of 2026-12-14.';
+    document.getElementById('lad-total').textContent = 'Four rungs total ' + money(totalCents / 100) + '. Simple annualized interest on the whole ladder at ' + y.toFixed(2) + '% is ' + money(annual) + '. As of 2026-12-15.';
   }
   document.getElementById('tax-form').addEventListener('input', renderTax);
   document.getElementById('state-zero').addEventListener('click', function () {
@@ -224,7 +224,7 @@
   document.querySelectorAll('[data-bill]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var key = btn.getAttribute('data-bill');
-      var yields = { '52': '4.68', '13': '4.39', '4': '4.18' };
+      var yields = { '52': '4.66', '13': '4.39', '4': '4.18' };
       document.getElementById('tax-bill').value = yields[key];
       document.getElementById('bill-note').textContent = notes[key];
       renderTax();
