@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16",
+  "updated_at": "2026-12-17",
   "metrics": [
     {
       "id": "fed-funds-target",
@@ -22,8 +22,8 @@
     {
       "id": "tbill-52w",
       "label": "52-week Treasury bill coupon-equivalent yield",
-      "value": "4.67%",
-      "as_of": "2026-12-16",
+      "value": "4.71%",
+      "as_of": "2026-12-17",
       "source_name": "U.S. Treasury Daily Treasury Bill Rates",
       "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&field_tdr_date_value=2026"
     },
@@ -48,10 +48,10 @@
   ],
   "items": [
     {
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "category": "Rates",
-      "title": "52-week bill yield is 4.67%",
-      "why": "That coupon-equivalent yield is the highest verified Treasury bill row on this site's rates file for 2026-12-16. The 13-week yield that day is 4.39%, and the 26-week yield is 4.59%.",
+      "title": "52-week bill yield is 4.71%",
+      "why": "That coupon-equivalent yield is the highest verified Treasury bill row on this site's rates file for 2026-12-17. The 13-week yield that day is 4.40%, and the 26-week yield is 4.62%.",
       "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&field_tdr_date_value=2026",
       "source_name": "U.S. Treasury Daily Treasury Bill Rates"
     },
