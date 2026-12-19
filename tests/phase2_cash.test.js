@@ -12,7 +12,7 @@ const astro = /\b(astrology|horoscope|zodiac|aries|taurus|gemini|cancer|leo|virg
 
 test('cash-pulse.json matches the pulse page and uses sourced figures', () => {
   const data = JSON.parse(read('data/cash-pulse.json'));
-  assert.equal(data.updated_at, '2026-12-16');
+  assert.equal(data.updated_at, '2026-12-18');
   assert.ok(data.metrics.length >= 5);
   assert.ok(data.items.length >= 6 && data.items.length <= 8);
   const page = read('pulse.html');

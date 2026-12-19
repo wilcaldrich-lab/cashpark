@@ -186,6 +186,10 @@ details.more summary{cursor:pointer;color:var(--c)}
 .affiliate-cta.placeholder:hover{text-decoration:none;background:rgba(255,176,32,.16);text-shadow:none}
 .affiliate-none{color:var(--muted);font-size:.8rem}
 .affiliate-note{font-size:.9rem;color:var(--muted);margin:.7rem 0 0}
+.privacy-partner{margin-top:1rem}
+.privacy-partner p{margin:.45rem 0}
+.privacy-partner .cta.alt{margin:.35rem 0 .15rem}
+.privacy-partner .affiliate-note{margin-top:.55rem}
 
 /* product pages */
 .price{font-family:var(--mono);font-size:2rem;font-weight:800;color:var(--y);margin:.15rem 0 .6rem;text-shadow:0 0 12px rgba(252,238,10,.55)}
