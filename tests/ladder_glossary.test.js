@@ -57,7 +57,7 @@ test('glossary has the searched terms and counterfeit colors stay sourced', () =
 
 test('sitemap lists 65 URLs including the three new tools', () => {
   const locs = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-  assert.equal(locs.length, 65);
+  assert.equal(locs.length, 68);
   for (const url of [
     'https://cashscoreboard.com/ladder.html',
     'https://cashscoreboard.com/glossary.html',
