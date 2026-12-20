@@ -61,7 +61,7 @@ test('five open-data CSVs match the repo sources', () => {
 
 test('sitemap lists 62 URLs including the report', () => {
   const locs = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-  assert.equal(locs.length, 65);
+  assert.equal(locs.length, 68);
   assert.equal(locs.includes('https://cashscoreboard.com/state-of-cash-2026.html'), true);
   assert.equal(locs.includes('https://cashscoreboard.com/'), true);
   assert.equal(locs.includes('https://cashscoreboard.com/index.html'), false);

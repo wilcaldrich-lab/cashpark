@@ -76,7 +76,7 @@ test('physical cash page quotes the Fed denomination table and leaves unverified
 test('sitemap lists the phase 2 pages and the report', () => {
   const xml = read('sitemap.xml');
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-  assert.equal(locs.length, 65);
+  assert.equal(locs.length, 68);
   for (const file of ['cash-score.html', 'physical-cash.html', 'pulse.html']) {
     const html = read(file);
     assert.equal(locs.includes('https://cashscoreboard.com/' + file), true, file);
