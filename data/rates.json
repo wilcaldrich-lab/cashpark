@@ -1,6 +1,6 @@
 {
   "generated_at_et": "2026-12-21",
-  "note": "Rates file updated 2026-12-21 for eleven savings, CD and money-market rows. Promotional 'up to' offers and pages that did not print a number were omitted. No affiliate links. T-bill rows are refreshed automatically from Treasury feeds; see each row's as-of or auction date. Where an official page still carried an older as-of date, that date was kept: SoFi rate sheet October 20, FDIC national average November 16, Ally rates December 17, Schwab Intelligent Portfolios sweep effective December 1. Synchrony's public High Yield Savings page still printed no APY or date in its HTML, but Synchrony's official retail products API listed 4.00% APY on every High Yield Savings balance tier (productId 100) on 2026-12-21, and still listed 0.25% APY on the 11-month no-penalty CD (productId 611), whose 2026-11-25 as-of date was kept. Bread Savings prints a script-filled 'accurate as of' date, so its as-of is the date that page was read (2026-12-21).",
+  "note": "Rates file updated 2026-12-21 for eleven savings, CD and money-market rows. Promotional 'up to' offers and pages that did not print a number were omitted. No affiliate links. T-bill rows are refreshed automatically from Treasury feeds; see each row's as-of or auction date. Where an official page still carried an older as-of date, that date was kept: SoFi rate sheet October 20, FDIC national average December 21, Ally rates December 17, Schwab Intelligent Portfolios sweep effective December 1. Synchrony's public High Yield Savings page still printed no APY or date in its HTML, but Synchrony's official retail products API listed 4.00% APY on every High Yield Savings balance tier (productId 100) on 2026-12-21, and still listed 0.25% APY on the 11-month no-penalty CD (productId 611), whose 2026-11-25 as-of date was kept. Bread Savings prints a script-filled 'accurate as of' date, so its as-of is the date that page was read (2026-12-21).",
   "brokerage_sweeps": [
     {
       "name": "Charles Schwab \u2014 Bank Sweep / Schwab One Interest (everyday uninvested cash)",
@@ -126,12 +126,12 @@
   "hysa": [
     {
       "name": "FDIC national average \u2014 Savings",
-      "rate_pct": 0.39,
+      "rate_pct": 0.43,
       "metric": "National deposit rate (not a product offer)",
-      "as_of": "2026-11-16",
+      "as_of": "2026-12-21",
       "notes": "Benchmark only. Individual HYSA product rates not seeded until verified on each bank\u2019s own rate page.",
-      "source_name": "FDIC National Rates and Rate Caps \u2014 November 2026",
-      "source_url": "https://www.fdic.gov/national-rates-and-rate-caps",
+      "source_name": "FDIC National Rates and Rate Caps \u2014 December 2026",
+      "source_url": "https://www.fdic.gov/national-rates-and-rate-caps/national-rates-and-rate-caps-december-2026",
       "fdic": true
     },
     {

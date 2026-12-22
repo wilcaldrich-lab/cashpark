@@ -71,12 +71,12 @@
 </section>
 <section class="card">
   <h2 id="cs-letter">Cash Score: F</h2>
-  <p id="cs-summary">38.5 out of 100. Weighted yield 1.75%. Real yield after the 3.7% CPI-U figure: -1.95%.</p>
-  <p id="cs-gap">Annual dollars left on the table versus 4.75%, compounded annually before tax: $461.40 for 1 year and $2,623.15 for 5 years.</p>
+  <p id="cs-summary">38.7 out of 100. Weighted yield 1.77%. Real yield after the 3.7% CPI-U figure: -1.93%.</p>
+  <p id="cs-gap">Annual dollars left on the table versus 4.75%, compounded annually before tax: $458.20 for 1 year and $2,605.99 for 5 years.</p>
   <p id="cs-cover" class="small">Liquid months (checking plus savings, not T-bills): 4.0. This tool's band is 3 to 6 months. Physical cash of $200 to $1,000 is this tool's modest buffer, not a law.</p>
   <p>
     <button type="button" id="cs-copy">Copy score summary</button>
-    <a id="cs-share" href="https://x.com/intent/tweet?text=My%20Cash%20Score%20is%20F%20with%20a%20weighted%20APY%20of%201.75%25.%20Grade%20yours%3A%20https%3A%2F%2Fcashscoreboard.com%2Fcash-score.html">Share on X</a>
+    <a id="cs-share" href="https://x.com/intent/tweet?text=My%20Cash%20Score%20is%20F%20with%20a%20weighted%20APY%20of%201.77%25.%20Grade%20yours%3A%20https%3A%2F%2Fcashscoreboard.com%2Fcash-score.html">Share on X</a>
   </p>
   <h2>Your split</h2>
   <form id="cash-score-form">
@@ -84,13 +84,13 @@
       <label>Checking amount ($)<input id="cs-check-amt" type="number" min="0" step="1" value="2000"/></label>
       <label>Checking APY (%)<input id="cs-check-apy" type="number" min="0" step="0.01" value="0.07"/></label>
       <label>Savings or money market amount ($)<input id="cs-save-amt" type="number" min="0" step="1" value="8000"/></label>
-      <label>Savings or money market APY (%)<input id="cs-save-apy" type="number" min="0" step="0.01" value="0.39"/></label>
+      <label>Savings or money market APY (%)<input id="cs-save-apy" type="number" min="0" step="0.01" value="0.43"/></label>
       <label>T-bills amount ($)<input id="cs-bill-amt" type="number" min="0" step="1" value="5000"/></label>
       <label>T-bills yield (%)<input id="cs-bill-apy" type="number" min="0" step="0.01" value="4.75"/></label>
       <label>Physical cash ($)<input id="cs-cash-amt" type="number" min="0" step="1" value="400"/></label>
       <label>Monthly living expenses ($), optional<input id="cs-expenses" type="number" min="0" step="1" value="2500"/></label>
     </div>
-    <p class="small muted">Checking starts at the FDIC national interest-checking rate, 0.07% as of November 16, 2026. Savings starts at the FDIC national savings rate, 0.39% on that same date, which is a benchmark, not a high-yield offer. T-bills start at the 52-week coupon-equivalent yield in this site's rates file. Physical cash is 0%. Replace any APY with the rate on your own statement.</p>
+    <p class="small muted">Checking starts at the FDIC national interest-checking rate, 0.07% as of November 16, 2026. Savings starts at the FDIC national savings rate, 0.43% as of December 21, 2026, which is a benchmark, not a high-yield offer. T-bills start at the 52-week coupon-equivalent yield in this site's rates file. Physical cash is 0%. Replace any APY with the rate on your own statement.</p>
   </form>
   <h2>Next steps</h2>
   <ol>
@@ -104,7 +104,7 @@
   <p>The weighted yield is each bucket's amount times the APY you typed, divided by the total dollars. Up to 50 points compare that weighted yield with the benchmark. You get the full 50 only if your weighted yield is at least the benchmark. Up to 25 points compare your weighted yield with CPI-U. You get the full 25 only if your weighted yield reaches the benchmark while also clearing inflation. If you leave monthly expenses blank, those 75 points are scaled to 100 and emergency coverage is not scored.</p>
   <p>If you enter expenses, up to 15 more points look at months of checking plus savings divided by that expense figure: 15 at 6 months or more, 10 at 3 to under 6, 5 at 1 to under 3, otherwise 0. T-bills are not counted as same-day liquid cash in that check. Up to 10 points look at physical cash: 10 if it is $200 to $1,000, 5 if it is above $1,000, 0 if it is under $200. Those 25 points sit on top of the 75, for a 100-point total. The letter grades run from A+ at 97 down through F below 60.</p>
   <p>Dollars left on the table are the gap between compounding the total at the benchmark and compounding it at your weighted yield, once a year, for 1 year and for 5 years, rounded to cents, before tax. If your weighted yield is higher than the benchmark, the gap is negative and the line says you are ahead on this arithmetic. It is not a forecast and it is not tax.</p>
-  <p>Sources for the defaults: <a href="https://www.fdic.gov/national-rates-and-rate-caps/national-rates-and-rate-caps-november-2026" rel="noopener noreferrer" target="_blank">FDIC national rates, November 16, 2026</a>, <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&amp;field_tdr_date_value=2026" rel="noopener noreferrer" target="_blank">Treasury daily bill rates</a>, and <a href="https://data.bls.gov/timeseries/CUUR0000SA0" rel="noopener noreferrer" target="_blank">BLS CPI-U</a>. The 3-to-6-month band and the $200-to-$1,000 paper buffer are this calculator's own checks. They are not a statute.</p>
+  <p>Sources for the defaults: <a href="https://www.fdic.gov/national-rates-and-rate-caps/national-rates-and-rate-caps-december-2026" rel="noopener noreferrer" target="_blank">FDIC national rates, December 21, 2026</a>, <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&amp;field_tdr_date_value=2026" rel="noopener noreferrer" target="_blank">Treasury daily bill rates</a>, and <a href="https://data.bls.gov/timeseries/CUUR0000SA0" rel="noopener noreferrer" target="_blank">BLS CPI-U</a>. The 3-to-6-month band and the $200-to-$1,000 paper buffer are this calculator's own checks. They are not a statute.</p>
 </section>
 <section class="card" id="faq" style="margin-top:1rem">
   <h2>Questions</h2>

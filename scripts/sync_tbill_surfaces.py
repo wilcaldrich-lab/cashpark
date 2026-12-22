@@ -399,7 +399,7 @@ def sync_mentions(rows: dict) -> None:
         ["node", "-e",
          "const {grade,dollars,pct}=require('./js/cash-score.js');"
          f"const bench={rate};"
-         "const r=grade({buckets:[{amount:2000,apy:0.07},{amount:8000,apy:0.39},{amount:5000,apy:bench},{amount:400,apy:0}],"
+         "const r=grade({buckets:[{amount:2000,apy:0.07},{amount:8000,apy:0.43},{amount:5000,apy:bench},{amount:400,apy:0}],"
          "benchmark:bench,cpi:3.7,expenses:2500,physical:400,liquid:10000});"
          "process.stdout.write(JSON.stringify({letter:r.letter,score:r.score.toFixed(1),weighted:pct(r.weighted),real:pct(r.real),gap1:dollars(r.gap1),gap5:dollars(r.gap5)}));"],
         cwd=ROOT,
