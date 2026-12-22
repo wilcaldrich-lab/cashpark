@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-21",
+  "updated_at": "2026-12-22",
   "metrics": [
     {
       "id": "fed-funds-target",
       "label": "Federal funds target range",
       "value": "4.00% to 4.25%",
-      "as_of": "2026-12-10",
+      "as_of": "2026-12-21",
       "source_name": "Federal Reserve Bank of New York, Effective Federal Funds Rate",
       "source_url": "https://markets.newyorkfed.org/api/rates/unsecured/effr/last/1.json",
-      "note": "The target range printed with the December 10, 2026 effective federal funds rate observation (4.14%). This is the range, not a midpoint."
+      "note": "The target range printed with the December 21, 2026 effective federal funds rate observation (4.14%). This is the range, not a midpoint."
     },
     {
       "id": "cpi-u-yoy",
@@ -56,7 +56,7 @@
       "source_name": "U.S. Treasury Daily Treasury Bill Rates"
     },
     {
-      "date": "2026-12-10",
+      "date": "2026-12-21",
       "category": "Rates",
       "title": "Effective federal funds rate is 4.14%, target range 4.00% to 4.25%",
       "why": "The policy range is the backdrop for short Treasury yields. It is not a savings-account rate.",
@@ -72,12 +72,12 @@
       "source_name": "Bureau of Labor Statistics, CUUR0000SA0"
     },
     {
-      "date": "2026-11-16",
+      "date": "2026-12-21",
       "category": "Banking & FDIC",
-      "title": "FDIC national interest-checking rate is 0.07%; savings is 0.39%",
+      "title": "FDIC national interest-checking rate is 0.07%; savings is 0.43%",
       "why": "A checking balance can earn far less than a Treasury bill even when both are cash.",
-      "source_url": "https://www.fdic.gov/national-rates-and-rate-caps/national-rates-and-rate-caps-november-2026",
-      "source_name": "FDIC National Rates and Rate Caps, November 16, 2026"
+      "source_url": "https://www.fdic.gov/national-rates-and-rate-caps/national-rates-and-rate-caps-december-2026",
+      "source_name": "FDIC National Rates and Rate Caps, December 21, 2026"
     },
     {
       "date": "2025-12-31",
