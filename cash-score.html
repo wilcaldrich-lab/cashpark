@@ -67,12 +67,12 @@
 <section class="hero">
   <div class="pill">about 30 seconds</div>
   <h1>Grade your cash</h1>
-  <p>Type how your cash is split. The score uses the yields you enter, the top verified 52-week T-bill yield on this site (4.76% as of 2026-12-23), and CPI-U inflation of 3.7% as of November 2026. The sample numbers already in the boxes are examples, not your accounts.</p>
+  <p>Type how your cash is split. The score uses the yields you enter, the top verified 52-week T-bill yield on this site (4.77% as of 2026-12-24), and CPI-U inflation of 3.7% as of November 2026. The sample numbers already in the boxes are examples, not your accounts.</p>
 </section>
 <section class="card">
   <h2 id="cs-letter">Cash Score: F</h2>
   <p id="cs-summary">38.7 out of 100. Weighted yield 1.78%. Real yield after the 3.7% CPI-U figure: -1.92%.</p>
-  <p id="cs-gap">Annual dollars left on the table versus 4.76%, compounded annually before tax: $459.24 for 1 year and $2,612.58 for 5 years.</p>
+  <p id="cs-gap">Annual dollars left on the table versus 4.77%, compounded annually before tax: $460.28 for 1 year and $2,619.18 for 5 years.</p>
   <p id="cs-cover" class="small">Liquid months (checking plus savings, not T-bills): 4.0. This tool's band is 3 to 6 months. Physical cash of $200 to $1,000 is this tool's modest buffer, not a law.</p>
   <p>
     <button type="button" id="cs-copy">Copy score summary</button>
@@ -86,7 +86,7 @@
       <label>Savings or money market amount ($)<input id="cs-save-amt" type="number" min="0" step="1" value="8000"/></label>
       <label>Savings or money market APY (%)<input id="cs-save-apy" type="number" min="0" step="0.01" value="0.43"/></label>
       <label>T-bills amount ($)<input id="cs-bill-amt" type="number" min="0" step="1" value="5000"/></label>
-      <label>T-bills yield (%)<input id="cs-bill-apy" type="number" min="0" step="0.01" value="4.76"/></label>
+      <label>T-bills yield (%)<input id="cs-bill-apy" type="number" min="0" step="0.01" value="4.77"/></label>
       <label>Physical cash ($)<input id="cs-cash-amt" type="number" min="0" step="1" value="400"/></label>
       <label>Monthly living expenses ($), optional<input id="cs-expenses" type="number" min="0" step="1" value="2500"/></label>
     </div>
@@ -94,7 +94,7 @@
   </form>
   <h2>Next steps</h2>
   <ol>
-    <li>Compare named verified rates on the <a href="/">scoreboard</a> before you treat 4.76% as a product you hold.</li>
+    <li>Compare named verified rates on the <a href="/">scoreboard</a> before you treat 4.77% as a product you hold.</li>
     <li>See how CPI-U changes old dollars on the <a href="/purchasing-power.html">purchasing-power</a> page.</li>
     <li>If paper cash is large or tiny, read <a href="/physical-cash.html">physical cash</a> and the reporting limits on <a href="/cash-rules.html">cash rules</a>. Structuring to evade a report is a federal crime under 31 U.S.C. § 5324.</li>
   </ol>
@@ -132,7 +132,7 @@
 <script src="js/site.js"></script>
 <script>
 (function(){
-  var bench = 4.76, cpi = 3.7;
+  var bench = 4.77, cpi = 3.7;
   function read(){
     function v(id){ return document.getElementById(id).value; }
     var check = Number(v('cs-check-amt')) || 0;
