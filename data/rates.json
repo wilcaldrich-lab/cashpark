@@ -1,6 +1,6 @@
 {
-  "generated_at_et": "2026-12-21",
-  "note": "Rates file updated 2026-12-21 for eleven savings, CD and money-market rows. Promotional 'up to' offers and pages that did not print a number were omitted. No affiliate links. T-bill rows are refreshed automatically from Treasury feeds; see each row's as-of or auction date. Where an official page still carried an older as-of date, that date was kept: SoFi rate sheet October 20, FDIC national average December 21, Ally rates December 17, Schwab Intelligent Portfolios sweep effective December 1. Synchrony's public High Yield Savings page still printed no APY or date in its HTML, but Synchrony's official retail products API listed 4.00% APY on every High Yield Savings balance tier (productId 100) on 2026-12-21, and still listed 0.25% APY on the 11-month no-penalty CD (productId 611), whose 2026-11-25 as-of date was kept. Bread Savings prints a script-filled 'accurate as of' date, so its as-of is the date that page was read (2026-12-21).",
+  "generated_at_et": "2026-12-28",
+  "note": "Rates file updated 2026-12-28 for nine savings and money-market rows. Promotional 'up to' offers and pages that did not print a number were omitted. No affiliate links. T-bill rows are refreshed automatically from Treasury feeds; see each row's as-of or auction date. Where an official page still carried an older as-of date, that date was kept: FDIC national average December 21, Ally rates December 17, Schwab Intelligent Portfolios sweep effective December 1. SoFi Bank Savings is 3.50% APY with rates effective December 22, 2026, from Table 4 of the SoFi Bank rate sheet. Forbright Bank Growth Savings is 4.05% APY, accurate as of December 28, 2026. Synchrony's public High Yield Savings page still printed no APY or date in its HTML, but Synchrony's official retail products API listed 4.00% APY on every High Yield Savings balance tier (productId 100) on 2026-12-21, and still listed 0.25% APY on the 11-month no-penalty CD (productId 611), whose 2026-11-25 as-of date was kept. Bread Savings prints a script-filled 'accurate as of' date, so its as-of is the date that page was read (2026-12-21).",
   "brokerage_sweeps": [
     {
       "name": "Charles Schwab \u2014 Bank Sweep / Schwab One Interest (everyday uninvested cash)",
@@ -27,9 +27,9 @@
     {
       "ticker": "SPAXX",
       "name": "Fidelity Government Money Market Fund",
-      "rate_pct": 3.78,
+      "rate_pct": 3.81,
       "metric": "7-day yield",
-      "as_of": "2026-12-20",
+      "as_of": "2026-12-27",
       "source_name": "Fidelity fund research \u2014 SPAXX",
       "source_url": "https://fundresearch.fidelity.com/mutual-funds/performance-and-risk/31617H102",
       "fdic": false
@@ -37,9 +37,9 @@
     {
       "ticker": "SWVXX",
       "name": "Schwab Prime Advantage Money Fund \u2014 Investor Shares",
-      "rate_pct": 4.01,
+      "rate_pct": 4.03,
       "metric": "7-day yield (with waivers)",
-      "as_of": "2026-12-18",
+      "as_of": "2026-12-24",
       "source_name": "Schwab Asset Management \u2014 SWVXX",
       "source_url": "https://www.schwabassetmanagement.com/products/swvxx",
       "fdic": false
@@ -47,9 +47,9 @@
     {
       "ticker": "SNAXX",
       "name": "Schwab Prime Advantage Money Fund \u2014 Ultra Shares",
-      "rate_pct": 4.16,
+      "rate_pct": 4.18,
       "metric": "7-day yield (with waivers)",
-      "as_of": "2026-12-18",
+      "as_of": "2026-12-24",
       "notes": "$1,000,000 minimum",
       "min_investment": "$1,000,000",
       "availability": "Retail money market fund. Confirm eligibility on Schwab\u2019s page.",
@@ -66,9 +66,9 @@
     {
       "ticker": "SNVXX",
       "name": "Schwab Government Money Fund \u2014 Investor Shares",
-      "rate_pct": 3.84,
+      "rate_pct": 3.89,
       "metric": "7-day yield (with waivers)",
-      "as_of": "2026-12-18",
+      "as_of": "2026-12-24",
       "source_name": "Schwab Money Fund Yields",
       "source_url": "https://www.schwabassetmanagement.com/products/money-fund-yields",
       "fdic": false
@@ -76,9 +76,9 @@
     {
       "ticker": "SWGXX",
       "name": "Schwab Government Money Fund \u2014 Sweep Shares",
-      "rate_pct": 3.74,
+      "rate_pct": 3.79,
       "metric": "7-day yield (with waivers)",
-      "as_of": "2026-12-18",
+      "as_of": "2026-12-24",
       "notes": "Limited eligibility as a designated cash feature.",
       "min_investment": "No minimum",
       "availability": "Limited eligibility as a designated cash feature.",
@@ -95,10 +95,10 @@
     {
       "ticker": "VMFXX",
       "name": "Vanguard Federal Money Market Fund",
-      "rate_pct": 4.11,
+      "rate_pct": 4.14,
       "metric": "7-day SEC yield",
-      "as_of": "2026-12-18",
-      "notes": "7-day SEC yield as of 2026-12-18. A compound yield on the same profile is not this SEC yield.",
+      "as_of": "2026-12-24",
+      "notes": "7-day SEC yield as of 2026-12-24. A compound yield on the same profile is not this SEC yield.",
       "source_name": "Vanguard fund profile \u2014 VMFXX",
       "source_url": "https://investor.vanguard.com/investment-products/mutual-funds/profile/vmfxx",
       "fdic": false
@@ -106,9 +106,9 @@
     {
       "ticker": "FIGXX",
       "name": "Fidelity Investments Money Market Government Portfolio \u2014 Class I",
-      "rate_pct": 4.03,
+      "rate_pct": 4.06,
       "metric": "7-day yield",
-      "as_of": "2026-12-18",
+      "as_of": "2026-12-27",
       "notes": "$1,000,000 minimum. Fidelity Institutional states the fund is closed to new investors. The fund-research page also prints a compound effective yield; that figure is not the 7-day yield stored here.",
       "min_investment": "$1,000,000",
       "fund_type": "Government money market fund, Class I",
@@ -146,10 +146,10 @@
     },
     {
       "name": "SoFi Bank Savings \u2014 with eligible direct deposit or $5,000 qualifying deposits",
-      "rate_pct": 3.3,
+      "rate_pct": 3.5,
       "metric": "APY",
-      "as_of": "2026-10-20",
-      "notes": "Table 4 of the SoFi Bank rate sheet. Without eligible direct deposit, $5,000 qualifying deposits every 31 days, or SoFi Plus, the savings APY is 0.80%. SoFi Plus tier (up to 4.70% on the first $20,000) is a paid membership and is not this row. Official PDF still titled 'Rates Effective as of: October 20, 2026' and 'Last Updated: October 20, 2026' when re-checked on 2026-12-04.",
+      "as_of": "2026-12-22",
+      "notes": "Table 4 of the SoFi Bank rate sheet. 3.50% APY with eligible direct deposit or $5,000 qualifying deposits. Rates effective December 22, 2026. Without eligible direct deposit, $5,000 qualifying deposits every 31 days, or SoFi Plus, the savings APY is 0.80%. SoFi Plus tier (up to 4.70% on the first $20,000) is a paid membership and is not this row.",
       "source_name": "SoFi Bank rate sheet",
       "source_url": "https://www.sofi.com/legal/banking-rate-sheet",
       "fdic": true
@@ -176,9 +176,9 @@
     },
     {
       "name": "Forbright Bank Growth Savings",
-      "rate_pct": 3.85,
+      "rate_pct": 4.05,
       "metric": "APY",
-      "as_of": "2026-12-08",
+      "as_of": "2026-12-28",
       "notes": "Variable rate. Issuer says available only online. No fees stated on the homepage offer.",
       "source_name": "Forbright Bank",
       "source_url": "https://www.forbrightbank.com/",
