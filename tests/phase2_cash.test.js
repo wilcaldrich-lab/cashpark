@@ -12,20 +12,30 @@ const astro = /\b(astrology|horoscope|zodiac|aries|taurus|gemini|cancer|leo|virg
 
 test('cash-pulse.json matches the pulse page and uses sourced figures', () => {
   const data = JSON.parse(read('data/cash-pulse.json'));
-  assert.equal(data.updated_at, '2026-12-22');
+  const rates = JSON.parse(read('data/rates.json'));
+  assert.match(data.updated_at, /^\d{4}-\d{2}-\d{2}$/);
   assert.ok(data.metrics.length >= 5);
   assert.ok(data.items.length >= 6 && data.items.length <= 8);
   const page = read('pulse.html');
+  assert.equal(page.includes('updated ' + data.updated_at), true, 'pulse page date');
   for (const item of data.items) {
     assert.equal(page.includes(item.title), true, item.title);
     assert.match(item.source_url, /^https:\/\//);
     assert.ok(item.as_of || item.date);
     assert.ok(item.why && item.why.length > 20);
+    if (item.why) assert.equal(page.includes(item.why), true, item.title + ' why');
   }
   for (const metric of data.metrics) {
     assert.match(metric.source_url, /^https:\/\//);
     assert.equal(page.includes(metric.value), true, metric.id);
   }
+  const bill = rates.tbills_daily.find(row => row.term === '52-Week');
+  const pulseBill = data.metrics.find(row => row.id === 'tbill-52w');
+  assert.ok(bill && pulseBill);
+  const billPct = Number(bill.coupon_equivalent_yield_pct).toFixed(2) + '%';
+  assert.equal(pulseBill.value, billPct);
+  assert.equal(pulseBill.as_of, bill.as_of);
+  assert.equal(page.includes(billPct), true);
   assert.match(page, /4\.00% to 4\.25%/);
   assert.match(page, /\$2,394\.9 billion/);
   assert.match(page, /\$250,000/);
