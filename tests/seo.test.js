@@ -101,6 +101,24 @@ test('robots.txt allows crawling and points at the sitemap', () => {
   assert.ok(!/Disallow:\s*\/\s*$/m.test(r));
 });
 
+test('llms.txt summarizes the site and stays out of the HTML sitemap', () => {
+  const text = read('llms.txt');
+  const xml = read('sitemap.xml');
+  assert.match(text, /cashscoreboard\.com/);
+  assert.match(text, /https:\/\/cashscoreboard\.com\/figxx-yield\.html/);
+  assert.match(text, /U\.S\. Treasury/);
+  assert.match(text, /FDIC/);
+  assert.match(text, /Not investment, tax, or legal advice/);
+  assert.equal(text.includes('@'), false);
+  assert.equal(xml.includes('llms.txt'), false);
+});
+
+test('Canada page cites the current CDIC coverage URL', () => {
+  const html = read('global/ca/index.html');
+  assert.match(html, /https:\/\/www\.cdic\.ca\/depositors\/whats-covered\//);
+  assert.equal(html.includes('https://www.cdic.ca/what-happens-in-a-failure/what-is-covered/'), false);
+});
+
 test('rate pages ship pre-rendered table rows, not an empty shell', () => {
   for (const f of ['hysa.html', 'money-market-funds.html', 'no-penalty-cds.html', 't-bills.html', 'brokerage-sweeps.html']) {
     const h = read(f);

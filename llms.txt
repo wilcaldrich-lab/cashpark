@@ -1,0 +1,41 @@
+# cashscoreboard.com
+
+cashscoreboard.com is an idle-cash scoreboard. It publishes verified U.S. brokerage sweep rates, money market fund 7-day yields, Treasury bill yields, savings APYs, and no-penalty CD rates. Each published row keeps an as-of date and a source link. Missing or unverified figures stay off the board.
+
+This file is a short summary for AI tools. The HTML pages and data/rates.json are the record.
+
+## Key pages
+
+- Home scoreboard: https://cashscoreboard.com/
+- Money market funds: https://cashscoreboard.com/money-market-funds.html
+- FIGXX 7-Day Yield Today: https://cashscoreboard.com/figxx-yield.html
+- SNAXX current yield: https://cashscoreboard.com/snaxx-yield.html
+- SWGXX current yield: https://cashscoreboard.com/swgxx-yield.html
+- Fidelity SPAXX 7-day yield: https://cashscoreboard.com/fidelity-spaxx-yield.html
+- High-yield savings: https://cashscoreboard.com/hysa.html
+- Treasury bills: https://cashscoreboard.com/t-bills.html
+- No-penalty CDs: https://cashscoreboard.com/no-penalty-cds.html
+- Brokerage sweeps: https://cashscoreboard.com/brokerage-sweeps.html
+- Global cash yields: https://cashscoreboard.com/global/
+- Daily cash pulse: https://cashscoreboard.com/pulse.html
+- Methodology: https://cashscoreboard.com/methodology.html
+- Disclosures: https://cashscoreboard.com/disclosures.html
+- Rates file: https://cashscoreboard.com/data/rates.json
+
+## Data sources
+
+- U.S. Treasury Daily Treasury Bill Rates and TreasuryDirect auction results for T-bill rows.
+- FDIC national deposit rates for the savings benchmark, not as a product offer.
+- Fund pages from Fidelity, Schwab, and Vanguard for money market yields.
+- Each bank’s own rate page or official rate feed for savings and no-penalty CD rows.
+- Bank of Canada Valet series for the Canada global row. CDIC’s coverage page is cited for Canadian deposit insurance, not as a yield source.
+
+A 7-day yield, a 7-day SEC yield, a coupon-equivalent yield, and a savings APY are different measurements. The site does not rename them into one rate.
+
+## How often it updates
+
+T-bill daily yields and auction rows are refreshed automatically from Treasury feeds, typically on weekdays after the official prints are available. Money market, savings, sweep, and CD rows are updated when those issuer pages are re-checked. Each row keeps the source as-of date. The rates file records when it was generated.
+
+## Disclaimer
+
+Not investment, tax, or legal advice. Rates change. Confirm the figure on the linked source before acting. Money market funds are not FDIC-insured. cashscoreboard.com publishes only figures it can tie to an official source. Visit buttons go to the issuer’s own page.
