@@ -9,7 +9,7 @@ const rates = JSON.parse(read('data/rates.json'));
 const pages = [
   ['snaxx-yield.html', 'SNAXX', 'SNAXX current yield'],
   ['swgxx-yield.html', 'SWGXX', 'SWGXX current yield'],
-  ['figxx-yield.html', 'FIGXX', 'FIGXX 7-day yield'],
+  ['figxx-yield.html', 'FIGXX', 'FIGXX 7-Day Yield Today'],
 ];
 const privateEmail = ['wilcaldrich', 'gmail.com'].join('@');
 const astro = /\b(astrology|horoscope|zodiac|aries|taurus|gemini|cancer|leo|virgo|libra|scorpio|sagittarius|capricorn|aquarius|pisces)\b/i;
@@ -43,6 +43,22 @@ test('money market funds page links the new ticker pages', () => {
   for (const [file] of pages) {
     assert.match(html, new RegExp('href="' + file + '"'), file);
   }
+  assert.match(html, /href="figxx-yield.html"[^>]*>[\s\S]*FIGXX[\s\S]*7-Day Yield Today/);
+  assert.match(html, /href="snaxx-yield.html"[^>]*>[\s\S]*SNAXX[\s\S]*current yield/);
+  assert.match(html, /href="swgxx-yield.html"[^>]*>[\s\S]*SWGXX[\s\S]*current yield/);
+});
+
+test('FIGXX page answers the 7-day yield query from the rates file', () => {
+  const html = read('figxx-yield.html');
+  const row = rates.money_market_funds.find(r => r.ticker === 'FIGXX');
+  const shown = (Math.round((row.rate_pct + Number.EPSILON) * 1000) / 1000).toFixed(3).replace(/0$/, '') + '%';
+  assert.match(html, /<h1>FIGXX 7-Day Yield Today<\/h1>/);
+  assert.match(html, /id="lead"/);
+  assert.match(html, /The FIGXX 7-day yield today is /);
+  assert.equal(html.includes(shown) || html.includes(row.rate_pct.toFixed(2) + '%'), true);
+  assert.match(html, new RegExp(row.as_of));
+  assert.match(html, /loadRates\(/);
+  assert.match(html, /pct\(f\.rate_pct\)/);
 });
 
 test('sitemap lists the ticker pages', () => {
