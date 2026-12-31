@@ -11,6 +11,9 @@ This file is a short summary for AI tools. The HTML pages and data/rates.json ar
 - FIGXX 7-Day Yield Today: https://cashscoreboard.com/figxx-yield.html
 - SNAXX current yield: https://cashscoreboard.com/snaxx-yield.html
 - SWGXX current yield: https://cashscoreboard.com/swgxx-yield.html
+- SCOXX 7-Day Yield Today: https://cashscoreboard.com/scoxx-yield.html
+- SWKXX 7-Day Yield Today: https://cashscoreboard.com/swkxx-yield.html
+- SGUXX 7-Day Yield Today: https://cashscoreboard.com/sguxx-yield.html
 - Fidelity SPAXX 7-day yield: https://cashscoreboard.com/fidelity-spaxx-yield.html
 - High-yield savings: https://cashscoreboard.com/hysa.html
 - Treasury bills: https://cashscoreboard.com/t-bills.html

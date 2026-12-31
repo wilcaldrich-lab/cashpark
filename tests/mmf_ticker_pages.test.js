@@ -10,6 +10,9 @@ const pages = [
   ['snaxx-yield.html', 'SNAXX', 'SNAXX current yield'],
   ['swgxx-yield.html', 'SWGXX', 'SWGXX current yield'],
   ['figxx-yield.html', 'FIGXX', 'FIGXX 7-Day Yield Today'],
+  ['scoxx-yield.html', 'SCOXX', 'SCOXX 7-Day Yield Today'],
+  ['swkxx-yield.html', 'SWKXX', 'SWKXX 7-Day Yield Today'],
+  ['sguxx-yield.html', 'SGUXX', 'SGUXX 7-Day Yield Today'],
 ];
 const privateEmail = ['wilcaldrich', 'gmail.com'].join('@');
 const astro = /\b(astrology|horoscope|zodiac|aries|taurus|gemini|cancer|leo|virgo|libra|scorpio|sagittarius|capricorn|aquarius|pisces)\b/i;
@@ -46,6 +49,24 @@ test('money market funds page links the new ticker pages', () => {
   assert.match(html, /href="figxx-yield.html"[^>]*>[\s\S]*FIGXX[\s\S]*7-Day Yield Today/);
   assert.match(html, /href="snaxx-yield.html"[^>]*>[\s\S]*SNAXX[\s\S]*current yield/);
   assert.match(html, /href="swgxx-yield.html"[^>]*>[\s\S]*SWGXX[\s\S]*current yield/);
+  assert.match(html, /href="scoxx-yield.html"[^>]*>[\s\S]*SCOXX[\s\S]*7-Day Yield Today/);
+  assert.match(html, /href="swkxx-yield.html"[^>]*>[\s\S]*SWKXX[\s\S]*7-Day Yield Today/);
+  assert.match(html, /href="sguxx-yield.html"[^>]*>[\s\S]*SGUXX[\s\S]*7-Day Yield Today/);
+});
+
+test('new Schwab ticker pages answer the 7-day yield query from the rates file', () => {
+  for (const ticker of ['SCOXX', 'SWKXX', 'SGUXX']) {
+    const file = ticker.toLowerCase() + '-yield.html';
+    const html = read(file);
+    const row = rates.money_market_funds.find(r => r.ticker === ticker);
+    const shown = (Math.round((row.rate_pct + Number.EPSILON) * 1000) / 1000).toFixed(3).replace(/0$/, '') + '%';
+    assert.match(html, new RegExp('<h1>' + ticker + ' 7-Day Yield Today</h1>'));
+    assert.match(html, new RegExp('The ' + ticker + ' 7-day yield today is '));
+    assert.equal(html.includes(shown) || html.includes(row.rate_pct.toFixed(2) + '%'), true, file);
+    assert.match(html, new RegExp(row.as_of));
+    assert.match(html, /loadRates\(/);
+    assert.equal(html.includes(row.name.replace(/ — /g, ' — ')) || html.includes(row.name), true, file + ' name');
+  }
 });
 
 test('FIGXX page answers the 7-day yield query from the rates file', () => {
@@ -59,6 +80,27 @@ test('FIGXX page answers the 7-day yield query from the rates file', () => {
   assert.match(html, new RegExp(row.as_of));
   assert.match(html, /loadRates\(/);
   assert.match(html, /pct\(f\.rate_pct\)/);
+});
+
+test('ticker pages do not show the seo pill above the heading', () => {
+  const files = pages.map(p => p[0]).concat(['fidelity-spaxx-yield.html']);
+  for (const file of files) {
+    const html = read(file);
+    assert.equal(html.includes('<div class="pill">seo</div>'), false, file);
+    assert.match(html, /<section class="hero"><h1>/);
+  }
+});
+
+test('narrow ticker tables stack so Fund, Yield, and As of stay in view', () => {
+  const css = read('css/site.css');
+  assert.match(css, /body\[data-ticker\] table td::before/);
+  assert.match(css, /content:attr\(data-label\)/);
+  assert.match(css, /min-width:0/);
+  const js = read('js/site.js');
+  assert.match(js, /function labelTableCells/);
+  assert.match(js, /setAttribute\('data-label'/);
+  assert.match(read('fidelity-spaxx-yield.html'), /class="stack-narrow"/);
+  assert.match(read('vanguard-settlement-fund.html'), /class="stack-narrow"/);
 });
 
 test('sitemap lists the ticker pages', () => {
