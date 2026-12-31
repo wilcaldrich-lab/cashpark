@@ -160,6 +160,21 @@ function fillTable(id, rows){
   const table=el.closest ? el.closest('table') : null;
   const span=(table && table.querySelectorAll('thead th').length) || (rows[0] ? rows[0].length : 5) || 5;
   el.innerHTML = rows.length ? rows.map(rowHTML).join('') : '<tr><td colspan="'+span+'" class="empty">No verified rows in the rates file.</td></tr>';
+  labelTableCells(table);
+}
+function labelTableCells(table){
+  if(!table) return;
+  const tickerPage=document.body && document.body.hasAttribute('data-ticker');
+  if(!tickerPage && !table.classList.contains('stack-narrow')) return;
+  const heads=[...table.querySelectorAll('thead th')].map(th => (th.textContent || '').trim());
+  table.querySelectorAll('tbody tr').forEach(tr => {
+    [...tr.children].forEach((cell, i) => {
+      if(heads[i]) cell.setAttribute('data-label', heads[i]);
+    });
+  });
+}
+function labelAllTables(){
+  document.querySelectorAll('table').forEach(labelTableCells);
 }
 // Shown when data/rates.json cannot be loaded, so tables do not sit blank.
 function ratesLoadFailed(ids){
@@ -169,6 +184,7 @@ function ratesLoadFailed(ids){
     const table=el.closest ? el.closest('table') : null;
     const span=(table && table.querySelectorAll('thead th').length) || 5;
     el.innerHTML='<tr><td colspan="'+span+'" class="empty">Rates could not be loaded. Refresh the page, or check the linked official sources.</td></tr>';
+    labelTableCells(table);
   });
 }
 function pagePath(){
@@ -457,6 +473,7 @@ function boot(){
   bindTracking();
   bindEmbedCopy();
   loadCyberTheme();
+  labelAllTables();
 }
 document.addEventListener('DOMContentLoaded', boot);
 

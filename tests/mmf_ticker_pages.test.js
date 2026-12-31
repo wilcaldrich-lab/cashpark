@@ -82,6 +82,27 @@ test('FIGXX page answers the 7-day yield query from the rates file', () => {
   assert.match(html, /pct\(f\.rate_pct\)/);
 });
 
+test('ticker pages do not show the seo pill above the heading', () => {
+  const files = pages.map(p => p[0]).concat(['fidelity-spaxx-yield.html']);
+  for (const file of files) {
+    const html = read(file);
+    assert.equal(html.includes('<div class="pill">seo</div>'), false, file);
+    assert.match(html, /<section class="hero"><h1>/);
+  }
+});
+
+test('narrow ticker tables stack so Fund, Yield, and As of stay in view', () => {
+  const css = read('css/site.css');
+  assert.match(css, /body\[data-ticker\] table td::before/);
+  assert.match(css, /content:attr\(data-label\)/);
+  assert.match(css, /min-width:0/);
+  const js = read('js/site.js');
+  assert.match(js, /function labelTableCells/);
+  assert.match(js, /setAttribute\('data-label'/);
+  assert.match(read('fidelity-spaxx-yield.html'), /class="stack-narrow"/);
+  assert.match(read('vanguard-settlement-fund.html'), /class="stack-narrow"/);
+});
+
 test('sitemap lists the ticker pages', () => {
   const xml = read('sitemap.xml');
   for (const [file] of pages) {

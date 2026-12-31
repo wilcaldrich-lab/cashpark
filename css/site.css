@@ -288,6 +288,67 @@ div[role="region"][tabindex]{scrollbar-color:var(--m) transparent}
 .splash-actions{filter:drop-shadow(0 0 12px rgba(252,238,10,.3))}
 #scoreboard{scroll-margin-top:6rem}
 @media (max-width:640px){div[style*="overflow"]>table{min-width:600px}th,td{padding:.5rem .45rem}}
+/* Ticker yield tables stack on narrow screens so Fund, Yield, and As of stay visible. */
+@media (max-width:640px){
+  body[data-ticker] div[style*="overflow"]>table,
+  table.stack-narrow{
+    min-width:0;
+    width:100%;
+  }
+  body[data-ticker] table thead,
+  table.stack-narrow thead{
+    position:absolute;
+    width:1px;
+    height:1px;
+    padding:0;
+    margin:-1px;
+    overflow:hidden;
+    clip:rect(0 0 0 0);
+    white-space:nowrap;
+    border:0;
+  }
+  body[data-ticker] table,
+  table.stack-narrow{display:block}
+  body[data-ticker] table tbody,
+  table.stack-narrow tbody{display:block}
+  body[data-ticker] table tr,
+  table.stack-narrow tr{
+    display:block;
+    padding:.35rem 0 .55rem;
+    border-bottom:1px solid var(--border);
+  }
+  body[data-ticker] table th,
+  body[data-ticker] table td,
+  table.stack-narrow th,
+  table.stack-narrow td{
+    display:grid;
+    grid-template-columns:6.4rem minmax(0,1fr);
+    gap:.35rem .6rem;
+    align-items:start;
+    border:0;
+    padding:.28rem 0;
+    overflow-wrap:anywhere;
+  }
+  body[data-ticker] table td::before,
+  body[data-ticker] table th[data-label]::before,
+  table.stack-narrow td::before,
+  table.stack-narrow th[data-label]::before{
+    content:attr(data-label);
+    color:var(--y);
+    font-family:var(--display);
+    font-size:.68rem;
+    font-weight:600;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+  }
+  body[data-ticker] .badge,
+  table.stack-narrow .badge{
+    display:inline-block;
+    margin:.2rem 0 0;
+    margin-left:0;
+    white-space:normal;
+  }
+}
 
 .crumbs{display:flex;flex-wrap:wrap;gap:.35rem .45rem;margin:1rem 0 .2rem;color:var(--muted);font-size:.92rem}
 .crumbs a{color:var(--c)}
