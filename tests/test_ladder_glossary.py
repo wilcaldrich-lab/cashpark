@@ -31,7 +31,7 @@ class LadderGlossaryTest(unittest.TestCase):
         self.assertIn("n/a. Not listed on the current $5 design.", bill)
         self.assertIn("May 2025", bill)
         locs = read("sitemap.xml").count("<loc>")
-        self.assertEqual(locs, 68)
+        self.assertEqual(locs, 71)
 
 
 if __name__ == "__main__":

@@ -10,6 +10,9 @@ const pages = [
   ['snaxx-yield.html', 'SNAXX', 'SNAXX current yield'],
   ['swgxx-yield.html', 'SWGXX', 'SWGXX current yield'],
   ['figxx-yield.html', 'FIGXX', 'FIGXX 7-Day Yield Today'],
+  ['scoxx-yield.html', 'SCOXX', 'SCOXX 7-Day Yield Today'],
+  ['swkxx-yield.html', 'SWKXX', 'SWKXX 7-Day Yield Today'],
+  ['sguxx-yield.html', 'SGUXX', 'SGUXX 7-Day Yield Today'],
 ];
 const privateEmail = ['wilcaldrich', 'gmail.com'].join('@');
 const astro = /\b(astrology|horoscope|zodiac|aries|taurus|gemini|cancer|leo|virgo|libra|scorpio|sagittarius|capricorn|aquarius|pisces)\b/i;
@@ -46,6 +49,24 @@ test('money market funds page links the new ticker pages', () => {
   assert.match(html, /href="figxx-yield.html"[^>]*>[\s\S]*FIGXX[\s\S]*7-Day Yield Today/);
   assert.match(html, /href="snaxx-yield.html"[^>]*>[\s\S]*SNAXX[\s\S]*current yield/);
   assert.match(html, /href="swgxx-yield.html"[^>]*>[\s\S]*SWGXX[\s\S]*current yield/);
+  assert.match(html, /href="scoxx-yield.html"[^>]*>[\s\S]*SCOXX[\s\S]*7-Day Yield Today/);
+  assert.match(html, /href="swkxx-yield.html"[^>]*>[\s\S]*SWKXX[\s\S]*7-Day Yield Today/);
+  assert.match(html, /href="sguxx-yield.html"[^>]*>[\s\S]*SGUXX[\s\S]*7-Day Yield Today/);
+});
+
+test('new Schwab ticker pages answer the 7-day yield query from the rates file', () => {
+  for (const ticker of ['SCOXX', 'SWKXX', 'SGUXX']) {
+    const file = ticker.toLowerCase() + '-yield.html';
+    const html = read(file);
+    const row = rates.money_market_funds.find(r => r.ticker === ticker);
+    const shown = (Math.round((row.rate_pct + Number.EPSILON) * 1000) / 1000).toFixed(3).replace(/0$/, '') + '%';
+    assert.match(html, new RegExp('<h1>' + ticker + ' 7-Day Yield Today</h1>'));
+    assert.match(html, new RegExp('The ' + ticker + ' 7-day yield today is '));
+    assert.equal(html.includes(shown) || html.includes(row.rate_pct.toFixed(2) + '%'), true, file);
+    assert.match(html, new RegExp(row.as_of));
+    assert.match(html, /loadRates\(/);
+    assert.equal(html.includes(row.name.replace(/ — /g, ' — ')) || html.includes(row.name), true, file + ' name');
+  }
 });
 
 test('FIGXX page answers the 7-day yield query from the rates file', () => {
